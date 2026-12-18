@@ -2,8 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>L1 Traffic rules, signs and signals 3D</title>
-<meta name="claude:search" content="A landscape 3D driving practice game for lesson L1 of a UAE driving course, with an on-screen steering wheel, pedals, a dashboard and optional tilt steering. Twenty-two drives cover signals, lights and signs, road markings and the rules of the road, indicators, hazards, horn, following distance, the zipper principle, emergency vehicles, cyclists, pedestrians and school buses, each followed by a quiz.">
+<title>UAE Driving Theory 3D · L1 and L2</title>
+<meta name="claude:search" content="A landscape 3D driving practice game for lessons L1 and L2 of a UAE driving course, with an on-screen steering wheel, pedals, a dashboard, mirror checks, a reverse gear and optional tilt steering. L1 covers signals, lights, signs, road markings, the rules of the road, indicators, hazards, horn, distance, emergency vehicles, cyclists and pedestrians. L2 covers positioning inside the city, lanes, U-turns, roundabouts, lane changes, congestion, overtaking rules, elderly people and children, stopping and parking, hill parking and reversing. Every drive ends with a quiz.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#05070a;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -19,13 +19,14 @@ svg{display:block}
 #topL,#topR{position:absolute;top:calc(var(--u)*2.4);display:flex;gap:calc(var(--u)*1.6)}
 #topL{left:calc(var(--u)*3)}#topR{right:calc(var(--u)*3)}
 #zerob,#flipb{display:none}#app.tilt #zerob,#app.tilt #flipb{display:flex}
-#mission{position:absolute;top:calc(var(--u)*2.4);left:50%;transform:translateX(-50%);width:max-content;max-width:min(52%,calc(var(--u)*118));background:linear-gradient(rgba(16,22,31,.84),rgba(10,14,20,.76));border:1px solid rgba(255,255,255,.13);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*1.3) calc(var(--u)*2.8);box-shadow:0 4px 16px rgba(0,0,0,.35);text-align:center;cursor:pointer}
+#mission{position:absolute;top:calc(var(--u)*14.6);left:50%;transform:translateX(-50%);width:max-content;max-width:min(52%,calc(var(--u)*118));background:linear-gradient(rgba(16,22,31,.84),rgba(10,14,20,.76));border:1px solid rgba(255,255,255,.13);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*1.3) calc(var(--u)*2.8);box-shadow:0 4px 16px rgba(0,0,0,.35);text-align:center;cursor:pointer}
 #tt{font-weight:800;font-size:calc(var(--u)*3.2);letter-spacing:.2px}
 #td{font-size:calc(var(--u)*2.55);line-height:1.35;opacity:.9;margin-top:calc(var(--u)*.6)}
 #mission.min #td{display:none}
-#msg{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-weight:800;font-size:calc(var(--u)*3.6);text-align:center;background:rgba(10,14,20,.7);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*4);padding:calc(var(--u)*1.1) calc(var(--u)*3.2);width:max-content;max-width:62%;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+#app.mx #msg{top:37%}
+#msg{position:absolute;left:50%;top:calc(var(--u)*22.5);transform:translateX(-50%);font-weight:800;font-size:calc(var(--u)*3.6);text-align:center;background:rgba(10,14,20,.7);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*4);padding:calc(var(--u)*1.1) calc(var(--u)*3.2);width:max-content;max-width:62%;pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 #msg:empty{display:none}
-#note{position:absolute;left:50%;top:calc(var(--u)*16);transform:translateX(-50%);font-size:calc(var(--u)*2.6);background:rgba(10,14,20,.9);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1) calc(var(--u)*2.4);display:none;z-index:4;width:max-content;max-width:64%;text-align:center}
+#note{position:absolute;left:50%;top:auto;bottom:calc(var(--u)*29);transform:translateX(-50%);font-size:calc(var(--u)*2.6);background:rgba(10,14,20,.9);border:1px solid rgba(255,255,255,.12);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1) calc(var(--u)*2.4);display:none;z-index:4;width:max-content;max-width:64%;text-align:center}
 #wheel{position:absolute;left:calc(var(--u)*2.6);bottom:calc(var(--u)*2);width:calc(var(--u)*45);height:calc(var(--u)*45);touch-action:none;cursor:grab}
 #wheel svg{width:100%;height:100%;will-change:transform;filter:drop-shadow(0 calc(var(--u)*.9) calc(var(--u)*1.3) rgba(0,0,0,.5))}
 #app.tilt #wheel{display:none}
@@ -53,6 +54,19 @@ svg{display:block}
 #gauge{position:relative;width:calc(var(--u)*23);height:calc(var(--u)*23);margin-top:calc(var(--u)*-7.5)}
 #spdc{width:100%;height:100%;filter:drop-shadow(0 calc(var(--u)*.6) calc(var(--u)*1.2) rgba(0,0,0,.6))}
 #lim{position:absolute;right:calc(var(--u)*-3);top:calc(var(--u)*-.6);width:calc(var(--u)*7.6);height:calc(var(--u)*7.6);border-radius:50%;background:#fff;border:calc(var(--u)*1.05) solid #d62828;color:#111;font-weight:900;font-size:calc(var(--u)*2.9);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+#mirror{position:absolute;top:calc(var(--u)*1.6);left:calc(50% - var(--u)*23);width:calc(var(--u)*46);height:calc(var(--u)*11.5);border-radius:calc(var(--u)*3.2);background:linear-gradient(#2a3441,#151b23);border:calc(var(--u)*.8) solid #0b0e12;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.6) rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.3);color:#9fb0c0;cursor:pointer;font-weight:800;font-size:calc(var(--u)*2.3);letter-spacing:.8px}
+#mirror svg{height:52%}
+#mirror.on{background:transparent}
+#mirror.on>*{visibility:hidden}
+#gearb{position:absolute;right:calc(var(--u)*3.2);bottom:calc(var(--u)*27.5);display:none;flex-direction:column;align-items:center;justify-content:space-between;width:calc(var(--u)*10);height:calc(var(--u)*19);padding:calc(var(--u)*1.6) 0;border-radius:calc(var(--u)*5);background:linear-gradient(#2b333d,#10141a);border:1px solid rgba(255,255,255,.16);box-shadow:0 2px 8px rgba(0,0,0,.4);font-weight:900;font-size:calc(var(--u)*3.8);color:#56616d}
+#gearb i{width:calc(var(--u)*1.2);flex:1;margin:calc(var(--u)*.8) 0;border-radius:4px;background:#05070a}
+#app.rev #gearb{display:flex}
+#gD.on{color:#fff;text-shadow:0 0 calc(var(--u)*1.2) rgba(110,190,255,.9)}
+#gR.on{color:#ff6b6b;text-shadow:0 0 calc(var(--u)*1.2) rgba(255,90,90,.9)}
+#acts{position:absolute;right:calc(var(--u)*3.2);bottom:calc(var(--u)*28);display:none;flex-direction:column;gap:calc(var(--u)*1.3);align-items:stretch}
+#app.acts #acts{display:flex}
+.act{padding:calc(var(--u)*1.7) calc(var(--u)*2.8);border-radius:calc(var(--u)*2.4);background:rgba(14,19,27,.9);border:1px solid rgba(255,255,255,.2);font-weight:800;font-size:calc(var(--u)*2.7);text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.act.on{background:rgba(26,120,74,.92);border-color:#58e08f}
 #modal{position:absolute;inset:0;background:rgba(5,8,12,.74);display:flex;align-items:center;justify-content:center;padding:calc(var(--u)*3);z-index:10}
 #box{background:#17202c;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;max-width:min(640px,96%);width:100%;max-height:100%;overflow:auto;line-height:1.45;font-size:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
 #box h2{font-size:19px;margin-bottom:8px}#box h3{font-size:14px;margin:10px 0 2px;color:#8cc}#box ul{padding-left:18px;margin:6px 0}#box li{margin:4px 0}
@@ -68,6 +82,9 @@ svg{display:block}
  <div id="topL"><button class="ib" data-t="m" title="Menu (M)"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="ib" data-t="c" id="camb" title="Camera view (C)"><svg viewBox="0 0 24 24"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11.5h-17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
  <div id="mission"><div id="tt"></div><div id="td"></div></div>
  <div id="topR"><button class="ib" data-t="z" id="zerob" title="Recentre tilt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="ib" data-t="x" id="flipb" title="Reverse tilt direction"><svg viewBox="0 0 24 24"><path d="M6 8h12l-3.5-3.5M18 16H6l3.5 3.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" data-t="t" id="tiltb" title="Tilt steering"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-16 12 12)"/><path d="M3.5 5.2A9.5 9.5 0 0 1 10 2.6M20.5 18.8a9.5 9.5 0 0 1-6.5 2.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button class="ib" data-t="f" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+ <div id="mirror" data-t="v" title="Check mirrors and blind spot (V)"><svg viewBox="0 0 30 18"><path d="M2 9c4-6.5 22-6.5 26 0c-4 6.5-22 6.5-26 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg><span>MIRRORS</span></div>
+ <button id="gearb" data-t="r" title="Gear: drive or reverse (R)"><span id="gD">D</span><i></i><span id="gR">R</span></button>
+ <div id="acts"></div>
  <div id="msg"></div>
  <div id="note"></div>
  <div id="wheel"><svg viewBox="0 0 200 200"><defs><radialGradient id="whub" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#4c535d"/><stop offset="1" stop-color="#15181c"/></radialGradient><linearGradient id="wrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#444a53"/><stop offset=".5" stop-color="#22262c"/><stop offset="1" stop-color="#0f1114"/></linearGradient><linearGradient id="wsp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4048"/><stop offset="1" stop-color="#1a1d22"/></linearGradient></defs>
@@ -185,7 +202,8 @@ function label(text,w,h,bg,fg){const c=document.createElement('canvas');c.width=
  g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';let f=140;g.font='bold '+f+'px sans-serif';while(g.measureText(text).width>472&&f>28){f-=6;g.font='bold '+f+'px sans-serif'}
  g.fillText(text,256,c.height/2+4);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXANI;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}));m.castShadow=true;return m}
 /* sign drawings (used in 3D and in the quiz popup) */
-function drawSign(c,kind,text,t2,sc){sc=sc||1;const g=c.getContext('2d'),wide=kind=='dir'||kind=='temp'||kind=='plate';c.width=256*sc;c.height=(wide?128:256)*sc;g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,256,256);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+const WIDE={dir:1,temp:1,plate:1,lanes:1,oneway:1,privat:1};
+function drawSign(c,kind,text,t2,sc){sc=sc||1;const g=c.getContext('2d'),wide=!!WIDE[kind];c.width=256*sc;c.height=(wide?128:256)*sc;g.setTransform(sc,0,0,sc,0,0);g.clearRect(0,0,256,256);g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
  const poly=(pts,fill,stroke,lw)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=fill;g.fill();if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke()}};
  if(kind=='warn'){poly([[128,16],[242,226],[14,226]],'#fff','#d62828',22);g.fillStyle='#111';g.font='bold 120px sans-serif';g.fillText('!',128,168)}
  else if(kind=='prohib'){g.beginPath();g.arc(128,128,108,0,7);g.fillStyle='#fff';g.fill();g.lineWidth=26;g.strokeStyle='#d62828';g.stroke();g.fillStyle='#111';g.font='bold 120px sans-serif';g.fillText('P',128,134);g.beginPath();g.moveTo(58,58);g.lineTo(198,198);g.lineWidth=22;g.stroke()}
@@ -194,15 +212,16 @@ function drawSign(c,kind,text,t2,sc){sc=sc||1;const g=c.getContext('2d'),wide=ki
  else if(kind=='plate'){g.fillStyle='#fff';g.fillRect(0,0,256,128);g.lineWidth=8;g.strokeStyle='#111';g.strokeRect(4,4,248,120);g.fillStyle='#111';g.font='bold 60px sans-serif';g.fillText(text||'500 m',128,66)}
  else if(kind=='temp'){g.fillStyle='#ff8a00';g.fillRect(0,0,256,128);g.lineWidth=8;g.strokeStyle='#111';g.strokeRect(5,5,246,118);g.fillStyle='#111';g.font='bold 40px sans-serif';g.fillText('ROAD WORKS',128,50);g.font='bold 30px sans-serif';g.fillText('SLOW DOWN',128,92)}
  else if(kind=='give'){poly([[14,30],[242,30],[128,232]],'#fff','#d62828',22)}
- else if(kind=='stop'){const p=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;p.push([128+120*Math.cos(a),128+120*Math.sin(a)])}poly(p,'#c1121f','#fff',8);g.fillStyle='#fff';g.font='bold 62px sans-serif';g.fillText('STOP',128,132)}}
+ else if(kind=='stop'){const p=[];for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4;p.push([128+120*Math.cos(a),128+120*Math.sin(a)])}poly(p,'#c1121f','#fff',8);g.fillStyle='#fff';g.font='bold 62px sans-serif';g.fillText('STOP',128,132)}
+ else drawSign2(g,kind,text,t2,poly)}
 function signMesh(kind,text,w,t2){const c=document.createElement('canvas');drawSign(c,kind,text,t2,2);const h=w*c.height/c.width,t=new THREE.CanvasTexture(c);t.anisotropy=MAXANI;
  const g=new THREE.Group(),f=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.1}));f.castShadow=true;g.add(f);
  const b=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshLambertMaterial({color:0x9aa0a6,map:t,alphaTest:.1}));b.rotation.y=Math.PI;b.position.z=-.01;g.add(b);return g}
 function post(h,p,x,z){const m=new THREE.Mesh(new THREE.CylinderGeometry(.055,.065,h,10),new THREE.MeshLambertMaterial({color:0x9da3a9}));m.position.set(x||0,h/2,z||0);sh(m);p.add(m);return m}
-function sign(kind,x,z,o){o=o||{};const g=new THREE.Group(),w=o.w||1.7,wide=kind=='dir'||kind=='temp'||kind=='plate';const m=signMesh(kind,o.text,w,o.t2);const h=wide?w/2:w;const y=o.y||(o.plate?3.9:3.2);
+function sign(kind,x,z,o){o=o||{};const g=new THREE.Group(),w=o.w||1.7,wide=!!WIDE[kind];const m=signMesh(kind,o.text,w,o.t2);const h=wide?w/2:w;const y=o.y||(o.plate?3.9:3.2);
  post(y+h/2-.05,g,0,-.03);m.position.set(0,y,.06);g.add(m);
  if(o.plate){const p=signMesh('plate',o.plate,1.2);p.position.set(0,y-h/2-.45,.06);g.add(p)}
- g.position.set(x,0,z);scene.add(g);return g}
+ if(o.rot)g.rotation.y=o.rot;g.position.set(x,o.gy||0,z);scene.add(g);return g}
 /* ---------- vehicles ---------- */
 let VG=null;
 function vShape(a,wz,ar,cy,top){const s=new THREE.Shape();s.moveTo(a-.06,.3);for(const z of[...wz].sort((p,q)=>q-p)){s.lineTo(z+ar,.3);s.absarc(z,cy,ar,0,Math.PI,false)}
@@ -258,7 +277,7 @@ function vehicle(color,o){o=o||{};const G=VGEO(),g=new THREE.Group(),body=new TH
  g.wheels=[];for(const z of wz)for(const s of[-1,1]){const p=new THREE.Group();p.position.set(s*(big?wx:wx),big?.47:.35,z);const t=new THREE.Mesh(big?G.btire:G.tire,G.tireM);t.castShadow=true;p.add(t);g.add(p);g.wheels.push({p,t,front:z<0})}
  g.lamps={l:[],r:[]};
  for(const[k,x]of[['l',-.8],['r',.8]])for(const z of[front-.005,rear+.005])g.lamps[k].push(lampBox(.16,.1,x,z<0?lampY-.1:tailY-.12,z,0x553300));
- g.spin=0;g.px=0;g.pz=0;scene.add(g);VEH.push(g);if(o.player)g.userData.player=1;
+ g.spin=0;g.px=0;g.pz=0;g.rotation.order='YXZ';g.len=len;g.wid=2;scene.add(g);VEH.push(g);if(o.player){g.userData.player=1;g.revl=[-1,1].map(s=>lampBox(.2,.07,s*.6,.66,rear-.012,0x3a3a3a))}
  if(o.player){const s=new THREE.Mesh(new THREE.BoxGeometry(.95,.3,.34),[mat(0xffffff),mat(0xffffff),mat(0xffffff),mat(0xffffff),new THREE.MeshLambertMaterial({map:TX().lsign}),new THREE.MeshLambertMaterial({map:TX().lsign})]);s.position.set(0,1.7,.25);sh(s);body.add(s);const sp=new THREE.SpotLight(0xfff0cc,0,70,.62,.55,1.2);sp.position.set(0,.85,-2.1);sp.target.position.set(0,0,-20);body.add(sp);body.add(sp.target);g.spot=sp}
  return g}
 function interior(g){const I=new THREE.Group(),add=(geo,c,x,y,z)=>{const m=new THREE.Mesh(geo,typeof c=='number'?mat(c):c);m.position.set(x,y,z);I.add(m);return m};
@@ -279,7 +298,7 @@ function person(x,z,c){const g=new THREE.Group(),skin=0xc8936c,pants=0x27324a;
  g.legs=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.1,.84,0);g.add(p);add(new THREE.BoxGeometry(.16,.8,.19),pants,0,-.41,0,p);add(new THREE.BoxGeometry(.17,.08,.26),0x202226,0,-.8,.04,p);return p});
  add(new THREE.CylinderGeometry(.23,.2,.62,10),c,0,1.15,0);
  g.arms=[-1,1].map(s=>{const p=new THREE.Group();p.position.set(s*.29,1.42,0);g.add(p);add(new THREE.BoxGeometry(.12,.56,.14),c,0,-.27,0,p);add(new THREE.SphereGeometry(.065,8,6),skin,0,-.58,0,p);return p});
- add(new THREE.CylinderGeometry(.06,.07,.1,8),skin,0,1.5,0);add(new THREE.SphereGeometry(.14,14,10),skin,0,1.64,0);const hr=add(new THREE.SphereGeometry(.145,14,8,0,Math.PI*2,0,Math.PI*.52),0x2a1d14,0,1.665,-.005);
+ add(new THREE.CylinderGeometry(.06,.07,.1,8),skin,0,1.5,0);add(new THREE.SphereGeometry(.14,14,10),skin,0,1.64,0);const hr=add(new THREE.SphereGeometry(.145,14,8,0,Math.PI*2,0,Math.PI*.52),0x2a1d14,0,1.665,-.005);g.hair=hr;
  g.position.set(x,0,z);g.ph=0;g.px=x;g.pz=z;scene.add(g);WALK.push(g);return g}
 function worker(x,z){const g=person(x,z,0xff7a00);box(.42,.1,.42,0xffd60a,0,1.82,0,g);return g}
 function cone(x,z){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.ConeGeometry(.28,.75,16),mat(0xff6a00));m.position.y=.45;sh(m);g.add(m);const b=new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.13,16),mat(0xf2f2f2));b.position.y=.5;g.add(b);box(.6,.06,.6,0x222222,0,.03,0,g);g.position.set(x,0,z);scene.add(g);return g}
@@ -333,7 +352,7 @@ function dress(){const M=ENV.main;if(!M)return;srand(li*7919+101);const E=EM(),B
   for(let z=t.z1-4;z>t.z0+3;z-=13){const k=Math.round(z/13);const lamp=k%2==0,x=t.s*(t.e+(lamp?.55:SW-1.05)),r=rect(x-.6,x+.6,z-.6,z+.6);if(hits(r,objs,1.4))continue;
    if(lamp){addB('metal',new THREE.CylinderGeometry(.07,.1,7.6,8).toNonIndexed().translate(x,3.95,z));addB('metal',boxGeo(1.7,.09,.09).translate(x-t.s*.85,7.6,z));addB('lamp',boxGeo(.62,.13,.3).translate(x-t.s*1.55,7.52,z))}
    else palmGeo(addB,x,z,6+rnd()*2.5)}}
- const jr=ENV.roads.filter(r=>!par(r)&&!(r.x0<=M.x0+.01&&r.x1>=M.x1-.01&&r.z1-r.z0>50));
+ const jr=ENV.roads.filter(r=>!par(r)&&!(r.x0>=M.x0-.01&&r.x1<=M.x1+.01&&r.z1-r.z0>50));
  for(const s of[-1,1])for(let row=0;row<2;row++){let z=zA;
   while(z>zB-8){const len=row?16+rnd()*16:9+rnd()*12,gap=row?2+rnd()*4:1.4+rnd()*2.4,z1=z,z0=z-len,e=edgeMax(s,z0,z1);
    const xf=e+SW+(row?17+rnd()*4:.5),dep=row?12+rnd()*9:8+rnd()*5,r=s>0?rect(xf,xf+dep,z0,z1):rect(-xf-dep,-xf,z0,z1);
@@ -353,6 +372,259 @@ function building(addB,r,row){const w=r.x1-r.x0,d=r.z1-r.z0,cx=(r.x0+r.x1)/2,cz=
  for(const[a,b,c,e]of[[w+.3,.6,.3,[cx,h+.3,r.z0]],[w+.3,.6,.3,[cx,h+.3,r.z1]],[.3,.6,d,[r.x0,h+.3,cz]],[.3,.6,d,[r.x1,h+.3,cz]]])addB('trim',boxGeo(a,b,c).translate(e[0],e[1],e[2]));
  if(rnd()<.8)addB('roofp',boxGeo(1.4,.9,1.1).translate(cx+(rnd()-.5)*(w-3),h+.45,cz+(rnd()-.5)*(d-3)));
  if(rnd()<.6)addB('roofp',new THREE.CylinderGeometry(.65,.65,1.3,12).toNonIndexed().translate(cx+(rnd()-.5)*(w-3),h+.65,cz+(rnd()-.5)*(d-3)))}
+
+/* ---------- L2 engine: collisions, paths, lanes, roads, roundabouts, hills, props ---------- */
+const TAU=Math.PI*2,clamp=(v,a,b)=>v<a?a:v>b?b:v,wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a)),hOf=(dx,dz)=>Math.atan2(-dx,-dz);
+let ASM=null;function ASPH(){if(!ASM){ASM=new THREE.MeshLambertMaterial({color:new THREE.Color(0x3a3d42).multiplyScalar(1.16),map:TX().asphalt});ASM.userData.keep=1}return ASM}
+/* rotated-box overlap; heading convention: forward = (-sin h, -cos h) */
+function obb(ax,az,ah,al,aw,bx,bz,bh,bl,bw){const dx=bx-ax,dz=bz-az,af=[-Math.sin(ah),-Math.cos(ah)],ar=[Math.cos(ah),-Math.sin(ah)],bf=[-Math.sin(bh),-Math.cos(bh)],br=[Math.cos(bh),-Math.sin(bh)];
+ for(const n of[af,ar,bf,br]){const d=Math.abs(dx*n[0]+dz*n[1]),ra=al*Math.abs(af[0]*n[0]+af[1]*n[1])+aw*Math.abs(ar[0]*n[0]+ar[1]*n[1]),rb=bl*Math.abs(bf[0]*n[0]+bf[1]*n[1])+bw*Math.abs(br[0]*n[0]+br[1]*n[1]);if(d>ra+rb)return false}return true}
+function vhit(v,m){if(!v||!v.visible)return false;m=m||0;return obb(S.x,S.z,S.h,2.25+m,.95+m,v.position.x,v.position.z,v.rotation.y,(v.len||4.4)/2,(v.wid||2)/2)}
+function phit(p,m){if(!p||!p.visible)return false;m=m||0;return obb(S.x,S.z,S.h,2.25+m,.95+m,p.position.x,p.position.z,0,.32,.32)}
+const fpt=(d)=>[S.x-Math.sin(S.h)*(d||2.2),S.z-Math.cos(S.h)*(d||2.2)];
+/* ---------- paths and scripted traffic ---------- */
+class Path{constructor(x,z){this.x=[];this.z=[];this.s=[];if(x!==undefined)this.pt(x,z)}
+ pt(x,z){const n=this.x.length;if(n){const d=Math.hypot(x-this.x[n-1],z-this.z[n-1]);if(d<1e-4)return this;this.s.push(this.s[n-1]+d)}else this.s.push(0);this.x.push(x);this.z.push(z);return this}
+ last(){const n=this.x.length-1;return[this.x[n],this.z[n]]}
+ line(x,z){const[x0,z0]=this.last(),k=Math.max(1,Math.ceil(Math.hypot(x-x0,z-z0)/2));for(let i=1;i<=k;i++)this.pt(x0+(x-x0)*i/k,z0+(z-z0)*i/k);return this}
+ arc(cx,cz,r,a0,a1){const k=Math.max(2,Math.ceil(Math.abs(a1-a0)*r));for(let i=0;i<=k;i++){const a=a0+(a1-a0)*i/k;this.pt(cx+r*Math.sin(a),cz+r*Math.cos(a))}return this}
+ bez(x1,z1,x2,z2){const[x0,z0]=this.last();for(let i=1;i<=24;i++){const t=i/24,u=1-t;this.pt(u*u*x0+2*u*t*x1+t*t*x2,u*u*z0+2*u*t*z1+t*t*z2)}return this}
+ get len(){return this.s[this.s.length-1]}
+ at(s){const A=this.s,n=A.length;if(s<=0)return[this.x[0],this.z[0]];if(s>=A[n-1])return[this.x[n-1],this.z[n-1]];let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(A[m]<=s)lo=m;else hi=m}const t=(s-A[lo])/(A[hi]-A[lo]);return[this.x[lo]+(this.x[hi]-this.x[lo])*t,this.z[lo]+(this.z[hi]-this.z[lo])*t]}
+ head(s){s=clamp(s,0,this.len);const a=this.at(s-1.2),b=this.at(s+1.2);return hOf(b[0]-a[0],b[1]-a[1])}
+ near(x,z){let b=0,bd=1e9;for(let i=0;i<this.x.length;i++){const d=(this.x[i]-x)**2+(this.z[i]-z)**2;if(d<bd){bd=d;b=i}}return this.s[b]}}
+const AG=[];
+function agent(v,p,o){const a=Object.assign({v,p,s:0,sp:0,vt:10,acc:2.6,dec:7,lim:null},o||{});if(a.sp===undefined)a.sp=0;AG.push(a);if(a.hidden){v.visible=false}agPlace(a);return a}
+function agPlace(a){const[x,z]=a.p.at(a.s);a.v.position.x=x;a.v.position.z=z;a.v.rotation.y=a.p.head(a.s)}
+function agStep(a,dt){if(a.off||a.wait)return;let vt=a.vt;if(a.lim!=null)vt=Math.min(vt,Math.max(0,(a.lim-a.s-.3)*1.15));
+ if(a.lead){const g=a.lead();if(g!=null)vt=Math.min(vt,Math.max(0,(g-(a.gap||3))/1.2))}
+ const ov=a.sp;a.sp+=clamp(vt-a.sp,-a.dec*dt,a.acc*dt);if(a.sp<0)a.sp=0;a.v.braking=a.sp<ov-.02||(a.sp<.3&&vt<.3);a.s+=a.sp*dt;
+ if(a.s>=a.p.len){a.s=a.p.len;a.done=1;if(a.hideEnd){a.v.visible=false;a.off=1}}agPlace(a)}
+/* distance from agent a forward to the player along its path (player inside its corridor), else null */
+function gapToPlayer(a,w){const[x,z]=a.p.at(a.s),h=a.v.rotation.y,fx=-Math.sin(h),fz=-Math.cos(h),dx=S.x-x,dz=S.z-z,ahead=dx*fx+dz*fz,side=Math.abs(dx*fz-dz*fx);return ahead>0&&side<(w||2.3)?ahead-((a.v.len||4.4)/2+2.25):null}
+/* ---------- markings, merged per colour ---------- */
+const MK={g:{},palms:[],reset(){this.g={};this.palms=[]},add(col,w,d,x,z,y,rot){const g=new THREE.PlaneGeometry(w,d);g.rotateX(-Math.PI/2);if(rot)g.rotateY(rot);g.translate(x,y||.03,z);(this.g[col]=this.g[col]||[]).push(g.toNonIndexed())},
+ flush(){for(const c in this.g){const m=new THREE.Mesh(mergeGeos(this.g[c]),mat(+c));m.receiveShadow=true;m.userData.surf=1;scene.add(m)}this.g={};
+  if(this.palms.length){const B={},E=EM(),addB=(k,g)=>(B[k]=B[k]||[]).push(g);srand(li*31+7);for(const[x,z,h]of this.palms)palmGeo(addB,x,z,h);for(const k in B){const m=new THREE.Mesh(mergeGeos(B[k]),E[k]);m.castShadow=true;m.receiveShadow=true;if(k=='frond')m.customDepthMaterial=E.frondDepth;scene.add(m)}this.palms=[]}}};
+function subGaps(iv,gaps){for(const[a,b]of(gaps||[])){const n=[];for(const[p,q]of iv){if(b>=p||a<=q){n.push([p,q]);continue}if(a<p)n.push([p,a]);if(b>q)n.push([b,q])}iv=n}return iv}
+/* line along z at x (axis 'z') or along x at z (axis 'x'); from a0 down to a1; kind s|d|l */
+function mkA(ax,c,a0,a1,kind,col,gaps){col=col||0xffffff;for(const[p,q]of subGaps([[a0,a1]],gaps)){const L_=p-q;if(L_<=.05)continue;
+ if(kind=='s'){ax=='z'?MK.add(col,.15,L_,c,(p+q)/2):MK.add(col,L_,.15,(p+q)/2,c)}
+ else{const on=kind=='l'?6:3.5,per=kind=='l'?9:9;for(let u=p;u-on>q-.01;u-=per)ax=='z'?MK.add(col,.15,on,c,u-on/2):MK.add(col,on,.15,u-on/2,c)}}}
+const mkZ=(x,z0,z1,kind,col,gaps)=>mkA('z',x,z0,z1,kind,col,gaps),mkX=(z,x0,x1,kind,col,gaps)=>mkA('x',z,x0,x1,kind,col,gaps);
+/* lane arrows painted on the road */
+const ATX={};function arrowGlyph(g,k){g.fillStyle=g.strokeStyle='#fff';g.lineWidth=20;g.lineCap='butt';g.lineJoin='miter';
+ const stem=y0=>g.fillRect(54,y0,20,310-y0);
+ const up=()=>{stem(118);g.beginPath();g.moveTo(64,14);g.lineTo(20,120);g.lineTo(108,120);g.fill()};
+ const lf=()=>{g.beginPath();g.moveTo(64,236);g.quadraticCurveTo(64,170,40,170);g.stroke();g.beginPath();g.moveTo(2,170);g.lineTo(42,134);g.lineTo(42,206);g.fill()};
+ const rt=()=>{g.beginPath();g.moveTo(64,236);g.quadraticCurveTo(64,170,88,170);g.stroke();g.beginPath();g.moveTo(126,170);g.lineTo(86,134);g.lineTo(86,206);g.fill()};
+ const ut=()=>{g.beginPath();g.moveTo(64,240);g.lineTo(64,96);g.arc(38,96,26,0,Math.PI,true);g.lineTo(12,128);g.stroke();g.beginPath();g.moveTo(12,170);g.lineTo(-10,126);g.lineTo(34,126);g.fill()};
+ if(k=='S')up();else if(k=='L'){stem(230);lf()}else if(k=='R'){stem(230);rt()}else if(k=='SR'){up();rt()}else if(k=='SL'){up();lf()}else if(k=='LU'){stem(230);ut();lf()}else if(k=='U'){stem(230);ut()}}
+function arrowTex(k){if(ATX[k])return ATX[k];const c=document.createElement('canvas');c.width=128;c.height=320;arrowGlyph(c.getContext('2d'),k);const t=new THREE.CanvasTexture(c);t.anisotropy=MAXANI;t.isKeep=1;return ATX[k]=t}
+function roadArrow(k,x,z,h){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.8,4.5),new THREE.MeshLambertMaterial({map:arrowTex(k),transparent:true,alphaTest:.4,depthWrite:false}));m.geometry.rotateX(-Math.PI/2);m.rotation.y=h||0;m.position.set(x,.036,z);m.receiveShadow=true;m.userData.surf=1;scene.add(m);return m}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawSign2(g,kind,text,t2,poly){const circ=(fill,ring,rw)=>{g.beginPath();g.arc(128,128,110,0,TAU);g.fillStyle=fill;g.fill();if(ring){g.lineWidth=rw||24;g.strokeStyle=ring;g.stroke()}};
+ const tri=()=>poly([[128,16],[242,226],[14,226]],'#fff','#d62828',22);g.lineCap='round';
+ const fig=(x,y,s,cane)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=g.strokeStyle='#111';g.beginPath();g.arc(0,-46,11,0,TAU);g.fill();g.lineWidth=12;g.beginPath();g.moveTo(0,-32);g.lineTo(cane?6:0,4);g.moveTo(cane?6:0,4);g.lineTo(-10,40);g.moveTo(cane?6:0,4);g.lineTo(14,40);g.moveTo(-2,-24);g.lineTo(cane?22:-16,-4);g.moveTo(-2,-24);g.lineTo(cane?-14:16,-6);g.stroke();if(cane){g.lineWidth=5;g.beginPath();g.moveTo(22,-4);g.lineTo(26,40);g.stroke()}g.restore()};
+ if(kind=='nostop'||kind=='nopark'){circ('#1257b5','#d62828',26);g.strokeStyle='#d62828';g.lineWidth=22;g.beginPath();g.moveTo(52,52);g.lineTo(204,204);if(kind=='nostop'){g.moveTo(204,52);g.lineTo(52,204)}g.stroke()}
+ else if(kind=='park'){rr(g,14,14,228,228,28);g.fillStyle='#1257b5';g.fill();g.lineWidth=8;g.strokeStyle='#fff';rr(g,24,24,208,208,20);g.stroke();g.fillStyle='#fff';g.font='bold 168px sans-serif';g.fillText('P',128,140)}
+ else if(kind=='round'){circ('#1257b5','#fff',8);g.strokeStyle=g.fillStyle='#fff';g.lineWidth=20;g.lineCap='butt';for(let k=0;k<3;k++){const a0=k*TAU/3-.4;g.beginPath();g.arc(128,128,60,a0+.45,a0+1.75);g.stroke();const a=a0+.45,px=128+60*Math.cos(a),py=128+60*Math.sin(a),tx=Math.sin(a),ty=-Math.cos(a),nx=Math.cos(a),ny=Math.sin(a);g.beginPath();g.moveTo(px+tx*24,py+ty*24);g.lineTo(px+nx*20,py+ny*20);g.lineTo(px-nx*20,py-ny*20);g.fill()}}
+ else if(kind=='uturn'){circ('#1257b5','#fff',8);g.save();g.translate(78,44);g.scale(.62,.55);arrowGlyph(g,'U');g.restore()}
+ else if(kind=='keepr'){circ('#1257b5','#fff',8);g.save();g.translate(128,128);g.rotate(Math.PI*.75);g.translate(-40,-100);g.scale(.62,.62);arrowGlyph(g,'S');g.restore()}
+ else if(kind=='kids'){tri();fig(104,168,.9);fig(150,178,.72)}
+ else if(kind=='elder'){tri();fig(118,172,.95,1)}
+ else if(kind=='hill'){tri();g.fillStyle='#111';g.beginPath();g.moveTo(56,196);g.lineTo(200,196);g.lineTo(200,112);g.closePath();g.fill();g.font='bold 40px sans-serif';g.fillText(text||'12%',104,150)}
+ else if(kind=='lanes'){g.fillStyle='#1257b5';rr(g,4,4,248,120,12);g.fill();const ks=(text||'LU,S,SR').split(','),n=ks.length,w=248/n;g.strokeStyle='#fff';g.lineWidth=4;for(let i=1;i<n;i++){g.beginPath();g.moveTo(4+i*w,14);g.lineTo(4+i*w,114);g.stroke()}
+  ks.forEach((k,i)=>{g.save();g.translate(4+i*w+w/2-128*.3/2,10);g.scale(.3,.32);arrowGlyph(g,k);g.restore()})}
+ else if(kind=='oneway'){g.fillStyle='#1257b5';rr(g,4,14,248,100,10);g.fill();g.fillStyle='#fff';g.fillRect(30,56,150,18);g.beginPath();g.moveTo(232,64);g.lineTo(176,30);g.lineTo(176,98);g.fill();g.font='bold 26px sans-serif';g.fillText(text||'ONE WAY',100,96)}
+ else if(kind=='ped'){g.fillStyle='#1257b5';rr(g,14,14,228,228,22);g.fill();poly([[128,34],[226,210],[30,210]],'#fff');g.fillStyle='#111';for(let i=0;i<5;i++)g.fillRect(64+i*26,186,15,16);fig(128,140,.82)}
+ else if(kind=='speed'){circ('#fff','#d62828',26);g.fillStyle='#111';g.font='bold 104px sans-serif';g.fillText(text||'40',128,134)}
+ else if(kind=='privat'){g.fillStyle='#fff';g.fillRect(4,10,248,108);g.lineWidth=6;g.strokeStyle='#c1121f';g.strokeRect(8,14,240,100);g.fillStyle='#c1121f';g.font='bold 30px sans-serif';g.fillText('PRIVATE',128,46);g.fillText('ENTRANCE',128,84)}}
+/* ---------- roads ---------- */
+function lineSet(x0,x1,zs,ze,o){const n=o.n||2,w=(x1-x0)/n,g=o.gaps||[],yl=o.dir>0?x0+.2:x1-.2,wl=o.dir>0?x1-.2:x0+.2;
+ mkZ(yl,zs,ze,'s',0xffcc00,g);mkZ(wl,zs,ze,'s',0xffffff,g);
+ for(let k=1;k<n;k++){const x=x0+k*w,sol=o.solid||[];mkZ(x,zs,ze,'d',0xffffff,g.concat(sol));for(const s of sol)mkZ(x,s[0],s[1],'s',0xffffff,g)}}
+function median(x0,x1,zs,ze,gaps,palm){for(const[p,q]of subGaps([[zs,ze]],gaps)){if(p-q<1)continue;const w=x1-x0,cx=(x0+x1)/2;box(w,.24,p-q,0xd9d4c7,cx,.12,(p+q)/2).castShadow=false;flat(w-.36,p-q-.36,0x5d9442,cx,(p+q)/2,.245);
+  if(palm!==false&&w>=1.6)for(let z=p-6;z>q+4;z-=16)MK.palms.push([cx,z,5.5+((z*7.3)%1.7+1.7)%1.7])}}
+function dualZ(zs,ze,o){o=o||{};const m=o.med==null?2:o.med,n=o.n||2,W=n*3.5,g=o.gaps||[];road(m,m+W,zs,ze);road(-m-W,-m,zs,ze);
+ lineSet(m,m+W,zs,ze,{n,dir:1,gaps:g,solid:o.solidN});lineSet(-m-W,-m,zs,ze,{n,dir:-1,gaps:g,solid:o.solidS});
+ if(m>0)median(-m,m,zs,ze,g.concat(o.mgaps||[]),o.palm);ENV.main={x0:-m-W,x1:m+W,zs,ze};return{m,W}}
+function twoZ(zs,ze,o){o=o||{};const n=o.n||1,W=n*3.5,g=o.gaps||[];road(-W,W,zs,ze);
+ mkZ(-W+.2,zs,ze,'s',0xffffff,g);mkZ(W-.2,zs,ze,'s',0xffffff,g);
+ if(o.center!=='none'){if(o.cdouble){mkZ(-.12,zs,ze,'s',0xffcc00,g);mkZ(.12,zs,ze,'s',0xffcc00,g)}else mkZ(0,zs,ze,o.center||'d',0xffffff,g.concat(o.csolid||[]));for(const s of(o.csolid||[]))mkZ(0,s[0],s[1],'s',0xffffff,g)}
+ for(let k=1;k<n;k++){mkZ(k*3.5,zs,ze,'d',0xffffff,g.concat(o.solid||[]));mkZ(-k*3.5,zs,ze,'d',0xffffff,g.concat(o.solid||[]));for(const s of(o.solid||[])){mkZ(k*3.5,s[0],s[1],'s');mkZ(-k*3.5,s[0],s[1],'s')}}
+ ENV.main={x0:-W,x1:W,zs,ze};return W}
+function oneZ(x0,n,zs,ze,o){o=o||{};const W=n*3.5;road(x0,x0+W,zs,ze);lineSet(x0,x0+W,zs,ze,{n,dir:1,gaps:o.gaps,solid:o.solid});ENV.main={x0,x1:x0+W,zs,ze};return W}
+function sideX(zc,hw,x0,x1,o){o=o||{};road(x0,x1,zc+hw,zc-hw,.015);const gx=o.gx||[];if(o.center!=='none')mkX(zc,x1,x0,o.center||'d',0xffffff,gx);mkX(zc+hw-.2,x1,x0,'s',0xffffff,gx);mkX(zc-hw+.2,x1,x0,'s',0xffffff,gx)}
+function stopLine(x0,x1,z){MK.add(0xffffff,x1-x0,.45,(x0+x1)/2,z,.035)}
+function giveLine(x0,x1,z){for(let x=x0+.3;x<x1-.2;x+=.9)MK.add(0xffffff,.5,.3,x,z,.035)}
+function zebraX(x0,x1,zc,d){for(let x=x0+.5;x<x1-.3;x+=1.2)MK.add(0xffffff,.6,d||4,x,zc,.04)}
+function walkBox(x0,x1,z0,z1){const w=x1-x0,d=Math.abs(z1-z0),g=uvWorld(boxGeo(w,.15,d,[0,1,2,4,5]).translate((x0+x1)/2,.075,(z0+z1)/2),'top',{su:2,sv:2});const m=new THREE.Mesh(g,EM().walk);m.receiveShadow=true;m.userData.surf=1;scene.add(m);return m}
+/* ---------- roundabouts ---------- */
+const RB={ri:13,rd:16.5,ro:20,li:14.75,lo:18.25};
+function rmap(cx,cz,k,lx,lz){const c=[1,0,-1,0][k&3],s=[0,1,0,-1][k&3];return[cx+lx*c+lz*s,cz-lx*s+lz*c]}
+function rinv(R,k,x,z){const c=[1,0,-1,0][k&3],s=[0,1,0,-1][k&3],dx=x-R.cx,dz=z-R.cz;return[dx*c-dz*s,dx*s+dz*c]}
+function polar(R,x,z){const dx=x-R.cx,dz=z-R.cz;return{r:Math.hypot(dx,dz),th:Math.atan2(dx,dz)}}
+function uvXZ(g,t){const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i)/t,-p.getZ(i)/t);return g}
+function rbt(cx,cz,o){o=o||{};const arms=o.arms||[0,1,2,3],len0=o.len||140,R={cx,cz,arms,ag:[]},LN=k=>(o.lens&&o.lens[k]!=null)?o.lens[k]:len0;
+ const ring=new THREE.Mesh(uvXZ(new THREE.CircleGeometry(RB.ro,96).rotateX(-Math.PI/2).translate(cx,.014,cz),7),ASPH());ring.receiveShadow=true;ring.userData.surf=1;scene.add(ring);
+ ENV.surf.push(rect(cx-RB.ro-.5,cx+RB.ro+.5,cz-RB.ro-.5,cz+RB.ro+.5));
+ const isl=new THREE.Mesh(new THREE.CylinderGeometry(RB.ri,RB.ri,.3,72),mat(0xd9d4c7));isl.position.set(cx,.15,cz);isl.receiveShadow=true;scene.add(isl);
+ const gr=new THREE.Mesh(new THREE.CircleGeometry(RB.ri-.35,72).rotateX(-Math.PI/2),mat(0x5d9442));gr.position.set(cx,.305,cz);gr.receiveShadow=true;scene.add(gr);
+ const bed=new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.6,.5,48),mat(0xb8a27e));bed.position.set(cx,.4,cz);sh(bed);scene.add(bed);
+ const ob=new THREE.Mesh(new THREE.CylinderGeometry(.45,1.4,10,4),mat(0xf3efe6));ob.position.set(cx,5.6,cz);ob.rotation.y=Math.PI/4;sh(ob);scene.add(ob);
+ const ball=new THREE.Mesh(new THREE.SphereGeometry(.75,20,14),new THREE.MeshPhongMaterial({color:0xd4a62a,specular:0xffe9a0,shininess:80}));ball.position.set(cx,11.3,cz);sh(ball);scene.add(ball);
+ for(let k=0;k<6;k++){const a=k*TAU/6+.3;MK.palms.push([cx+8.6*Math.sin(a),cz+8.6*Math.cos(a),6+(k%3)])}
+ for(let a=0;a<TAU;a+=6/RB.rd)MK.add(0xffffff,2.6,.15,cx+RB.rd*Math.sin(a),cz+RB.rd*Math.cos(a),.035,a);
+ for(let a=0;a<TAU;a+=1.4/(RB.ri+.25))MK.add(0xffffff,1.45,.15,cx+(RB.ri+.25)*Math.sin(a),cz+(RB.ri+.25)*Math.cos(a),.035,a);
+ const has=k=>arms.includes(k);
+ for(let k=0;k<4;k++){let a0=k*Math.PI/2+.47,a1=(k+1)*Math.PI/2-.47;if(!has(k))a0-=.47;if(!has((k+1)&3))a1+=.47;
+  for(let a=a0;a<a1;a+=1.2/(RB.ro-.25))MK.add(0xffffff,1.25,.15,cx+(RB.ro-.25)*Math.sin(a),cz+(RB.ro-.25)*Math.cos(a),.035,a);
+  const ta=a0+.06,tl=a1-a0-.12,wk=new THREE.Mesh(uvXZ(new THREE.RingGeometry(RB.ro+.3,RB.ro+4.4,40,1,ta-Math.PI/2,tl).rotateX(-Math.PI/2).translate(cx,.15,cz),2),EM().walk);wk.receiveShadow=true;wk.userData.surf=1;scene.add(wk);
+  const kb=new THREE.Mesh(new THREE.CylinderGeometry(RB.ro+.3,RB.ro+.3,.16,40,1,true,ta,tl),mat(0xe8e4da));kb.material.side=THREE.DoubleSide;kb.position.set(cx,.075,cz);scene.add(kb)}
+ for(const k of arms){const len=LN(k),rr_=(lx0,lx1,lz0,lz1)=>{const a=rmap(cx,cz,k,lx0,lz0),b=rmap(cx,cz,k,lx1,lz1);return[Math.min(a[0],b[0]),Math.max(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[1],b[1])]};
+  const rd=(lx0,lx1,lz0,lz1)=>{const q=rr_(lx0,lx1,lz0,lz1);road(q[0],q[1],q[2],q[3],.012)};
+  if(!o.noArm||!o.noArm.includes(k)){rd(2,9,17.5,len);rd(-9,-2,17.5,len)}
+  const ln=(lx,lz0,lz1,kind,col)=>{const a=rmap(cx,cz,k,lx,lz0),b=rmap(cx,cz,k,lx,lz1);if(Math.abs(a[0]-b[0])<1e-6)mkZ(a[0],Math.max(a[1],b[1]),Math.min(a[1],b[1]),kind,col);else mkX(a[1],Math.max(a[0],b[0]),Math.min(a[0],b[0]),kind,col)};
+  ln(2.2,21,len,'s',0xffcc00);ln(-2.2,21,len,'s',0xffcc00);ln(8.8,19.2,len,'s');ln(-8.8,19.2,len,'s');ln(5.5,23,48,'s');ln(5.5,48,len,'d');ln(-5.5,23,len,'d');
+  const q=rr_(-2,2,21,len),w=q[1]-q[0],d=q[3]-q[2];box(w,.24,d,0xd9d4c7,(q[0]+q[1])/2,.12,(q[2]+q[3])/2).castShadow=false;flat(w-.36,d-.36,0x5d9442,(q[0]+q[1])/2,(q[2]+q[3])/2,.245);
+  for(let lz=28;lz<len-4;lz+=16){const[x,z]=rmap(cx,cz,k,0,lz);MK.palms.push([x,z,5.5+(lz%3)])}
+  for(let a=Math.asin(2.4/20.7);a<Math.asin(8.8/20.7);a+=.046){const aw=k*Math.PI/2+a;MK.add(0xffffff,.55,.3,cx+20.7*Math.sin(aw),cz+20.7*Math.cos(aw),.04,aw)}
+  for(const[lx,kk]of[[3.75,'LU'],[7.25,'SR']]){const[x,z]=rmap(cx,cz,k,lx,38);roadArrow(kk,x,z,k*Math.PI/2)}
+  if(o.signs!==false){const[sx,sz]=rmap(cx,cz,k,10.6,58);sign('round',sx,sz,{w:1.5,rot:k*Math.PI/2});const[lx2,lz2]=rmap(cx,cz,k,10.6,86);sign('lanes',lx2,lz2,{w:2.3,text:'LU,SR',rot:k*Math.PI/2})}
+  if(k&1){for(const s of[-1,1]){const q2=rr_(s>0?9:-13.2,s>0?13.2:-9,24,len);walkBox(q2[0],q2[1],q2[2],q2[3])}}}
+ return R}
+/* path through a roundabout: in on arm kin (lane 0 inner / 1 outer / 2 middle), out at arm kout */
+function rpath(R,kin,lane,kout,o){o=o||{};const r=[RB.li,RB.lo,RB.rd][lane],off=[3.75,7.25,5.5][lane],tj=Math.asin(off/r)+.22,cx=R.cx,cz=R.cz,P=new Path();
+ const add=(k,lx,lz)=>{const[x,z]=rmap(cx,cz,k,lx,lz);P.pt(x,z)};const p2x=r*Math.sin(tj),p2z=r*Math.cos(tj),t=(off-p2x)/Math.cos(tj),p1z=p2z-t*Math.sin(tj);
+ for(let lz=o.from||130;lz>p1z+8;lz-=2)add(kin,off,lz);add(kin,off,p1z+8);P.gw=P.len-1.5;
+ for(let i=1;i<=24;i++){const q=i/24,u=1-q;add(kin,u*u*off+2*u*q*off+q*q*p2x,u*u*(p1z+8)+2*u*q*p1z+q*q*p2z)}
+ let a0=kin*Math.PI/2+tj,a1=kout*Math.PI/2-tj;while(a1<a0+.3)a1+=TAU;P.sa0=P.len;
+ const n=Math.ceil((a1-a0)*r);for(let i=1;i<=n;i++){const a=a0+(a1-a0)*i/n;P.pt(cx+r*Math.sin(a),cz+r*Math.cos(a))}P.sa1=P.len;
+ for(let i=1;i<=24;i++){const q=i/24,u=1-q;add(kout,u*u*(-p2x)+2*u*q*(-off)+q*q*(-off),u*u*p2z+2*u*q*p1z+q*q*(p1z+8))}
+ for(let lz=p1z+10;lz<=(o.to||130);lz+=2)add(kout,-off,lz);P.a0=a0;P.a1=a1;P.r=r;return P}
+/* unwrapped ring angle of an agent, or null when it is not on its ring arc */
+function ringAng(a){const P=a.p;if(a.s<P.sa0-6||a.s>P.sa1)return null;if(a.s<P.sa0)return P.a0-(P.sa0-a.s)/P.r;return P.a0+(a.s-P.sa0)/P.r}
+/* is a ring agent about to pass angle th (player's entry) within win radians? */
+function rbConflict(R,th,win){for(const a of R.ag){if(!a.v.visible||a.off)continue;const ang=ringAng(a);if(ang==null)continue;let d=th-ang;d=((d%TAU)+TAU)%TAU;if(d>TAU-.25)d-=TAU;if(d<(win||1.2)&&ang+d<=a.p.a1+.05)return a}return null}
+/* ---------- hills ---------- */
+function hillFn(z0,zc,z1,H){return z=>{if(z>z0||z<z1)return 0;if(z>=zc){const t=(z0-z)/(z0-zc);return H*(1-Math.cos(Math.PI*t))/2}const t=(zc-z)/(zc-z1);return H*(1+Math.cos(Math.PI*t))/2}}
+const gyAt=z=>L&&L.hz?L.hz(z):0;
+const slopeAt=(z,h)=>L&&L.hz?(L.hz(z-.5)-L.hz(z+.5))*Math.cos(h):0;
+function hMesh(w,x,zs,ze,material,yoff,tile,seg){const len=zs-ze,n=Math.max(1,Math.ceil(len/(seg||2))),g=new THREE.PlaneGeometry(w,len,1,n);g.rotateX(-Math.PI/2);g.translate(x,0,(zs+ze)/2);const p=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i<p.count;i++){const z=p.getZ(i);p.setY(i,gyAt(z)+(yoff||0));if(tile)uv.setXY(i,p.getX(i)/tile,-z/tile)}g.computeVertexNormals();const m=new THREE.Mesh(g,material);m.receiveShadow=true;m.userData.surf=1;scene.add(m);return m}
+function hLine(x,zs,ze,dash,col,w){const m=mat(col||0xffffff);if(!dash){hMesh(w||.15,x,zs,ze,m,.035,0,2);return}for(let z=zs;z-3.5>ze-.01;z-=9)hMesh(w||.15,x,z,z-3.5,m,.035,0,1)}
+function hWall(x,zs,ze,h,material){const n=Math.ceil((zs-ze)/2),P=[],I=[];for(let i=0;i<=n;i++){const z=zs-(zs-ze)*i/n,y=gyAt(z);P.push(x,y-.05,z,x,y+h,z)}for(let i=0;i<n;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();material.side=THREE.DoubleSide;const m=new THREE.Mesh(g,material);m.receiveShadow=true;scene.add(m);return m}
+function hHouse(x,z,w,d,h,k){const y=gyAt(z),g=uvWorld(boxGeo(w,h+3,d,[0,1,4,5]).translate(x,y+h/2-1.5,z),'facade',{ox:x-w/2,oz:z-d/2,oy:y-1.5});const m=new THREE.Mesh(g,EM()['f'+(k%4)]);sh(m);scene.add(m);const r=new THREE.Mesh(new THREE.BoxGeometry(w+.3,.5,d+.3),EM().trim);r.position.set(x,y+h-1.25,z);sh(r);scene.add(r);return m}
+/* ---------- props ---------- */
+function moto(x,z,bc){const g=new THREE.Group(),add=(geo,c,px,py,pz,p)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(px,py,pz);sh(m);(p||g).add(m);return m};
+ for(const zz of[-.62,.62]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.12,18),mat(0x141414));w.rotation.z=Math.PI/2;w.position.set(0,.3,zz);sh(w);g.add(w)}
+ add(new THREE.BoxGeometry(.3,.34,1.05),0x2a2f36,0,.56,0);add(new THREE.BoxGeometry(.46,.12,.6),0x1c1f24,0,.8,.18);add(new THREE.BoxGeometry(.62,.56,.56),bc||0xd62828,0,1.16,.66);add(new THREE.BoxGeometry(.72,.06,.06),0x8a8a8a,0,1.06,-.52);
+ add(new THREE.BoxGeometry(.42,.58,.3),0x1f4f99,0,1.28,.08);add(new THREE.SphereGeometry(.17,14,10),0xf2f2f2,0,1.74,0);for(const s of[-1,1]){add(new THREE.BoxGeometry(.12,.48,.12),0x1f4f99,s*.2,1.24,-.22).rotation.x=-1;add(new THREE.BoxGeometry(.14,.42,.14),0x27324a,s*.16,.78,-.12).rotation.x=-.5}
+ g.position.set(x,0,z);g.rotation.order='YXZ';g.len=2;g.wid=.8;scene.add(g);return g}
+function child(x,z,c){const p=person(x,z,c);p.scale.setScalar(.62);p.child=1;return p}
+function elder(x,z,c){const p=person(x,z,c||0x9c8f78);p.hair.material.color.set(0xdedede);p.rotation.order='YXZ';p.lean=.13;const cn=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.95,6),mat(0x5b3a1e));cn.position.set(0,-.42,.02);p.arms[1].add(cn);return p}
+function wheelchair(x,z){const g=new THREE.Group(),add=(geo,c,px,py,pz)=>{const m=new THREE.Mesh(geo,mat(c));m.position.set(px,py,pz);sh(m);g.add(m);return m};
+ g.wh=[-1,1].map(s=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.3,.035,8,24),mat(0x222222));w.rotation.y=Math.PI/2;w.position.set(s*.33,.32,.06);sh(w);g.add(w);const sp=new THREE.Mesh(new THREE.BoxGeometry(.02,.56,.03),mat(0x9aa0a6));w.add(sp);return w});
+ for(const s of[-1,1])add(new THREE.CylinderGeometry(.07,.07,.05,10),0x222222,s*.24,.07,-.42).rotation.z=Math.PI/2;
+ add(new THREE.BoxGeometry(.52,.06,.5),0x1d4ed8,0,.5,0);add(new THREE.BoxGeometry(.52,.5,.06),0x1d4ed8,0,.78,.25);add(new THREE.BoxGeometry(.5,.03,.03),0x9aa0a6,0,1.02,.32);
+ add(new THREE.BoxGeometry(.38,.56,.26),0x6b4c9a,0,.86,.08);add(new THREE.SphereGeometry(.13,12,10),0xc8936c,0,1.3,.06);const hr=add(new THREE.SphereGeometry(.135,12,8,0,TAU,0,Math.PI*.55),0xdedede,0,1.32,.07);
+ for(const s of[-1,1]){add(new THREE.BoxGeometry(.13,.12,.42),0x27324a,s*.1,.58,-.16);add(new THREE.BoxGeometry(.12,.4,.12),0x27324a,s*.1,.34,-.36)}
+ g.position.set(x,0,z);g.ph=0;scene.add(g);return g}
+function ballMesh(x,z){const c=document.createElement('canvas');c.width=128;c.height=64;const g=c.getContext('2d');const cols=['#e63946','#ffffff','#1d4ed8','#ffd60a'];for(let i=0;i<8;i++){g.fillStyle=cols[i%4];g.fillRect(i*16,0,16,64)}
+ const m=new THREE.Mesh(new THREE.SphereGeometry(.2,20,14),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));m.position.set(x,.2,z);sh(m);scene.add(m);return m}
+function hydrant(x,z){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.15,.19,.72,12),mat(0xd62828));b.position.y=.51;sh(b);g.add(b);const c=new THREE.Mesh(new THREE.SphereGeometry(.16,12,8,0,TAU,0,Math.PI/2),mat(0xe8c000));c.position.y=.86;g.add(c);
+ for(const s of[-1,1]){const n=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.16,8),mat(0xe8c000));n.rotation.z=Math.PI/2;n.position.set(s*.19,.62,0);g.add(n)}g.position.set(x,0,z);scene.add(g);return g}
+function kerbRun(x,z0,z1,col,col2){for(let z=z0,i=0;z>z1+.01;z-=1,i++){const m=box(.3,.22,.98,col2&&(i&1)?col2:col,x,.11,z-.5);m.castShadow=false}}
+function bayLines(x0,x1,z0,z1,len){for(let z=z0;z>=z1-.01;z-=len)MK.add(0xffffff,x1-x0,.12,(x0+x1)/2,z,.035);mkZ(x0,z0,z1,'s')}
+
+/* ---------- L2 scene helpers ---------- */
+function car0(col,x,z,dir,o){o=o||{};const v=vehicle(col,o);v.rotation.y=dir>0?Math.PI:0;v.position.set(x,0,z);v.dirZ=dir;v.sp=o.sp||0;v.vt=o.vt!=null?o.vt:(o.sp||0);v.gap=o.gap||2.5;return v}
+/* simple car-following for vehicles driving along z (dirZ -1 north, +1 south) */
+function flow(list,dt,o){o=o||{};for(const v of list){if(!v.visible||v.hold)continue;const d=v.dirZ||-1,vl=v.len||4.4;let lead=1e9;
+  for(const u of list){if(u===v||!u.visible||(u.dirZ||-1)!==d)continue;if(Math.abs(u.position.x-v.position.x)<2.3){const g=(v.position.z-u.position.z)*(-d);if(g>0)lead=Math.min(lead,g-(vl+(u.len||4.4))/2)}}
+  if(o.extra)for(const u of o.extra){if(!u.visible)continue;if(Math.abs(u.position.x-v.position.x)<2.3){const g=(v.position.z-u.position.z)*(-d);if(g>0)lead=Math.min(lead,g-(vl+(u.len||4.4))/2)}}
+  if(o.player!==false&&Math.abs(S.x-v.position.x)<2.4){const g=(v.position.z-S.z)*(-d);if(g>0)lead=Math.min(lead,g-(vl/2+2.25))}
+  if(v.stopZ!=null){const g=(v.position.z-v.stopZ)*(-d)-vl/2;if(g>-1.5)lead=Math.min(lead,g+v.gap)}
+  const want=Math.min(v.vt,Math.max(0,(lead-v.gap)/1.3));v.braking=want<v.sp-.3||v.sp<.2;v.sp+=clamp(want-v.sp,-8*dt,(v.acc||2.4)*dt);if(v.sp<0)v.sp=0;
+  let vx=0;if(v.tx!=null&&Math.abs(v.tx-v.position.x)>.02){vx=clamp(v.tx-v.position.x,-(v.lcs||1.3),v.lcs||1.3);v.position.x+=vx*dt;if(Math.abs(v.tx-v.position.x)<.03)v.position.x=v.tx}
+  v.rotation.y=hOf(vx,d*Math.max(v.sp,2.5));v.position.z+=d*v.sp*dt;if(v.endZ!=null&&(v.position.z-v.endZ)*d>0)v.visible=false}}
+/* lane tracker: checks mirrors, signal, blind spot, solid lines, straddling and cancelling */
+function LT(div,o){return Object.assign({div,cur:null,cnt:0,stT:0,doneT:null,lastDir:'',scan:true,straddle:true,cancel:true,keepSig:false,solid:[]},o||{})}
+function laneOf(T,x){let k=0;for(const d of T.div)if(x>d)k++;return k}
+function ltStep(T,dt,veh){const k=laneOf(T,S.x);if(T.cur===null){T.cur=k;return}
+ let near=false;for(const d of T.div)if(Math.abs(S.x-d)<.7)near=true;T.stT=near?T.stT+dt:0;
+ if(T.straddle&&T.stT>3.5)return'Keep to the centre of your lane. Do not drive on the lane line.';
+ if(k!==T.cur){const dir=k>T.cur?'r':'l',f=front();
+  for(const[a,b]of T.solid)if(f<a&&f>b)return'Do not change lanes across a solid line. Choose your lane well in advance.';
+  if(T.scan&&(!T.scanDir||T.scanDir===dir)&&S.t-S.chk>8)return'Before you change lanes, check your mirrors and blind spot (tap MIRRORS at the top).';
+  if(S.sig!==dir)return'Signal '+(dir=='l'?'left':'right')+' before you change lanes.';
+  if(S.sigT<(T.minSig||1.2))return'Signal first and give others time to see it, then move over smoothly.';
+  if(veh)for(const v of veh){if(!v.visible)continue;const dz=v.position.z-S.z;if(laneOf(T,v.position.x)===k&&dz>-5.5&&dz<12)return'A car was in the lane you moved into. Check your mirrors and blind spot, and wait for a safe gap.'}
+  T.cur=k;T.cnt++;T.doneT=S.t;T.lastDir=dir;if(T.onChange){const r=T.onChange(k,dir);if(r)return r}}
+ if(T.cancel&&!T.keepSig&&(!T.cancelDir||T.cancelDir===T.lastDir)&&T.doneT!==null&&S.t-T.doneT>6&&S.sig===T.lastDir)return'Cancel the indicator after the lane change.'}
+/* roundabout manoeuvre checker */
+function rbT(R,kin,kout,lane,sig,o){return Object.assign({R,kin,kout,lane,sig,st:0,cum:0,band:null,stopT:0},o||{})}
+function rbNeed(T){let n=((T.kout-T.kin)%4+4)%4;if(n==0)n=4;return n*Math.PI/2}
+function rbStep(T,dt){const R=T.R,P=polar(R,S.x,S.z),fp=fpt(),F=polar(R,fp[0],fp[1]);
+ for(const a of R.ag)if(vhit(a.v))return'Collision in the roundabout.';
+ if(T.st==0){const[lx,lz]=rinv(R,T.kin,S.x,S.z);
+  if(lz<80&&lz>22&&T.msg)say(T.msg);if(lz>20&&(lx>9.6||lx<1.6)&&lz<200)return lx<1.6?'Keep to your side of the road.':'You left the road.';
+  if(F.r<20.8){const ln=lx<5.5?0:1;if(ln!==T.lane)return T.lane?'Wrong lane. To go straight on or turn right, use the extreme right lane.':'Wrong lane. To turn left or make a U-turn, use the extreme left lane.';
+   if(T.sig===''){if(S.sig)return'Going straight on: do not use an indicator when you enter the roundabout.'}else if(S.sig!==T.sig||S.sigT<1)return'Signal '+(T.sig=='l'?'left':'right')+' before you enter the roundabout.';
+   if(T.block){const m=T.block();if(m)return m}
+   if(rbConflict(R,F.th,1.15))return'Give way to vehicles already in the roundabout. They come from your left.';
+   T.st=1;T.prev=P.th;T.cum=0}return}
+ if(T.st==1){const d=wrapA(P.th-T.prev);T.prev=P.th;T.cum+=d;if(T.cum<-.35)return'Wrong way! Go round anticlockwise, keeping the island on your left.';
+  if(P.r<RB.ri+.95)return'You hit the central island.';
+  const exA=rbNeed(T),inEx=T.cum>exA-1.3,band=P.r<RB.rd-.5?0:P.r>RB.rd+.5?1:null;
+  if(band!==null){if(T.band===null){if(T.cum>.3)T.band=band}else if(band!==T.band&&!inEx)return'Do not change lanes inside the roundabout.'}
+  if(T.band!==null&&T.band!==T.lane&&!inEx)return T.lane?'Stay in the outer (right) lane you entered from.':'Stay in the inner (left) lane you entered from.';
+  if(S.v<3){T.stopT+=dt;if(T.stopT>1.2)return'Do not stop inside the roundabout.'}else T.stopT=0;
+  for(const a of R.ag){if(!a.v.visible||a.off)continue;const q=polar(R,a.v.position.x,a.v.position.z);if(q.r>20.5){a._rel=undefined;continue}const rel=wrapA(q.th-P.th);if(a._rel!==undefined&&a._rel>0&&rel<=0&&rel>-.6&&Math.abs(q.r-P.r)>1.6)return'Do not overtake inside the roundabout.';a._rel=rel}
+  if(T.exitSay&&inEx)say(T.exitSay);
+  if(P.r<19.6)T.inside=1;
+  if(T.inside&&P.r>20.7){const k=Math.round((((P.th%TAU)+TAU)%TAU)/(Math.PI/2))&3,lx=rinv(R,k,S.x,S.z)[0];
+   if(k!==T.kout||T.cum<exA-1.6)return'That is not your exit. Count the exits and leave at the right one.';
+   if(lx>-.5)return'Wrong way! Leave the roundabout on the right-hand side of the road.';
+   if(S.sig!=='r'||S.sigT<.8)return'Exit rule: signal right before you leave the roundabout.';
+   T.st=2;T.exT=S.t}return}
+ if(T.st==2){const[lx,lz]=rinv(R,T.kout,S.x,S.z);if(lz>22&&(lx>-1.4||lx<-9.6))return lx>-1.4?'Keep to the right-hand side of the road after the roundabout.':'You left the road.';
+  if(T.cancel!==false&&S.t-T.exT>5&&S.sig==='r')return'Cancel the indicator after you leave the roundabout.';
+  if(lz>(T.endLz||60))T.st=3}}
+/* ring traffic: steps agents, makes waiting agents yield to the player inside the ring */
+function rbAgents(R,T,dt){const P=polar(R,S.x,S.z),inRing=T&&T.st==1;for(const a of R.ag){if(a.off)continue;if(a.t0!=null){if(S.t<a.t0){a.v.visible=false;continue}a.v.visible=true}
+  if(a.s<a.p.gw+.5&&a.p.gw-a.s<25){const th=a.kin*Math.PI/2+.45;let d=th-P.th;d=((d%TAU)+TAU)%TAU;const near=(inRing&&(d<1.35||d>TAU-.35))||(!inRing&&P.r<23&&Math.abs(wrapA(P.th-th))<.5);a.lim=near?a.p.gw:null}else a.lim=null;
+  agStep(a,dt)}}
+function rbCar(R,col,kin,lane,kout,o){o=o||{};const v=vehicle(col,o.veh);const a=agent(v,rpath(R,kin,lane,kout,{from:o.from||125,to:o.to||125}),{vt:o.vt||7,sp:o.vt||7,s:o.s||0,hideEnd:1,t0:o.t0});a.kin=kin;R.ag.push(a);v.sig=o.sig||'';return a}
+function flashHead(v,t){v._fl=t||.9}
+function flashStep(v,dt){if(!(v._fl>0))return;v._fl-=dt;for(const m of v.head)m.material.color.setHex(v._fl>0&&((v._fl*7)|0)%2?0xffffff:0xdfe5ea)}
+/* ---------- L2.C helpers ---------- */
+/* overtaking on a two-way road: x<0 is the oncoming side */
+function OT(o){return Object.assign({out:0,outT:0,backT:null,n:0,onc:[]},o||{})}
+function otStep(T,dt){const f=front(),was=S.px>=0,now=S.x>=0;
+ if(!now){const z=T.zone&&T.zone(f);if(z)return z}
+ if(was&&!now){if(S.t-S.chk>8)return'Before you pull out to overtake, check your mirrors and blind spot (tap MIRRORS).';
+  if(S.sig!=='l'||S.sigT<1)return'Signal left before you pull out to overtake, and give others time to see it.';T.out=1;T.outT=0}
+ if(T.out&&!now){T.outT+=dt;if(T.outT>15)return'Do not stay on the oncoming side. Move back to the right as soon as it is safe.';
+  for(const v of T.onc){if(!v.visible)continue;const dz=S.z-v.position.z;if(Math.abs(v.position.x-S.x)<2.6&&dz>0&&dz<20)return'Oncoming traffic! Overtake only when you can see that the road ahead is clear.'}}
+ if(!was&&now&&T.out){T.out=0;const V=T.van;if(S.sig!=='r')return'Signal right before you move back to the right.';
+  if(V&&V.visible&&S.z<V.position.z){const g=(V.position.z-(V.len||4.4)/2)-(S.z+2.25);if(g<3.5)return'You cut in too close in front of the vehicle you overtook. Leave a safe gap before you move back.'}T.backT=S.t;T.n++}
+ if(T.backT!=null){if(S.sig!=='r')T.backT=null;else if(S.t-T.backT>6)return'Cancel the indicator after you move back.'}}
+/* hills: ground that follows L.hz near the road and falls back to flat sand further out */
+function hGround(zs,ze,xw,inner){const nx=30,nz=Math.max(2,Math.ceil((zs-ze)/3)),g=new THREE.PlaneGeometry(2*xw,zs-ze,nx,nz);g.rotateX(-Math.PI/2);g.translate(0,0,(zs+ze)/2);const p=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),ax=Math.abs(x),f=ax<=inner?1:ax>=xw-2?0:(1+Math.cos(Math.PI*(ax-inner)/(xw-2-inner)))/2;p.setY(i,gyAt(z)*f-.06);uv.setXY(i,x/14,-z/14)}
+ g.computeVertexNormals();const m=new THREE.Mesh(g,EM().sand);m.receiveShadow=true;m.userData.surf=1;scene.add(m);return m}
+/* two-way hill road; centre: [[z0,z1,left,right]] with 'd' or 's' for the line on each side (right = your side) */
+function hillRoad(zs,ze,o){o=o||{};const W=3.5,rm=new THREE.MeshLambertMaterial({color:new THREE.Color(0x3a3d42).multiplyScalar(1.16),map:TX().asphalt});
+ hMesh(2*W,0,zs,ze,rm,0,7,2);hLine(-W+.2,zs,ze);hLine(W-.2,zs,ze);
+ for(const[a,b,l,r]of(o.centre||[[zs,ze,'d','d']])){if(l=='d'&&r=='d')hLine(0,a,b,true);else{hLine(-.12,a,b,l=='d');hLine(.12,a,b,r=='d')}}
+ hGround(zs+60,ze-90,175,o.inner||13)}
+function hKerb(x,zs,ze,s){hWall(x,zs,ze,.18,new THREE.MeshLambertMaterial({color:0xd9d4c7}));hMesh(3,x+s*1.5,zs,ze,EM().walk,.18,2,2)}
+/* corners of the player's car, and a test that they are all inside some rectangles [x0,x1,z0,z1] */
+function carPts(){const c=Math.cos(S.h),s=Math.sin(S.h),fx=-s,fz=-c,rx=c,rz=-s,P=[];for(const a of[2.2,-2.2])for(const b of[1,-1])P.push([S.x+fx*a+rx*b,S.z+fz*a+rz*b]);return P}
+function inRects(P,R,t){t=t||0;return P.every(([x,z])=>R.some(([x0,x1,z0,z1])=>x>=x0-t&&x<=x1+t&&z>=z0-t&&z<=z1+t))}
 
 /* ---------- scenes ---------- */
 const front=()=>S.z-2.2;
@@ -654,6 +926,406 @@ const LESSONS=[
   if(this.bs==3){B.z+=8*dt;if(B.z>S.z+60)this.bus.visible=false}
   if(this.bs>=1&&this.bs<3&&B.z<-200&&d<12&&d>=5&&S.v>20)return'Slow down earlier for the school bus.';
   if(this.bs==3&&S.z<-255)return true}}
+,
+{t:'Basic position: keep right',les:2,sec:'L2.A · Positioning inside the city',d:'Two-way road. Keep to the right of your lane. A faster car will overtake you, and a wide truck comes the other way.',limit:50,
+ learn:['<h3>Driving inside city limits</h3><ul><li>In the city you deal with junctions, intersections, roundabouts, traffic lights and pedestrian crossings.</li><li>Most important of all: know your basic position on one-way and two-way roads.</li></ul>','<h3>Basic position on a two-way road</h3><ul><li>Keep to the right and leave plenty of space for cars that want to overtake you.</li><li>Keeping right also keeps a safe distance from oncoming vehicles.</li></ul>'],
+ quiz:[['Your basic position on a two-way road is…',['Keep to the right','On the centre line','Keep to the left'],0],['Keeping right helps because…',['It leaves room for overtaking cars and keeps you away from oncoming traffic','It is faster','It means you never need mirrors'],0],['Inside the city a driver mainly deals with…',['Junctions, intersections, roundabouts, traffic lights and crossings','Only motorways','Only parking'],0]],
+ build(){twoZ(30,-430);sign('keepr',4.8,-14,{w:1.2});
+  this.O=[[-60,0x2a9d8f],[-150,0x8844cc],[-500,0xeeeeee,1],[-610,0xe76f51]].map(([z,c,big])=>{const v=car0(c,-1.75,z,1,{len:big?9:4.4,h:big?2.4:.75,tall:big?1:0,sp:11,vt:11});v.big=!!big;return v});
+  this.ov=car0(0xd62828,1.75,34,-1,{});this.ov.sig='';this.ovs=0;this.ot=0},
+ step(dt){flow(this.O,dt);const ov=this.ov,P=ov.position,dzp=P.z-S.z,sv=S.v/3.6;
+  for(const v of this.O){if(vhit(v))return'Collision with an oncoming vehicle. Keep to the right.';if(v.big&&Math.abs(v.position.z-S.z)<9&&S.x<1.45)return'Keep to the right so you keep a safe distance from the oncoming truck.'}
+  if(this.ovs==0){const want=dzp>10?sv+2.5:Math.max(0,sv-.5);P.z-=Math.max(0,want)*dt;let clear=true;for(const v of this.O){const d=S.z-v.position.z;if(d>-12&&d<140)clear=false}
+   if(dzp<13&&clear&&S.v>18&&S.z<-25){this.ovs=1;this.ot=0;ov.sig='l'}}
+  else if(this.ovs==1){this.ot+=dt;const out=P.x<-.6;P.z-=(this.ot<1.2?sv:out?sv+5.5:sv+.8)*dt;if(this.ot>1.2){P.x=Math.max(-1.75,P.x-2.4*dt);ov.rotation.y=P.x>-1.7?.16:0}if(P.z<S.z-13){this.ovs=2;ov.sig='r'}}
+  else if(this.ovs==2){P.z-=(sv+5)*dt;P.x=Math.min(1.75,P.x+2*dt);ov.rotation.y=P.x<1.7?-.14:0;if(P.x>=1.75){this.ovs=3;ov.sig=''}}
+  else P.z-=(sv+4)*dt;
+  if((this.ovs==1||this.ovs==2)&&Math.abs(dzp)<8&&S.x<1.4)return'Keep to the right and leave plenty of space for the car overtaking you.';
+  if(vhit(ov))return'You hit the overtaking car. Keep right and hold your line.';
+  if(this.ovs==1&&dzp>-6)say('A car is overtaking you: keep right');
+  if(S.z<-400)return true}},
+{t:'Passing parked cars',les:2,d:'Parked cars block your lane. Check your mirrors, signal left and wait for a gap in the oncoming traffic. Pass, then signal right and move back.',limit:40,
+ learn:['<h3>Parked cars on your side</h3><ul><li>Your basic position for going straight is still on the right, even with parked cars.</li><li>When parked cars block the right side: check the mirrors and blind spot, switch on the left indicator, and pass only if nothing is coming the other way.</li><li>Once you have passed, move back to the right to keep your basic position.</li></ul>'],
+ quiz:[['Parked cars block your side of the road. Before you pull out you…',['Check mirrors and blind spot, then signal left','Sound the horn','Signal right'],0],['An oncoming car is close. You…',['Wait behind the parked cars','Pull out quickly','Flash your lights and go'],0],['After passing the parked cars you…',['Move back to the right','Stay in the middle','Stay in the oncoming lane'],0]],
+ build(){twoZ(30,-320);this.P=[-80,-87,-94,-210,-217].map((z,i)=>{const v=vehicle([0x6b7280,0xb5651d,0x1d3557,0xd4a373,0x2a9d8f][i]);v.position.set(2.5,0,z);return v});
+  this.O=[[-200,0x8844cc],[-245,0xe9c46a],[-640,0x264653],[-700,0xe76f51]].map(([z,c])=>car0(c,-1.75,z,1,{sp:11,vt:11}));
+  this.T=LT([.85],{straddle:false,scanDir:'l',cancelDir:'r',minSig:1});this.g=[-96.2,-219.2];this.wo=0},
+ step(dt){flow(this.O,dt);
+  for(const v of this.P)if(vhit(v))return'You hit a parked car. Move out to pass it.';
+  for(const v of this.O){if(vhit(v))return'Collision with an oncoming vehicle. Wait for a gap before you pass the parked cars.';if(S.x<.6&&v.position.z<S.z&&S.z-v.position.z<24)return'An oncoming vehicle was too close. Wait behind the parked cars until the road is clear.'}
+  const r=ltStep(this.T,dt);if(r)return r;
+  let past=false;for(const b of this.g)if(S.z+2.25<b-6&&S.z+2.25>b-60)past=true;if(past&&S.x<.85){this.wo+=dt;if(this.wo>4)return'Move back to the right once you have passed the parked cars.'}else this.wo=0;
+  if(S.x<-3.7)return'You crossed into the oncoming side.';if(S.x>3.6)return'You left the road.';
+  const f=front();if(f<-60&&f>-78&&S.x>.85)say('Parked cars ahead: mirrors, signal left, wait for a gap');
+  if(S.z<-280&&S.x>.85)return true},nb:1},
+{t:'Turning right on a two-way road',les:2,d:'Signal right and move as far right as possible, so nobody can creep up on your right. Then turn tightly into the side road.',limit:40,nb:1,rmin:5.5,
+ learn:['<h3>Basic position when turning right</h3><ul><li>Position your car as far to the right as possible, then turn off.</li><li>This makes it easier for vehicles on your left, and it stops other drivers creeping up on your right.</li><li>Your position also shows other road users what you intend to do.</li></ul>'],
+ quiz:[['Before turning right you position your car…',['As far to the right as possible','In the middle of the road','Next to the centre line'],0],['Keeping far right before a right turn stops…',['Drivers creeping up on your right','You from seeing the junction','Traffic from overtaking on the left'],0],['Your position on the road also…',['Shows other road users what you intend to do','Replaces the indicator','Gives you priority'],0]],
+ build(){this.zc=-150;const zc=this.zc;twoZ(30,-260,{gaps:[[zc+4,zc-4]]});sideX(zc,4,-70,70,{gx:[[3.5,-3.5]]});
+  this.mo=moto(3.05,60,0x1d4ed8);this.mo.visible=false;this.ms=0;this.K=[car0(0x8844cc,-1.75,-320,1,{sp:10,vt:10})]},
+ step(dt){flow(this.K,dt);const zc=this.zc,f=front(),M=this.mo,MP=M.position;
+  if(!this.ms&&f<zc+95){this.ms=1;M.visible=true;MP.set(3.05,0,S.z+20);M.rotation.y=0}
+  if(this.ms==1){const space=3.5-(S.x+.95),behind=MP.z-S.z,blocked=space<.72||S.h<-.15||S.x>3.4;let sp=S.v/3.6+3;if(blocked&&behind>2)sp=Math.max(0,Math.min(sp,(behind-6.5)*1.5));
+   MP.z-=sp*dt;if(!blocked||behind<2)MP.x=clamp(S.x+.95+.45,2.95,3.2);if(MP.z<S.z-12||(S.x>6&&behind>2))this.ms=2}
+  else if(this.ms==2){MP.z-=8*dt;MP.x=3.1;if(MP.z<zc-60)M.visible=false}
+  if(!this.tb&&S.h<-.2){this.tb=1;this.alongside=this.ms==1&&Math.abs(MP.z-S.z)<4.6}
+  if(vhit(M,.05)||this.alongside)return'A motorbike crept up on your right and you turned into it. Keep as far right as possible before you turn right.';
+  if(this.ms==1&&MP.z-S.z<6&&MP.z-S.z>-3&&f<zc+60)say('Something is creeping up on your right!');
+  if(crossed(zc+6)){if(S.sig!='r'||S.sigT<1.2)return'Signal right before you turn right.';if(S.x<1.9)return'Before turning right, position your car as far to the right as possible.'}
+  for(const v of this.K)if(vhit(v))return'Collision with an oncoming vehicle.';
+  if(S.x<.4&&S.z>zc+5)return'Keep to the right side of the road.';if(S.x<-3.7)return'You crossed into the oncoming side.';
+  if(S.x>3.8&&S.z<zc+.2&&S.z>zc-6)return'Turn tightly into the right-hand lane of the side road. Do not swing wide.';
+  if((S.x>3.8&&S.z>zc+12)||(S.x>6.5&&(S.z>zc+5||S.z<zc-5.5)))return'You left the road. Turn at the junction.';
+  if(S.z<zc-8&&S.x<4)return'Turn right at this junction.';
+  if(S.x>22)return true}},
+{t:'Turning left on a two-way road',les:2,d:'Move to the left lane next to the centre line in good time and signal left. Give way to oncoming traffic, then turn. Cars going straight can pass you on the right.',limit:50,nb:1,start:{x:5.25,z:8},
+ learn:['<h3>Basic position when turning left</h3><ul><li>On a two-way road, keep your car close to the centre line before you turn left.</li><li>The turning rule applies: stop and give way to oncoming vehicles first.</li><li>Drivers going straight then have space to pass on your right, and your position makes your intention clear.</li></ul>'],
+ quiz:[['Before turning left on a two-way road you keep…',['Close to the centre line','Close to the kerb','In the middle of the junction'],0],['While waiting to turn left you must give way to…',['Oncoming vehicles','Vehicles behind you','Nobody'],0],['Keeping near the centre line lets…',['Drivers going straight pass on your right','You turn faster','You skip the indicator'],0]],
+ build(){this.zc=-170;const zc=this.zc,sol=[[zc+40,zc+5]];twoZ(30,-300,{n:2,cdouble:1,gaps:[[zc+5,zc-5]],solid:sol});sideX(zc,5,-80,80,{gx:[[7,-7]]});stopLine(0,7,zc+6.2);stopLine(-7,0,zc-6.2);
+  roadArrow('L',1.75,zc+22,0);roadArrow('S',5.25,zc+22,0);
+  this.O=[[-330,-1.75],[-395,-5.25],[-430,-1.75],[-560,-5.25],[-640,-1.75]].map(([z,x],i)=>car0([0x8844cc,0x2a9d8f,0xe9c46a,0x264653,0xe76f51][i],x,z,1,{sp:12.5,vt:12.5}));
+  this.F=[car0(0x1d3557,5.25,48,-1,{sp:12,vt:12.5})];this.T=LT([3.5],{solid:sol});this.turn=0},
+ step(dt){flow(this.O,dt);flow(this.F,dt);const zc=this.zc,f=front();
+  for(const v of this.O.concat(this.F))if(vhit(v))return'Collision. Give way to oncoming traffic before you turn left.';
+  if(f>zc+5){const r=ltStep(this.T,dt,this.F);if(r)return r;if(this.T.cur===0)this.T.keepSig=true}
+  if(f<zc+70&&f>zc+6)say(this.T.cur===0?'Signal left, give way to oncoming traffic':'Turning left: move next to the centre line');
+  if(crossed(zc+6)){if(this.T.cur!==0)return'To turn left, move to the left lane next to the centre line, so traffic going straight can pass you on the right.';if(S.sig!='l'||S.sigT<1.2)return'Signal left before you turn left.'}
+  if(!this.turn&&S.x<-.3&&Math.abs(S.z-zc)<10){this.turn=1;for(const v of this.O){const d=zc-v.position.z;if(d>-14&&d<60)return'Turning rule: give way to oncoming vehicles before you turn left.'}}
+  if(S.x<-.3&&S.z>zc+6)return'Do not cross the centre line. Turn at the junction.';
+  if(S.x>7.2)return'You left the road.';if(S.z<zc-8&&S.x>-6)return'Turn left at this junction.';
+  if(S.x<-15&&S.z>zc+.6)return'Turn into the right-hand side of the road you are entering.';
+  if(S.x<-26)return true}},
+{t:'Lanes on a one-way road',les:2,d:'Three lanes, one way. Go straight at the first junction from the extreme right lane. Then turn left at the second junction from the extreme left lane. Choose your lane early.',limit:50,nb:1,start:{x:5.25,z:8},
+ learn:['<h3>Positioning in several lanes</h3><ul><li>Keep your car in the centre of the lane.</li><li>Going straight or turning right: use the extreme right lane, the safest lane.</li><li>Turning left or making a U-turn: use the extreme left lane.</li><li>Road arrows show which lane to use at a junction.</li></ul>','<h3>One-way traffic</h3><ul><li>All traffic drives in one direction.</li><li>If you will change direction soon, get into the correct lane well in advance.</li><li>To turn left from a one-way street, keep to the extreme left lane.</li></ul>'],
+ quiz:[['On a road with several lanes, going straight you use…',['The extreme right lane','The extreme left lane','Any lane, changing often'],0],['To turn left from a one-way street you use…',['The extreme left lane','The extreme right lane','The middle lane'],0],['When should you choose your lane for a junction?',['Well in advance','At the stop line','After the junction'],0],['Within a lane you drive…',['In the centre of the lane','On the lane line','Close to the left line'],0]],
+ build(){const z1=-170,z2=-400;this.z1=z1;this.z2=z2;const sol=[[z1+40,z1+5],[z2+50,z2+5]];oneZ(0,3,30,-470,{gaps:[[z1+5,z1-5],[z2+5,z2-5]],solid:sol});
+  sideX(z1,5,-80,90,{gx:[[10.5,0]]});sideX(z2,5,-80,90,{gx:[[10.5,0]]});
+  for(const zc of[z1,z2]){stopLine(0,10.5,zc+6.2);for(const zz of[zc+20,zc+42])[['LU',1.75],['S',5.25],['SR',8.75]].forEach(([k,x])=>roadArrow(k,x,zz,0));sign('lanes',12.3,zc+75,{w:2.4,text:'LU,S,SR'});light(11.7,zc+6.6).set('g')}
+  sign('oneway',-1.7,-20,{w:2});
+  this.N=[car0(0x2a9d8f,5.25,-40,-1,{sp:11,vt:11}),car0(0xe76f51,8.75,36,-1,{sp:13,vt:13.5}),car0(0x8844cc,1.75,-120,-1,{sp:11,vt:12}),car0(0x264653,5.25,-262,-1,{sp:10,vt:10.5})];
+  this.T=LT([3.5,7],{solid:sol,cancel:false})},
+ step(dt){flow(this.N,dt);const f=front(),z1=this.z1,z2=this.z2;
+  for(const v of this.N)if(vhit(v))return'Collision. Check your mirrors and blind spot before changing lanes.';
+  if(f>z2+5){const r=ltStep(this.T,dt,this.N);if(r)return r}
+  if(f>z1&&this.T.cur===2&&this.T.doneT!==null&&S.t-this.T.doneT>6&&S.sig==='r')return'Cancel the indicator after the lane change.';
+  if(f>z1+5&&f<z1+110)say(this.T.cur===2?'Straight on: stay in the extreme right lane':'Going straight: move to the extreme right lane');else if(f<z1-5&&f>z2+60)say('Next junction: turn left. Get into the extreme left lane');
+  if(crossed(z1+6)&&this.T.cur!==2)return'To go straight, use the extreme right lane, the safest lane.';
+  if(crossed(z2+6)){if(this.T.cur!==0)return'To turn left, be in the extreme left lane well before the junction.';if(S.sig!='l')return'Signal left before you turn left.'}
+  if(S.x<-.2&&S.z>z2+5.5)return'You left the road.';if(S.x>10.7&&Math.abs(S.z-z1)>5.5&&Math.abs(S.z-z2)>5.5)return'You left the road.';
+  if(S.z<z1-5&&S.z>z1+-14&&Math.abs(S.h)>.6)return'Go straight on at the first junction.';
+  if(S.z<z2-8&&S.x>-4)return'Turn left at the second junction.';
+  if(S.x<-15&&S.z>z2+.6)return'Turn into the right-hand side of the road you are entering.';
+  if(S.x<-24)return true}},
+{t:'U-turn from the extreme left lane',les:2,d:'Make a U-turn at the gap in the median. Move to the extreme left lane early and signal left. Give way to traffic on the other side, then turn round.',limit:50,nb:1,rmin:6,start:{x:8.25,z:8},
+ learn:['<h3>U-turns</h3><ul><li>A U-turn is only permitted from the extreme left lane.</li><li>Get into the extreme left lane well in advance, and signal left.</li><li>Give way to traffic on the other side before you turn across it.</li></ul>'],
+ quiz:[['U-turns are only permitted from…',['The extreme left lane','The extreme right lane','Any lane'],0],['Before turning across the other side of the road you…',['Give way to its traffic','Sound the horn','Speed up'],0]],
+ build(){const uz=-200;this.uz=uz;const sol=[[uz+45,uz+7]];dualZ(30,-420,{med:3,n:2,mgaps:[[uz+7,uz-7]],solidN:sol});
+  roadArrow('U',4.75,uz+22,0);roadArrow('S',8.25,uz+22,0);sign('uturn',0,uz+16,{w:1.1,y:2.3});
+  this.O=[[-330,-4.75],[-380,-8.25],[-415,-4.75],[-560,-8.25],[-600,-4.75]].map(([z,x],i)=>car0([0x8844cc,0x2a9d8f,0xe9c46a,0x264653,0xe76f51][i],x,z,1,{sp:13,vt:13}));
+  this.N=[car0(0x1d3557,4.75,40,-1,{sp:14,vt:14})];this.T=LT([6.5],{solid:sol,cancel:false});this.ent=0},
+ step(dt){flow(this.O,dt);flow(this.N,dt);const uz=this.uz;
+  for(const v of this.O.concat(this.N))if(vhit(v))return'Collision. Give way before you make the U-turn.';
+  if(S.x>3.7&&!this.ent){const r=ltStep(this.T,dt,this.N);if(r)return r}
+  if(!this.ent&&front()<uz+60&&front()>uz+7)say(this.T.cur===0?'Signal left and give way, then turn round':'U-turn ahead: move to the extreme left lane');
+  if(!this.ent&&S.x<3.7&&S.z<uz+9.5&&S.z>uz-9.5){this.ent=1;if(this.T.cur!==0)return'U-turns are only allowed from the extreme left lane.';if(S.sig!='l'||S.sigT<1.2)return'Signal left before you make the U-turn.'}
+  if(this.ent&&!this.cross&&S.x<-2.6){this.cross=1;for(const v of this.O){const d=uz-v.position.z;if(d>-10&&d<55)return'Give way to the traffic on the other side before you turn across it.'}}
+  if(S.x<3.7&&S.x>-3.7&&(S.z>uz+7.8||S.z<uz-7.8))return'You hit the median. Make the U-turn only at the gap.';
+  if(S.x<-10.3||S.x>10.3)return'You left the road. Turn more tightly.';
+  if(S.z<uz-12&&S.x>2)return'Make the U-turn at the gap in the median.';
+  if(this.ent&&S.x<-3&&S.x>-10&&Math.abs(wrapA(S.h-Math.PI))<.4&&S.z>uz+25)return true}},
+{t:'Two cars turning left',les:2,d:'You want to turn left, and so does the car opposite. There is not enough space for both of you. Stop, make eye contact and let the other driver turn first.',limit:40,nb:1,
+ learn:['<h3>Two vehicles turning left</h3><ul><li>At some junctions two vehicles want to turn left at the same time, but there is not enough space for both.</li><li>Make eye contact with the other driver and let them turn first.</li><li>The turning rule still applies: give way to oncoming traffic going straight.</li></ul>'],
+ quiz:[['You and the car opposite both turn left, but the space is too narrow. You…',['Make eye contact and let them turn first','Go first because you arrived first','Sound the horn'],0],['After the other car has turned, before you turn left you…',['Give way to oncoming traffic going straight','Turn immediately','Flash your lights'],0]],
+ build(){this.zc=-140;const zc=this.zc;twoZ(30,-260,{gaps:[[zc+4,zc-4]]});sideX(zc,4,-70,70,{gx:[[3.5,-3.5]]});stopLine(0,3.5,zc+5.2);stopLine(-3.5,0,zc-5.2);
+  const kp=new Path(-1.75,zc-60).line(-1.75,zc-6).bez(-1.75,zc+2,6,zc+2).line(70,zc+2);this.K=agent(vehicle(0xe76f51),kp,{vt:10,sp:10,lim:kp.near(-1.75,zc-7.6)});this.K.v.sig='';this.ks=0;
+  this.M=[car0(0x8844cc,-1.75,-340,1,{sp:10,vt:10})];this.wt=0},
+ step(dt){const zc=this.zc,f=front(),K=this.K;agStep(K,dt);flow(this.M,dt);flashStep(K.v,dt);
+  if(this.ks==0&&K.s>K.lim-14){K.v.sig='l';this.ks=1}
+  if(f>zc+4&&f<zc+12&&S.v<1)this.wt+=dt;
+  if(this.ks==1&&K.sp<.3&&this.wt>.8){this.ks=2;this.kt=0;flashHead(K.v);say('Eye contact: the other driver turns first')}
+  if(this.ks==2){this.kt+=dt;if(this.kt>1.2){K.lim=null;this.ks=3}}
+  if(this.ks==3&&K.v.position.x>5){this.ks=4;K.v.sig=''}
+  if(this.ks<2&&f<zc+30&&f>zc+5)say('The car opposite is turning left too: stop and let it go first');
+  if(f<zc+4&&this.ks<4&&S.x<1.8)return'Not enough space for both cars: stop, make eye contact and let the other driver turn left first.';
+  if(vhit(K.v))return'You collided with the car turning opposite you.';
+  for(const v of this.M)if(vhit(v))return'Collision. Give way to oncoming traffic before you turn left.';
+  if(crossed(zc+5.2)&&(S.sig!='l'||S.sigT<1.2))return'Signal left before you turn left.';
+  if(!this.turn&&S.x<-.3&&Math.abs(S.z-zc)<8){this.turn=1;for(const v of this.M){const d=zc-v.position.z;if(d>-12&&d<50)return'Turning rule: give way to oncoming vehicles going straight.'}}
+  if(S.x<.4&&S.z>zc+5)return'Keep to the right side of the road.';if(S.x>3.8&&Math.abs(S.z-zc)>4.5)return'You left the road.';
+  if(S.z<zc-8&&S.x>-4)return'Turn left at this junction.';if(S.x<-15&&S.z>zc+.6)return'Turn into the right-hand side of the road you are entering.';
+  if(S.x<-25)return true}},
+{t:'When your view is blocked',les:2,d:'Turn left at the junction. A truck waiting opposite blocks your view of the lane behind it. If you cannot see clearly, do not take the risk: wait.',limit:50,nb:1,
+ learn:['<h3>If your view is not clear</h3><ul><li>Never take the risk of turning when you cannot see the road clearly.</li><li>A large vehicle waiting opposite can hide cars coming in the lane beside it.</li><li>Wait until you can see, then give way to oncoming traffic and turn.</li></ul>'],
+ quiz:[['A truck opposite blocks your view of oncoming traffic. You…',['Wait until you can see clearly','Turn quickly','Follow the car in front'],0],['Why is a blocked view dangerous when turning left?',['Cars can be hidden in the lane beside the truck','Trucks always turn right','It is not dangerous'],0]],
+ build(){this.zc=-150;const zc=this.zc;twoZ(30,-280,{n:2,cdouble:1,gaps:[[zc+5,zc-5]]});sideX(zc,5,-80,80,{gx:[[7,-7]]});stopLine(0,7,zc+6.2);stopLine(-7,0,zc-6.2);roadArrow('L',1.75,zc+22,0);roadArrow('S',5.25,zc+22,0);
+  const tp=new Path(-1.75,zc-70).line(-1.75,zc-7).bez(-1.75,zc+3,8,zc+2.5).line(80,zc+2.5);this.TR=agent(vehicle(0xf2f2ef,{len:9,h:2.6,tall:1}),tp,{vt:8,sp:8,lim:tp.near(-1.75,zc-11.6)});this.TR.v.sig='l';this.ts=0;
+  this.H=[];for(let i=0;i<7;i++)this.H.push(car0([0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51][i],-5.25,-250-i*95,1,{sp:13,vt:13}));this.wt=0},
+ step(dt){const zc=this.zc,f=front(),TR=this.TR;agStep(TR,dt);flow(this.H,dt);
+  if(f>zc+5&&f<zc+12&&S.v<1)this.wt+=dt;
+  if(this.ts==0&&this.wt>4.5&&TR.sp<.3){this.ts=1;TR.lim=null}
+  if(this.ts==1&&TR.v.position.x>6){this.ts=2;TR.v.sig=''}
+  if(f<zc+40&&f>zc+5)say(this.ts<2?'The truck blocks your view: wait until you can see':'Now you can see: give way, then turn');
+  if(vhit(TR.v))return'You collided with the truck.';for(const v of this.H)if(vhit(v))return'Collision with a car that was hidden behind the truck. If your view is blocked, wait.';
+  if(crossed(zc+6.2)&&(S.sig!='l'||S.sigT<1.2))return'Signal left before you turn left.';
+  if(!this.turn&&S.x<-.3&&Math.abs(S.z-zc)<9){this.turn=1;if(this.ts<2)return'Your view was blocked by the truck. If you cannot see clearly, do not take the risk: wait.';for(const v of this.H){const d=zc-v.position.z;if(d>-12&&d<60)return'Turning rule: give way to oncoming vehicles before you turn left.'}}
+  if(S.x<-.3&&S.z>zc+6)return'Do not cross the centre line. Turn at the junction.';if(S.x>7.2)return'You left the road.';if(S.x>3.4&&S.z>zc+6&&front()<zc+40)return'Turning left: stay in the left lane next to the centre line.';
+  if(S.z<zc-8&&S.x>-6)return'Turn left at this junction.';if(S.x<-15&&S.z>zc+.6)return'Turn into the right-hand side of the road you are entering.';
+  if(S.x<-26)return true}},
+{t:'Roundabouts: straight on, then right',les:2,sec:'L2.B · Roundabouts, scanning and lanes',d:'Roundabout 1: go straight on (2nd exit) from the right lane with no indicator, then signal right before you leave. Roundabout 2: turn right (1st exit) from the right lane with the right indicator on.',limit:40,nb:1,start:{x:7.25,z:-30},
+ learn:['<h3>Roundabouts</h3><ul><li>Give way to all vehicles already inside the roundabout. They come from your left.</li><li>Traffic goes round anticlockwise: keep the island on your left.</li><li>Inside the roundabout: no changing lanes, no reversing, no stopping and no overtaking.</li></ul>','<h3>Lanes and indicators</h3><ul><li>Turning right: extreme right lane, right indicator, and stay in that lane.</li><li>Going straight on: extreme right lane, no indicator when you enter.</li><li>Turning left or making a U-turn: extreme left lane, left indicator when you enter.</li><li>Exit rule: always use the right indicator before you leave the roundabout.</li></ul>'],
+ quiz:[['At a roundabout, priority goes to…',['Vehicles already inside, coming from your left','Vehicles entering from your right','The bigger vehicle'],0],['Going straight on at a roundabout you use…',['The extreme right lane and no indicator when entering','The left lane and the left indicator','Any lane'],0],['The exit rule says that when leaving a roundabout you…',['Use the right indicator','Use the left indicator','Use the hazard lights'],0],['Inside a roundabout you must not…',['Change lanes, reverse, stop or overtake','Keep to your lane','Signal right before your exit'],0]],
+ build(){const R1=rbt(0,-190,{lens:{0:230,2:135},len:140}),R2=rbt(0,-460,{lens:{0:135},len:140});this.R1=R1;this.R2=R2;ENV.main={x0:-9,x1:9,zs:40,ze:-600};
+  const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51];
+  [0,6,12,18,24,30].forEach((t,i)=>rbCar(R1,C[i%7],3,1,1,{t0:t,s:58,vt:7.5}));[3,15].forEach((t,i)=>rbCar(R1,C[(i+3)%7],2,1,3,{t0:t,s:70,vt:7}));
+  [22,28,34,40,46,52,58].forEach((t,i)=>rbCar(R2,C[(i+2)%7],3,1,2,{t0:t,s:60,vt:7.5}));
+  this.T1=rbT(R1,0,2,1,'',{msg:'Straight on: right lane, no indicator, give way to the left',exitSay:'Signal right before your exit'});
+  this.T2=rbT(R2,0,1,1,'r',{msg:'Turning right: right lane and right indicator'})},
+ step(dt){rbAgents(this.R1,this.T1,dt);rbAgents(this.R2,this.T2,dt);let r;
+  if(this.T1.st<3){r=rbStep(this.T1,dt);if(r)return r}if(this.T1.st>=2){r=rbStep(this.T2,dt);if(r)return r}
+  for(const a of this.R2.ag)if(vhit(a.v))return'Collision in the roundabout.';
+  if(this.T2.st>=2&&S.x>this.R2.cx+55)return true}},
+{t:'Roundabouts: U-turn, then left',les:2,d:'Roundabout 1: make a U-turn from the left lane with the left indicator, staying in the inner lane. Roundabout 2: turn left (3rd exit) the same way. Signal right before each exit.',limit:40,nb:1,start:{x:3.75,z:-30},
+ learn:['<h3>Left turns and U-turns at roundabouts</h3><ul><li>Choose the extreme left lane and switch on the left indicator as you enter.</li><li>Give way to the vehicles already inside, coming from your left.</li><li>Stay in the inner lane: do not change lanes, stop or overtake inside.</li><li>Exit rule: switch to the right indicator before you leave.</li></ul>'],
+ quiz:[['For a U-turn at a roundabout you use…',['The extreme left lane and the left indicator','The right lane and no indicator','The right lane and the right indicator'],0],['You are in the inner lane. Before your exit you…',['Switch to the right indicator','Keep the left indicator on','Stop to check'],0],['Turning left at a roundabout is usually the…',['Third exit','First exit','Second exit'],0]],
+ build(){const R1=rbt(0,-160,{lens:{0:140},len:130}),R2=rbt(0,110,{lens:{2:130},len:140});this.R1=R1;this.R2=R2;ENV.main={x0:-9,x1:9,zs:250,ze:-290};
+  const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51];
+  [0,6,12,18,26].forEach((t,i)=>rbCar(R1,C[i%7],3,1,1,{t0:t,s:58,vt:7.5}));
+  [30,36,42,48,54,60].forEach((t,i)=>rbCar(R2,C[(i+3)%7],1,1,3,{t0:t,s:62,vt:7.5}));
+  this.T1=rbT(R1,0,0,0,'l',{msg:'U-turn: left lane and left indicator, give way to the left',exitSay:'Signal right before your exit'});
+  this.T2=rbT(R2,2,1,0,'l',{msg:'Turning left: left lane and left indicator',exitSay:'Signal right before your exit'})},
+ step(dt){rbAgents(this.R1,this.T1,dt);rbAgents(this.R2,this.T2,dt);let r;
+  if(this.T1.st<3){r=rbStep(this.T1,dt);if(r)return r}if(this.T1.st>=2){r=rbStep(this.T2,dt);if(r)return r}
+  for(const a of this.R2.ag)if(vhit(a.v))return'Collision in the roundabout.';
+  if(this.T2.st>=2&&S.x>this.R2.cx+55)return true}},
+{t:'Long vehicles in roundabouts',les:2,d:'Go straight on (2nd exit). A long truck has entered from your left. It needs both lanes to get round. Do not enter until it has left the roundabout.',limit:40,nb:1,start:{x:7.25,z:-20},
+ learn:['<h3>Beware of long vehicles</h3><ul><li>Long vehicles should stick to their lanes, but at roundabouts their turning radius is too big.</li><li>To keep the rear wheels off the kerb, heavy vehicles move into the second lane inside the roundabout.</li><li>So do NOT enter the roundabout if a heavy vehicle has already entered.</li></ul>'],
+ quiz:[['A heavy vehicle has already entered the roundabout. You…',['Do not enter until it has gone','Enter alongside it','Overtake it inside'],0],['Why do long vehicles use two lanes in a roundabout?',['Their turning radius would put the rear wheels on the kerb','They are in a hurry','They always turn left'],0]],
+ build(){const R=rbt(0,-170,{lens:{0:210},len:140});this.R=R;ENV.main={x0:-9,x1:9,zs:40,ze:-330};
+  const tr=vehicle(0xf2f2ef,{len:12,h:2.8,tall:1});this.tk=agent(tr,rpath(R,3,2,1,{from:125,to:125}),{vt:4.2,sp:4.2,s:66,hideEnd:1});this.tk.kin=3;R.ag.push(this.tk);
+  [19,25,31].forEach((t,i)=>rbCar(R,[0x2a9d8f,0x8844cc,0xe9c46a][i],3,1,1,{t0:t,s:58,vt:7.5}));
+  const tk=this.tk,P=tk.p;this.T=rbT(R,0,2,1,'',{msg:'A long truck is in the roundabout: wait',exitSay:'Signal right before your exit',block:()=>(tk.v.visible&&tk.s>P.gw-1&&tk.s<P.sa1+18)?'A long vehicle is in the roundabout and needs both lanes. Do not enter until it has gone.':null})},
+ step(dt){rbAgents(this.R,this.T,dt);const r=rbStep(this.T,dt);if(r)return r;
+  if(this.T.st==0){const tk=this.tk;if(tk.s>tk.p.gw-1&&tk.s<tk.p.sa1+18&&front()<this.R.cz+60)say('A long truck is using both lanes: wait for it to leave')}
+  if(this.T.st>=2&&S.z<this.R.cz-60)return true}},
+{t:'Changing lanes and being overtaken',les:2,d:'Overtake the slow car on its left: check your mirrors and blind spot, signal, check again, then move over smoothly. Keep your speed when others overtake you, let a signalling car into your lane, and never overtake on the right.',limit:60,nb:1,start:{x:8.75,z:8},
+ learn:['<h3>Scanning technique</h3><ul><li>Your eyes give you about 90% of the information you need in traffic.</li><li>If you do not shift your gaze, your vision becomes very limited. Keep checking the mirrors and moving your eyes.</li></ul>','<h3>Changing lanes: the scanning sequence</h3><ul><li>1. Centre (rear-view) mirror. 2. Side mirror. 3. Look over your shoulder. 4. Indicator on. 5. Centre mirror again, then move over smoothly.</li><li>If someone signals to move into your lane, be positive: slow down and let them in.</li><li>When you are being overtaken, keep the same speed or slow down. Never accelerate.</li><li>Overtaking is only allowed on the left.</li></ul>'],
+ quiz:[['The correct order before changing lanes is…',['Centre mirror, side mirror, over the shoulder, indicator, centre mirror, then move','Indicator, then move','Move, then indicator'],0],['A car is overtaking you. You…',['Keep your speed or slow down','Speed up','Move into its path'],0],['Another driver signals to move into your lane. You…',['Slow down and let them in','Close the gap','Sound the horn'],0],['Overtaking is allowed…',['Only on the left','Only on the right','On either side'],0]],
+ build(){oneZ(0,3,30,-660);sign('oneway',-1.7,-10,{w:2});
+  this.S1=car0(0x9aa0a6,8.75,-26,-1,{sp:8.3,vt:8.3});this.C1=car0(0xd62828,5.25,24,-1,{sp:15,vt:15.5});this.N=[this.S1,this.C1];this.T=LT([3.5,7],{cancel:true});this.ph=0;this.v0=null},
+ step(dt){flow(this.N,dt);const T=this.T,r=ltStep(T,dt,this.N);if(r)return r;
+  for(const v of this.N){if(vhit(v))return'Collision. Check your mirrors and keep a safe gap.';
+   const ah=v.position.z<S.z;if(v.visible&&v._ah===true&&!ah&&S.x>v.position.x+1.6&&S.x-v.position.x<5&&!v.okRight)return'Overtaking is only allowed on the left. Never pass a vehicle on its right.';v._ah=ah}
+  const f=front();
+  if(this.ph==0){say(T.cur===2?'Overtake the slow car on its left: mirrors, signal, check, move':'Pass the slow car, then mirrors, signal right and move back');if(T.cur===2&&T.cnt>=2&&S.z<this.S1.position.z-9){this.ph=1;this.C2=car0(0x264653,5.25,S.z+38,-1,{sp:S.v/3.6+4,vt:S.v/3.6+4.5});this.N.push(this.C2)}}
+  else if(this.ph==1){const C=this.C2,dz=C.position.z-S.z;if(dz<14&&dz>-6){if(this.v0===null)this.v0=S.v;say('You are being overtaken: keep your speed');if(S.v>this.v0+6)return'When you are being overtaken, keep your speed or slow down. Never speed up.'}
+   if(dz<-14){this.ph=2;this.v0=null;this.C3=car0(0xe9c46a,5.25,S.z-16,-1,{sp:S.v/3.6,vt:S.v/3.6});this.N.push(this.C3);this.mt=0}}
+  else if(this.ph==2){const C=this.C3;this.mt+=dt;if(this.mt<.1)C.sig='r';if(this.mt>2.2&&C.tx==null){C.tx=8.75;C.lcs=1.1;C.vt=Math.max(7,S.v/3.6-1)}
+   if(C.tx!=null&&C.position.x>6){const gap=S.z-2.25-(C.position.z+2.2);if(Math.abs(S.x-8.75)<1.8&&gap<4)return'A driver signalled to move into your lane: slow down and let them in.'}
+   say('A driver is signalling to move into your lane: let them in');if(C.position.x>=8.74){C.sig='';C.vt=12;this.ph=3;this.S2=car0(0x8a817c,5.25,S.z-70,-1,{sp:7.5,vt:7.5});this.N.push(this.S2)}}
+  else if(this.ph==3){if(S.z<this.S2.position.z+40&&S.z>this.S2.position.z-10)say('A slow car in the middle lane: do not pass it on its right')}
+  if(S.x<-.3||S.x>10.8)return'You left the road.';
+  if(S.z<-620)return true}},
+{t:'Lanes in congestion',les:2,d:'Heavy traffic. Stay in your lane in the queue, keep a safe distance and check your mirrors about every 5 seconds. Someone will jump into your lane: stay calm and let them in.',limit:40,nb:1,start:{x:5.25,z:8},
+ learn:['<h3>Lane discipline</h3><ul><li>Changing lanes left and right again and again is dangerous for others, a common cause of accidents and a bad example.</li><li>Jumping queues shows an irresponsible, aggressive and careless attitude, and endangers you and everyone around you.</li></ul>','<h3>Driving in lanes in congestion</h3><ul><li>Be patient, keep a safe distance and scan well.</li><li>Do not change lanes without a good reason. In queues, multiple collisions are common.</li><li>Keep scanning: impulsive drivers may jump into your lane.</li><li>Check your mirrors about every 5 seconds.</li></ul>'],
+ quiz:[['In congestion, how often should you check your mirrors?',['About every 5 seconds','Only when changing lanes','Never'],0],['Jumping queues shows…',['An irresponsible, aggressive and careless attitude','Good driving skill','Confidence'],0],['In a traffic queue you should…',['Stay in your lane and keep a safe distance','Change lanes whenever one moves faster','Stay very close to the car in front'],0]],
+ build(){oneZ(0,3,30,-300);this.Q=[];const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51,0x6b7280,0xb5651d];let k=0;
+  for(const[x,z0]of[[1.75,-12],[5.25,-6],[8.75,-16]])for(let i=0;i<9;i++){const v=car0(C[(k++)%9],x,z0-i*8.6,-1,{sp:0,vt:0,gap:2.6});v.lead=i==8;v.ph=x;this.Q.push(v)}
+  this.J=car0(0xff7f11,1.75,30,-1,{sp:0,vt:0,gap:2});this.Q.push(this.J);this.T=LT([3.5,7],{onChange:()=>'In a queue, stay in your lane. Jumping queues and changing lanes without a good reason cause accidents.'});this.jt=0},
+ step(dt){const t=S.t;for(const v of this.Q)if(v.lead)v.vt=Math.max(0,3.2+4.6*Math.sin(t*.55+v.ph));else if(v!==this.J)v.vt=8;flow(this.Q,dt);
+  const J=this.J,r=ltStep(this.T,dt,this.Q.filter(v=>v!==J));if(r)return r;
+  if(!this.jt){const ahead=this.Q.filter(v=>Math.abs(v.position.x-5.25)<1&&v.position.z<S.z).sort((a,b)=>b.position.z-a.position.z)[0];const gap=ahead?S.z-2.25-(ahead.position.z+2.2):99;
+   if(S.t>9&&gap>8.5){this.jt=1;J.position.set(1.75,0,S.z-7);J.sp=S.v/3.6;J.vt=8;J.sig='r';this.jw=0}}
+  else if(this.jt==1){this.jw+=dt;if(this.jw>.7){J.tx=5.25;J.lcs=2.2}if(J.position.x>=5.24){J.sig='';this.jt=2}if(J.position.x>3.6){const gap=S.z-2.25-(J.position.z+2.2);if(gap<1.2)return'A driver jumped into your lane. Stay calm, slow down and let them in.'}say('An impulsive driver is jumping into your lane!')}
+  for(const v of this.Q){if(vhit(v))return'Collision. Keep a safe distance in the queue.'}
+  const ahead=this.Q.filter(v=>Math.abs(v.position.x-S.x)<1.8&&v.position.z<S.z).sort((a,b)=>b.position.z-a.position.z)[0];if(ahead&&S.v>2){const gap=S.z-2.25-(ahead.position.z+(ahead.len||4.4)/2);if(gap<1.2)return'Too close. Keep a safe distance in the queue.'}
+  if(H.on)return'Be patient in queues. Do not use the horn.';
+  const since=S.t-Math.max(S.chk,0);if(S.t>3&&since>7)say('Check your mirrors (about every 5 seconds)');if(S.t>3&&since>12.5)return'In congestion, check your mirrors about every 5 seconds.';
+  if(S.x<-.3||S.x>10.8)return'You left the road.';
+  if(S.z<-170)return true}},
+{t:'Where you must never overtake',les:2,sec:'L2.C · Overtaking, vulnerable road users and parking',d:'Follow the slow van. Never overtake at the pedestrian crossing or at the junction. Where the centre line becomes broken and the road ahead is clear, you may overtake on the left: mirrors, signal left, pass, signal right, move back.',limit:40,nb:1,
+ learn:['<h3>Never overtake…</h3><ul><li>at or near a pedestrian crossing,</li><li>at or near a junction,</li><li>on a bend or near the top of a hill, or anywhere you cannot see far enough ahead,</li><li>where there is a solid line on your side of the road.</li></ul>','<h3>Overtaking safely</h3><ul><li>Overtake only on the left, and only when the road ahead is clear.</li><li>Check your mirrors and blind spot, signal left, pass with a good gap, then signal right and move back only when you have left enough space in front of the vehicle you passed.</li></ul>'],
+ quiz:[['Where must you never overtake?',['At or near pedestrian crossings and junctions','On a clear straight road with a broken centre line','In the left lane of a one-way road'],0],['The van ahead stops at a pedestrian crossing. You…',['Stop behind it and wait','Overtake it to save time','Sound the horn'],0],['Before you pull out to overtake you…',['Check mirrors and blind spot, then signal left','Signal right','Flash your headlights and go'],0]],
+ build(){const zz=-90,zj=-190;this.zz=zz;this.zj=zj;twoZ(30,-540,{csolid:[[-40,-212]],gaps:[[zj+4,zj-4]]});sideX(zj,4,-70,70,{gx:[[3.5,-3.5]]});
+  zebraX(-3.5,3.5,zz,4);sign('ped',4.6,zz+5,{w:1.2});sign('ped',-4.6,zz-5,{w:1.2,rot:Math.PI});
+  const w1=vehicle(0x264653);w1.rotation.y=-Math.PI/2;w1.position.set(-8,0,zj+1.75);const w2=vehicle(0xb5651d);w2.rotation.y=Math.PI/2;w2.position.set(8,0,zj-1.75);
+  this.V=car0(0xf4f4f2,1.75,-30,-1,{sp:6,vt:6,len:6.4,h:1.05,tall:1});this.P=person(4.9,zz-.8,0x2a9d8f);this.P.rotation.y=-Math.PI/2;this.ps=0;this.o1=0;this.o2=0;
+  this.O=[car0(0x8844cc,-1.75,-330,1,{sp:11,vt:11})];this.N=[this.V,this.O[0]];
+  this.T=OT({van:this.V,onc:this.O,zone:f=>f<zz+45&&f>zz-6?'Never overtake at or near a pedestrian crossing.':f<zj+45&&f>zj-8?'Never overtake at or near a junction.':f<-38&&f>-214?'Do not cross the solid centre line.':null})},
+ step(dt){const zz=this.zz,zj=this.zj,V=this.V,P=this.P,f=front();
+  if(this.ps==0&&V.position.z<zz+40){this.ps=1;V.stopZ=zz+2.4}
+  if(this.ps==1){P.position.x-=1.25*dt;if(P.position.x<-4.9){this.ps=2;V.stopZ=null}}
+  const pedOn=this.ps==1&&Math.abs(P.position.x)<3.9;for(const v of this.O)v.stopZ=pedOn&&v.position.z<zz-2?zz-2.4:null;
+  if(!this.o1&&V.position.z<-170){this.o1=1;const o=car0(0x1d3557,-1.75,V.position.z-140,1,{sp:11,vt:11});this.O.push(o);this.N.push(o)}
+  if(!this.o2&&V.position.z<-300&&!this.T.n&&!this.T.out){this.o2=1;const o=car0(0xe76f51,-1.75,V.position.z-230,1,{sp:11,vt:11});this.O.push(o);this.N.push(o)}
+  flow(this.N,dt);const r=otStep(this.T,dt);if(r)return r;
+  for(const v of this.N)if(vhit(v))return'Collision. Keep a safe distance and overtake only when it is safe.';
+  if(phit(P))return'You hit a pedestrian.';
+  if(pedOn&&crossed(zz+2))return'A pedestrian is on the crossing. Stop and wait until they have crossed.';
+  if((S.x>3.4||S.x<-3.4)&&Math.abs(S.z-zj)>4)return'You left the road.';
+  if(f<zz+45&&f>zj-8)say(f>zz-6?'Pedestrian crossing: no overtaking':'Junction ahead: no overtaking');
+  else if(f<-214&&f>-500&&!this.T.n)say(this.T.out?'Pass with a good gap, then signal right and move back':'Broken line: you may overtake when the road ahead is clear');
+  if(f<-500)return true}},
+{t:'Passing on the right: when it is allowed',les:2,d:'Overtaking is only allowed on the left. You may pass on the right only when the vehicle ahead is turning left, or at traffic lights where the left lane queues to turn left. Pass the car waiting to turn left, stay behind the slow car going straight on, then pass the left-turn queue at the lights in the right lane.',limit:60,nb:1,start:{x:3.75,z:8},
+ learn:['<h3>Overtake only on the left</h3><ul><li>Overtaking is allowed only on the left side of the vehicle in front.</li></ul>','<h3>Passing on the right is allowed when…</h3><ul><li>the vehicle in front has signalled and moved over to turn left, and there is room to pass on its right,</li><li>at traffic-light crossroads, where the left lane is queuing to turn left and your lane goes straight on.</li></ul><p>In every other case, stay behind and wait.</p>'],
+ quiz:[['When may you pass a vehicle on its right?',['When it has signalled and is waiting to turn left','Whenever the right lane is free','Never, under any circumstances'],0],['A slow car in the left lane is going straight on. You are in the right lane. You…',['Do not pass it on its right','Pass it on its right','Flash your lights until it moves'],0],['At traffic lights the left lane is queuing to turn left. You are going straight on in the right lane. You…',['May pass the queue in your lane','Must wait behind the queue','Must sound the horn'],0]],
+ build(){const z1=-150,z2=-400;this.z1=z1;this.z2=z2;dualZ(30,-520,{med:2,n:2,gaps:[[z1+4,z1-4],[z2+5,z2-5]],solidN:[[z2+40,z2+5]]});
+  sideX(z1,4,-70,70,{gx:[[9,-9]]});sideX(z2,5,-70,70,{gx:[[9,-9]]});stopLine(2,9,z2+6);
+  for(const dz of[13,34]){roadArrow('L',3.75,z2+dz);roadArrow('S',7.25,z2+dz)}
+  light(10,z2+6.5).set('g');light(1.2,z2+6.5).set('r');sign('lanes',10.8,z2+52,{w:2.4,text:'L,S'});
+  this.A=car0(0xd62828,3.75,-70,-1,{sp:8,vt:8});this.A.sig='l';this.A.stopZ=z1+4.5;this.A.okRight=1;
+  this.SB=[-260,-292,-324,-356].map((z,i)=>car0([0x2a9d8f,0x8844cc,0xe9c46a,0x264653][i],-3.75,z,1,{sp:10,vt:10}));
+  this.Q=[8.7,15.6,22.5].map((d,i)=>{const v=car0([0x1d3557,0xe76f51,0x9aa0a6][i],3.75,z2+d,-1,{sp:0,vt:0});v.hold=1;v.sig='l';v.okRight=1;v.braking=true;return v});
+  this.N=[this.A,...this.SB,...this.Q];this.T=LT([5.5],{solid:[[z2+40,z2+5]]})},
+ step(dt){const z1=this.z1,z2=this.z2,A=this.A,f=front();
+  if(this.aa)agStep(this.aa,dt);
+  else if(A.sp<.3&&A.position.z<z1+9){this.aw=(this.aw||0)+dt;const busy=this.SB.some(v=>v.position.z>z1-70&&v.position.z<z1+8);if(!busy&&this.aw>1.5){A.hold=1;this.aa=agent(A,new Path(3.75,A.position.z).line(3.75,z1+2.5).bez(3.75,z1-2,-1,z1-2).line(-70,z1-2),{sp:0,vt:7,hideEnd:1})}}
+  if(!this.Bc&&f<z1-8){this.Bc=car0(0x6b7280,3.75,S.z-48,-1,{sp:6.5,vt:6.5});this.N.push(this.Bc)}
+  const Bc=this.Bc;if(Bc&&!Bc.okRight&&Bc.position.z<z2+80){Bc.sig='l';Bc.okRight=1}
+  flow(this.N,dt);const r=ltStep(this.T,dt,this.N.filter(v=>v.dirZ<0));if(r)return r;
+  for(const v of this.N){if(v.dirZ>0)continue;const ah=v.position.z<S.z;if(v.visible&&v._ah===true&&!ah&&S.x>v.position.x+1.6&&S.x-v.position.x<5.5&&!v.okRight)return'Overtaking is only allowed on the left. Pass on the right only when the vehicle ahead is turning left, or in lanes at traffic lights.';v._ah=ah}
+  for(const v of this.N)if(vhit(v))return'Collision. Keep a safe distance.';
+  if(crossed(z2+6)&&S.x<5.5)return'The left lane at these lights is only for turning left. To go straight on, use the right lane.';
+  if((S.x<2.6||S.x>8.6)&&Math.abs(S.z-z1)>4.5&&Math.abs(S.z-z2)>5.5)return S.x<2.6?'You hit the median. Keep within your lane.':'You left the road.';
+  if(!this.aa&&A.sp<.5&&S.z>A.position.z&&S.z-A.position.z<35)say('The car ahead is waiting to turn left: you may pass it on its right');
+  else if(Bc&&Bc.visible&&!Bc.okRight&&S.z>Bc.position.z&&S.z-Bc.position.z<45)say('Slow car going straight on: do not pass it on its right');
+  else if(f<z2+80&&f>z2+6)say(S.x<5.5?'Left lane: left turn only. Go straight on from the right lane':'The left lane is queuing to turn left: you may pass it on its right');
+  if(f<z2-40)return true}},
+{t:'Hills: solid and broken lines',les:2,bare:1,nb:1,limit:60,hz:hillFn(-30,-230,-430,10),d:'Climb the hill behind the slow truck. Where the broken line is on your side you may overtake if the road ahead is clear. Never cross a solid line on your side, and never overtake near the top of the hill.',
+ learn:['<h3>Hills</h3><ul><li>Near the top of a hill you cannot see oncoming traffic, so you must never overtake there.</li><li>Heavy vehicles slow down on a climb. Be patient behind them.</li></ul>','<h3>Two lines side by side</h3><ul><li>Obey the line on your side.</li><li>Broken line on your side: you may cross it to overtake, but only when it is safe.</li><li>Solid line on your side: you must not cross it.</li></ul>'],
+ quiz:[['There is a solid line on your side and a broken line on the other side. You…',['Must not cross it','May cross it to overtake','May cross it only at night'],0],['Why must you never overtake near the top of a hill?',['You cannot see oncoming traffic','The road is wider there','Trucks are faster there'],0],['A broken line on your side and a solid line on the other side means…',['You may overtake when it is safe','Nobody may overtake','Only the other side may overtake'],0]],
+ build(){hillRoad(40,-560,{centre:[[40,-30,'d','d'],[-30,-170,'s','d'],[-170,-300,'s','s'],[-300,-430,'d','s'],[-430,-560,'d','d']]});
+  sign('hill',4.4,-24,{w:1.3,text:'8%',gy:gyAt(-24)});sign('hill',-4.4,-436,{w:1.3,text:'8%',gy:gyAt(-436),rot:Math.PI});
+  for(let z=-10,k=0;z>-540;z-=34,k++)for(const s of[1,-1])if((k+(s>0?0:1))%2==0)hHouse(s*(17+(k%3)*3),z,10,13,6+(k%3)*2,k+(s>0?0:2));
+  this.V=car0(0xe9c46a,1.75,-45,-1,{sp:5,vt:5,len:8,h:1.1,tall:1});this.N=[this.V];this.O=[];this.add=v=>{this.N.push(v);this.O.push(v)};this.o1=this.o2=this.o3=0;
+  this.T=OT({van:this.V,onc:this.O,zone:f=>f<-170&&f>-300?'Never overtake near the top of a hill. You cannot see what is coming over it.':f<=-300&&f>-430?'The solid line is on your side. Do not cross it.':null})},
+ step(dt){const f=front(),V=this.V;
+  if(!this.o1&&f<-20){this.o1=1;this.add(car0(0x8844cc,-1.75,S.z-150,1,{sp:10,vt:10}))}
+  if(!this.o2&&f<-150){this.o2=1;this.add(car0(0x1d3557,-1.75,-350,1,{sp:11,vt:11}))}
+  if(!this.o3&&f<-330){this.o3=1;this.add(car0(0xd62828,-1.75,-570,1,{sp:11,vt:11}))}
+  V.vt=V.position.z<-235?8:5;flow(this.N,dt);const r=otStep(this.T,dt);if(r)return r;
+  for(const v of this.N)if(vhit(v))return'Collision. Keep a safe distance behind slow vehicles, and overtake only when it is safe.';
+  if(S.x>3.4||S.x<-3.4)return'You left the road.';
+  if(f<-30&&f>-170)say(this.T.out?'Pass, then signal right and move back before the solid line':'Broken line on your side: you may overtake if the road ahead is clear');
+  else if(f<=-170&&f>-300)say('Top of the hill: no overtaking');else if(f<=-300&&f>-430)say('Solid line on your side: do not cross it');
+  if(f<-500)return true}},
+{t:'Elderly and disabled pedestrians',les:2,nb:1,limit:40,d:'An elderly man with a walking stick and a wheelchair user are crossing. Stop before each crossing and wait patiently until they have completely crossed the road. Never sound the horn at them.',
+ learn:['<h3>Elderly and disabled pedestrians</h3><ul><li>They may walk slowly, hesitate or stop in the road, and their sight or hearing may be poor.</li><li>Be patient. Give them plenty of time and wait until they have completely crossed the road, not only your half.</li><li>Never sound the horn or creep forward to hurry them.</li></ul>'],
+ quiz:[['An elderly person is crossing slowly in front of you. You…',['Wait until they have completely crossed','Drive around behind them','Sound the horn so they hurry'],0],['A wheelchair user has crossed your half of the road. You may drive on when…',['They have completely crossed the road','They pass the centre line','They look at you'],0],['Why do elderly pedestrians need extra care?',['They may be slow and misjudge traffic','They always cross at a run','They have priority only at night'],0]],
+ build(){const z1=-110,z2=-250;this.z1=z1;this.z2=z2;twoZ(30,-360);zebraX(-3.5,3.5,z1,4);zebraX(-3.5,3.5,z2,4);
+  sign('elder',4.6,z1+45,{w:1.3});sign('ped',4.6,z1+6,{w:1.2});sign('ped',4.6,z2+6,{w:1.2});sign('ped',-4.6,z1-6,{w:1.2,rot:Math.PI});sign('ped',-4.6,z2-6,{w:1.2,rot:Math.PI});
+  this.E=elder(4.9,z1-.6);this.E.rotation.y=-Math.PI/2;this.es=0;this.W=wheelchair(-4.9,z2+.6);this.W.rotation.y=-Math.PI/2;this.ws=0;person(-5.4,z2+2.2,0x6b4c9a)},
+ step(dt){const f=front(),E=this.E,W=this.W,z1=this.z1,z2=this.z2;
+  if(this.es==0&&f<z1+85)this.es=1;
+  if(this.es==1){E.position.x-=.62*dt;if(E.position.x<1.3){this.es=2;this.ep=0}}else if(this.es==2){this.ep+=dt;if(this.ep>2.2)this.es=3}else if(this.es==3){E.position.x-=.62*dt;if(E.position.x<-4.9)this.es=4}
+  if(!this.ws&&f<z2+75)this.ws=1;
+  if(this.ws==1){const d=.85*dt;W.position.x+=d;for(const w of W.wh)w.rotation.x-=d/.3;if(W.position.x>4.9)this.ws=2}
+  const eOn=this.es>=1&&this.es<4&&Math.abs(E.position.x)<4,wOn=this.ws==1&&Math.abs(W.position.x)<4;
+  if(H.on&&((this.es>=1&&this.es<4)||this.ws==1))return'Never sound the horn at elderly or disabled pedestrians. Wait patiently.';
+  if(phit(E)||phit(W))return'You hit a pedestrian.';
+  if((eOn&&crossed(z1+2))||(wOn&&crossed(z2+2)))return'Wait until they have completely crossed the road before you drive on.';
+  if(eOn&&f<z1+40&&f>z1)say(this.es==2?'He has stopped in the road: be patient':'Be patient: let him cross completely');
+  else if(wOn&&f<z2+40&&f>z2)say('Wait until the wheelchair user has completely crossed');
+  if(S.x<.4)return'Keep to the right side of the road.';if(S.x>3.4)return'You left the road.';
+  if(f<-340)return true}},
+{t:'Children and balls',les:2,nb:1,limit:40,d:'A street next to a park. Keep to 25 km/h in the children zone. If a ball rolls into the road, expect a child to run after it: slow down and be ready to stop.',
+ learn:['<h3>Children</h3><ul><li>Children are small, hard to see and unpredictable. They may run into the road without looking.</li><li>Near schools, parks and homes, slow down and keep looking at the pavements and between parked cars.</li><li>A ball rolling into the road is a warning: a child may run out after it. Slow down and be ready to stop.</li></ul>'],
+ quiz:[['A ball bounces into the road ahead. You…',['Slow down and expect a child to follow','Keep your speed, it is only a ball','Sound the horn and drive on'],0],['Where should you expect children to run out?',['Between parked cars near parks, schools and homes','Only at zebra crossings','Only on motorways'],0],['Why are children at risk near roads?',['They are small, hard to see and act suddenly','They always look both ways','Drivers can always see them'],0]],
+ build(){const zb=-185;this.zb=zb;twoZ(30,-360);road(3.5,6.5,-120,-240);flat(26,118,0x5d9442,24.5,zb,.02);
+  for(let z=zb+50;z>zb-55;z-=17)MK.palms.push([20+(z&7),z,5.5]);
+  const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51,0x6b7280];let k=0;
+  for(let z=-126;z>-238;z-=6.4){if(Math.abs(z-zb)<5)continue;const v=vehicle(C[(k++)%8]);v.position.set(5,0,z)}
+  const van=vehicle(0xf4f4f2,{len:5.2,h:1.05,tall:1});van.position.set(5,0,zb+4.2);const c2=vehicle(0x9aa0a6);c2.position.set(5,0,zb-4);
+  sign('kids',4.6,-96,{w:1.3});sign('speed',8.6,-100,{w:1.1,text:'25'});sign('speed',8.6,-264,{w:1.1,text:'40'});
+  child(12.5,zb+12,0x1d4ed8);child(14,zb+9,0xd62828);person(15,zb+10.5,0x6b7280);child(11.8,zb-18,0xffd60a);
+  this.ball=ballMesh(5.4,zb);this.ball.visible=false;this.C=child(5.6,zb+.4,0xff7a00);this.C.rotation.y=-Math.PI/2;this.bs=0;this.cs=0;this.zl=0},
+ step(dt){const f=front(),zb=this.zb,B=this.ball,C=this.C;
+  if(!this.zl&&f<-100){this.zl=1;setLim(25)}if(this.zl==1&&f<-262){this.zl=2;setLim(40)}
+  if(this.zl==1&&f<-110&&S.v>28)return'Children zone: keep to 25 km/h or less.';
+  if(!this.bs&&f<zb+30){this.bs=1;B.visible=true;this.bt=0}
+  if(this.bs==1){this.bt+=dt;if(B.position.x>-4.2){const d=3.2*dt;B.position.x-=d;B.rotation.z+=d/.2;B.position.y=.2+Math.abs(Math.sin(this.bt*5))*.35*Math.max(0,1-this.bt/3)}else B.position.y=.2;
+   if(!this.cs&&this.bt>1.3)this.cs=1}
+  if(this.cs==1){C.position.x-=2.6*dt;if(C.position.x<1.6){this.cs=2;this.cw=0}}else if(this.cs==2){this.cw+=dt;if(this.cw>2.4)this.cs=3}else if(this.cs==3){C.position.x-=2.2*dt;if(C.position.x<-4.6)this.cs=4}
+  const cOn=this.cs>=1&&this.cs<4&&Math.abs(C.position.x)<3.8;
+  if(phit(C))return'You hit a child. When a ball rolls into the road, a child often runs out after it.';
+  if(this.bs&&crossed(zb+10)&&S.v>15)return'A ball rolled into the road: a child may follow. Slow down and be ready to stop.';
+  if(cOn&&crossed(zb+1.2))return'Wait until the child is safely off the road.';
+  if(this.bs&&!this.cs&&f>zb)say('A ball! Expect a child to follow');else if(cOn&&f>zb)say('Stop and wait for the child');else if(this.zl==1)say('Children zone: 25 km/h');
+  if(S.x<.4)return'Keep to the right side of the road.';if(S.x>3.4)return'Stay in your lane.';
+  if(f<-300)return true}},
+{t:'Where to stop and park',les:2,nb:1,limit:40,acts:[['pb','PARKING BRAKE'],['key','ENGINE OFF'],['lock','LOCK']],actsWhen(){return this.inBay&&S.v<.3},
+ d:'Find a legal place to park on the right. Do not stop or park near the junction, in front of the private entrance, at the fire hydrant and red kerb, or in the no-stopping zone. Signal right, park in a free space in the marked bays (P), then apply the parking brake, switch off the engine and lock the car.',
+ learn:['<h3>Stopping, waiting and parking</h3><ul><li>Stopping: a short halt, for example to let a passenger get in or out.</li><li>Waiting: staying stopped for longer, with the driver still in the car.</li><li>Parking: leaving the vehicle.</li></ul>','<h3>Never stop or park…</h3><ul><li>at or near a junction, on a bend or near the top of a hill,</li><li>in front of a private entrance,</li><li>next to a fire hydrant or on a red kerb,</li><li>where a no-stopping or no-parking sign applies.</li></ul>','<h3>Leaving your car</h3><ul><li>Apply the parking brake, switch off the engine and take the key, then lock the car.</li></ul>'],
+ quiz:[['Which of these is a legal place to park?',['A marked parking bay','Next to a fire hydrant','In front of a private entrance'],0],['A no-stopping sign means…',['You may not stop there at all','You may stop for up to 10 minutes','You may park at night'],0],['Before you leave your car you…',['Apply the parking brake, switch off the engine, take the key and lock it','Leave the engine running for the air conditioning','Leave the key inside'],0],['Why must you not park at or near a junction?',['You block the view and the turning traffic','Parking there is more expensive','It is only a problem at night'],0]],
+ build(){const zj=-50;this.zj=zj;road(-3.5,3.5,30,-420);mkZ(-3.3,30,-420,'s');mkZ(3.3,30,-420,'s',0xffffff,[[zj+4,zj-4],[-268,-332]]);mkZ(0,30,-420,'d');ENV.main={x0:-3.5,x1:3.5,zs:30,ze:-420};
+  sideX(zj,4,3.5,70);
+  road(3.5,10,-106,-114);box(.6,2.2,.6,0xd9d4c7,10.4,1.1,-105.6);box(.6,2.2,.6,0xd9d4c7,10.4,1.1,-114.4);box(.12,1.8,8.2,0x5b5f66,10.6,.9,-110);sign('privat',4.6,-104.2,{w:1.7,y:2.3});
+  hydrant(4.1,-160);kerbRun(3.61,-150,-170,0xd62828);
+  sign('nostop',4.6,-188,{w:1.1});sign('nostop',4.6,-221,{w:1.1});
+  road(3.5,6.5,-268,-332);bayLines(3.5,6.5,-270,-330,6);sign('park',7.2,-265,{w:1.1});
+  const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557];this.Pk=[0,1,2,3,6,7].map((k,i)=>{const v=vehicle(C[i]);v.position.set(5,0,-273-6*k);return v});this.na=0;this.stT=0},
+ step(dt){const z=S.z;this.inBay=S.x>4.2&&z<-268&&z>-332&&Math.abs(S.h)<.3;this.stT=S.v<.4?this.stT+dt:0;
+  const zone=z<-30&&z>-70?'Do not stop or park at or near a junction. You block the view and the turning traffic.':z<-102&&z>-118?'Do not park in front of a private entrance.':z<-146&&z>-174?'Do not stop or park next to a fire hydrant or on a red kerb.':null;
+  if(zone&&this.stT>1&&S.x>2.1)return zone;
+  if(z<-186&&z>-254&&this.stT>.6)return'A no-stopping sign applies here: you must not stop at all, not even for a moment.';
+  if(S.px<=3.3&&S.x>3.3&&z<-266&&z>-334){if(S.sig!=='r'||S.sigT<1)return'Signal right before you pull in to park.';if(S.t-S.chk>10)return'Check your mirrors before you pull in (tap MIRRORS).'}
+  if(S.x>3.4&&!(z<-266&&z>-334)&&Math.abs(z-this.zj)>4)return'You hit the kerb.';
+  if(S.x<-3.4)return'You left the road.';if(S.x<.4&&S.v>3)return'Keep to the right side of the road.';
+  for(const v of this.Pk)if(vhit(v))return'You hit a parked car.';
+  const al=S.alog;while(this.na<al.length){const a=al[this.na++];
+   if(a=='key-'&&!S.pb)return'Apply the parking brake before you switch off the engine.';
+   if(a=='lock+'){if(!this.inBay)return'Park fully inside a bay first.';if(!S.pb)return'Apply the parking brake before you leave the car.';if(S.eng)return'Switch off the engine and take the key before you lock the car.';return true}}
+  if(this.inBay&&S.v<.3)say(!S.pb?'Apply the parking brake':S.eng?'Switch off the engine':'Lock the car');
+  else if(this.stT>2.5)say('Find a legal place to park: the marked bays (P) ahead');
+  else if(z<-186&&z>-254)say('No stopping zone');
+  if(z<-345)return'You drove past the parking bays. Park in a free space in the marked bays (P).'}},
+{t:'Parking on a hill',les:2,bare:1,nb:1,holdWheel:1,limit:40,hz:hillFn(-20,-200,-380,9),acts:[['pb','PARKING BRAKE']],actsWhen(){return S.v<.5},
+ d:'Park in the uphill space (P) close to the right kerb. Once stopped, turn the steering wheel LEFT, then apply the parking brake. Release it, check your mirrors, signal left and pull out. Then park in the downhill space with the wheel turned RIGHT.',
+ learn:['<h3>Parking on a hill</h3><ul><li>Park close to the kerb and apply the parking brake firmly.</li><li>Uphill next to a kerb: turn the front wheels away from the kerb (to the left). If the car rolls back, the wheel rests against the kerb.</li><li>Downhill next to a kerb: turn the front wheels towards the kerb (to the right).</li><li>Before pulling out, check your mirrors and blind spot and signal left.</li></ul>','<p>In this drive the steering wheel stays where you leave it while you are stopped. After stopping, turn it with ◀ ▶, by dragging the wheel, or by tilting the phone.</p>'],
+ quiz:[['Parked uphill next to a kerb, your front wheels should point…',['Away from the kerb (left)','Towards the kerb (right)','Straight ahead'],0],['Parked downhill next to a kerb, your front wheels should point…',['Towards the kerb (right)','Away from the kerb (left)','Straight ahead'],0],['Before you pull out from the kerb you…',['Check mirrors and blind spot, then signal left','Signal right','Sound the horn'],0]],
+ build(){hillRoad(40,-480);hKerb(3.5,40,-480,1);hKerb(-3.5,40,-480,-1);
+  for(let z=10,k=0;z>-470;z-=24,k++)for(const s of[1,-1])hHouse(s*(13+(k%2)*1.5),z,10,15,6+(k%3)*2.5,k+(s>0?0:1));
+  const wm=new THREE.MeshLambertMaterial({color:0xffffff});this.sp=[[-96,-116],[-286,-306]];
+  for(const[a,b]of this.sp){for(const z of[a,b])hMesh(2.4,2.3,z+.06,z-.06,wm,.036,0,1);hMesh(.12,1.16,a,b,wm,.036,0,2);sign('park',5.2,a+2,{w:1,gy:gyAt(a+2)+.18})}
+  sign('hill',-4.9,-12,{w:1.3,text:'8%',gy:gyAt(-12)+.18,rot:Math.PI});this.ph=0;this.na=0;this.cz=null},
+ step(dt){const f=front(),z=S.z,sp=this.sp,effW=wheelA-tilt*110,ph=this.ph,spot=ph<2?sp[0]:sp[1],inSpot=z<spot[0]-1.6&&z>spot[1]+1.6;
+  if(S.x>2.56)return'You hit the kerb.';if(S.x<-3.4)return'You left the road.';if(S.x<.4&&S.v>3)return'Keep to the right side of the road.';
+  if(S.px<=2.05&&S.x>2.05&&ph!=1){if(z>spot[0]+30||z<spot[1]-5)return'Keep to the centre of your lane. Pull in only at the parking space.';if(S.sig!=='r')return'Signal right before you pull in to the kerb.'}
+  const al=S.alog;while(this.na<al.length){const a=al[this.na++];if(a!=='pb+')continue;
+   if(!(inSpot&&S.v<.3&&S.x>1.95&&Math.abs(S.h)<.2)){note('Stop in the marked space (P), close to the kerb, then apply the parking brake');continue}
+   if(ph==0){if(effW>40)return'Uphill next to a kerb, turn the wheels AWAY from the kerb (left). If the car rolls back, the wheel then rests against the kerb.';if(effW>-40)return'Turn the front wheels before you apply the parking brake. Uphill next to a kerb: away from the kerb (left).';this.ph=1;note('Correct: uphill, wheels turned away from the kerb')}
+   else if(ph==2){if(effW<-40)return'Downhill next to a kerb, turn the wheels TOWARDS the kerb (right).';if(effW<40)return'Turn the front wheels before you apply the parking brake. Downhill next to a kerb: towards the kerb (right).';return true}}
+  if(ph==1&&!S.pb&&S.v>1){if(S.sig!=='l')return'Signal left before you pull out from the kerb.';if(S.t-S.chk>10)return'Check your mirrors and blind spot before you pull out (tap MIRRORS).';this.ph=2;this.cz=S.t}
+  if(this.cz!=null&&S.x<1.95){if(S.sig!=='l')this.cz=null;else if(S.t-this.cz>8)return'Cancel the indicator after pulling out.'}
+  if(S.pb&&keys.up)say('Release the parking brake first');
+  else if(inSpot&&S.v<.3&&!S.pb)say(ph==0?'Wheel: '+(effW<-40?'LEFT ✓':effW>40?'RIGHT':'STRAIGHT')+'. Uphill: turn it left, then parking brake':'Wheel: '+(effW>40?'RIGHT ✓':effW<-40?'LEFT':'STRAIGHT')+'. Downhill: turn it right, then parking brake');
+  else if(ph==1&&S.pb)say('Release the parking brake, check mirrors, signal left and pull out');
+  else if(z<spot[0]+60&&z>spot[1])say(ph<2?'Uphill parking space ahead on the right':'Downhill parking space ahead on the right');
+  if(z<spot[1]-12&&ph!=1)return'You drove past the parking space. Pull in at the space marked P.'}},
+{t:'Reversing: watch for children',les:2,nb:1,rev:1,rmin:5.5,limit:20,start:{x:6.4,z:-40,h:-Math.PI/2},
+ d:'You are parked nose-in. Look all around (MIRRORS), select reverse (R) and back out slowly, turning so that you face the exit to the north. A child may run behind your car: stop at once and wait. Then select drive (D) and leave the car park.',
+ learn:['<h3>Reversing</h3><ul><li>Before you reverse, look all around: mirrors, blind spots and over your shoulder. Small children can be completely hidden behind a car.</li><li>Reverse slowly, at walking pace, and keep looking all around while you move.</li><li>If anyone appears behind you, stop at once and wait.</li><li>Reverse no further than you need to.</li><li>U-turns are made only from the extreme left lane, where they are allowed and safe.</li></ul>','<p>Controls: tap the gear button (or press R) to switch between D and R. Tap MIRRORS (or V) to look all around. In reverse, the mirror at the top of the screen shows the rear camera.</p>'],
+ quiz:[['Before reversing you should…',['Look all around, including over your shoulder','Check only the rear-view mirror','Sound the horn and go'],0],['A child appears behind your car while you are reversing. You…',['Stop at once and wait','Reverse faster to get out of the way','Keep going slowly'],0],['How fast should you reverse?',['Slowly, at walking pace','As fast as possible','At 30 km/h'],0]],
+ build(){road(-12,12,0,-112);ENV.main={x0:-12,x1:12,zs:0,ze:-112};
+  const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51,0x6b7280,0xb5651d,0x9aa0a6];this.Pk=[];let k=0;
+  for(let i=-12;i<=18;i++){const z=-40+2.8*i;if(z>-8||z<-104)continue;
+   for(const s of[1,-1]){MK.add(0xffffff,5.5,.12,s*6.75,z+1.4,.035);if(i==-12)MK.add(0xffffff,5.5,.12,s*6.75,z-1.4,.035);
+    if((s>0&&i==0)||(s<0&&i==2)||(s>0&&i==9)||(s<0&&i==-6))continue;
+    const tall=s<0&&i==1,v=vehicle(C[(k++)%C.length],tall?{len:5.2,h:1.05,tall:1}:{});v.rotation.y=s>0?-Math.PI/2:Math.PI/2;v.position.set(s*(tall?6.6:6.4),0,z);this.Pk.push(v)}}
+  mkZ(-4,-6,-104,'s');mkZ(4,-6,-104,'s',0xffffff,[[-38.4,-41.6]]);sign('dir',-2,-108,{w:2.6,y:3.2,text:'EXIT',t2:'⬆'});
+  this.C=child(-6.4,-34.4,0xff7a00);this.C.rotation.y=Math.PI/2;this.M=person(1.6,-6,0xd62828);this.cs=0;this.rv=0;this.rd=0},
+ step(dt){const C=this.C;
+  if(S.gear=='R'&&S.v>.3&&!this.rv){this.rv=1;if(S.t-S.chk>8)return'Before you reverse, look all around (tap MIRRORS). Small children can be hidden behind your car.'}
+  if(S.gear=='R')this.rd+=S.v/3.6*dt;if(this.rd>20)return'Reverse no further than you need to. Stop, select D and drive forward.';
+  if(!this.cs&&this.rv&&S.x<5.6){this.cs=1;this.ct=0}
+  if(this.cs==1){this.ct+=dt;if(this.ct>.4)C.position.x+=2*dt;if(C.position.x>-1.6){this.cs=2;this.cw=0}}else if(this.cs==2){this.cw+=dt;if(this.cw>3.5)this.cs=3}else if(this.cs==3){C.position.x+=2*dt;if(C.position.x>1){this.cs=4}}else if(this.cs==4){C.position.z+=2.2*dt;if(C.position.z>-8){this.cs=5;C.visible=false}}
+  if(phit(C,.35))return'You hit a child behind your car. Before and while reversing, keep looking all around and stop at once if anyone appears.';
+  for(const v of this.Pk)if(vhit(v))return'You hit a parked car. Reverse slowly and look all around.';
+  if(!inRects(carPts(),[[-11.8,11.8,-111,-1]]))return'You left the car park lane.';
+  if(S.gear=='R'&&S.v>9)say('Reverse slowly, at walking pace');
+  else if(this.cs>=1&&this.cs<5&&S.gear=='R')say('A child is behind you: stop and wait!');
+  else if(!this.rv)say('Look all around (MIRRORS), then select R');
+  else if(S.gear=='R'&&Math.abs(S.h)<.25)say('Stop, select D and drive to the exit');
+  if(S.gear=='D'&&S.z<-95)return true}},
 
 ];
 function askSign(sc,s){const names=sc.G;modal('<h2>Sign ahead. Which group is it?</h2>');const c=document.createElement('canvas');drawSign(c,s.k,s.k=='dir'?'ABU DHABI':'');c.style.width=(s.k=='dir'||s.k=='temp'?200:130)+'px';$('box').appendChild(c);
@@ -694,46 +1366,52 @@ function skyDome(){const m=new THREE.Mesh(new THREE.SphereGeometry(700,32,16),ne
  fragmentShader:'uniform vec3 top;uniform vec3 hor;uniform vec3 sd;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.0);vec3 c=mix(hor,top,pow(h,0.5));float s=max(dot(d,sd),0.0);c+=vec3(1.0,0.94,0.78)*(pow(s,800.0)*1.3+pow(s,9.0)*0.1);gl_FragColor=vec4(c,1.0);}'}));
  m.renderOrder=-1;m.frustumCulled=false;m.userData.surf=1;return m}
 function disposeScene(sc){if(!sc)return;sc.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(!m.userData.keep){if(m.map&&!m.map.isKeep)m.map.dispose();m.dispose()}}})}
-function load(i){li=i;L=LESSONS[i];disposeScene(scene);scene=new THREE.Scene();ENV.roads=[];ENV.surf=[];ENV.main=null;VEH.length=0;WALK.length=0;
+function load(i){li=i;L=LESSONS[i];disposeScene(scene);scene=new THREE.Scene();ENV.roads=[];ENV.surf=[];ENV.main=null;VEH.length=0;WALK.length=0;AG.length=0;MK.reset();mirT=0;
  scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620);
  HEMI=new THREE.HemisphereLight(0xe2efff,0xa08c68,.62);scene.add(HEMI);
  SUN=new THREE.DirectionalLight(0xfff1dc,.8);SUN.castShadow=true;SUN.shadow.mapSize.set(SHM,SHM);const sc=SUN.shadow.camera;sc.left=-40;sc.right=40;sc.top=40;sc.bottom=-40;sc.near=1;sc.far=240;SUN.shadow.bias=-.0005;SUN.shadow.normalBias=.04;scene.add(SUN);scene.add(SUN.target);
  plane(2600,2600,EM().sand,0,-500,-.02,14);
- L.build();car=vehicle(0xf2f4f6,{player:1});interior(car);dress();SKY=skyDome();scene.add(SKY);
- const st0=L.start||{x:1.75,z:8};S={x:st0.x,z:st0.z,pz:st0.z,h:0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0};hornUp();H.n=0;H.t=0;H.last=0;
- $('tt').textContent=(i+1)+' · '+L.title;$('td').textContent=L.d;$('mission').classList.remove('min');setLim(L.limit);$('msg').textContent='';for(const k in keys)keys[k]=false;wheelA=0;
+ L.build();MK.flush();car=vehicle(0xf2f4f6,{player:1});interior(car);if(!L.bare)dress();SKY=skyDome();scene.add(SKY);
+ const st0=L.start||{x:1.75,z:8};S={x:st0.x,z:st0.z,pz:st0.z,px:st0.x,h:st0.h||0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0,gear:'D',chk:-99,chkN:0,pb:false,eng:true,lock:false,act:{},alog:[]};hornUp();H.n=0;H.t=0;H.last=0;
+ $('tt').textContent='L'+L.les+' · '+L.no+' · '+L.title;APP.classList.toggle('rev',!!L.rev);buildActs();$('td').textContent=L.d;$('mission').classList.remove('min');setLim(L.limit);$('msg').textContent='';for(const k in keys)keys[k]=false;wheelA=0;
  CAM.init=false;car.px=S.x;car.pz=S.z;car.pv=0;gaugeDirty()}
 function modal(html){running=false;$('box').innerHTML=html;$('modal').style.display='flex';$('box').scrollTop=0}
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls===undefined?'go':cls;b.onclick=()=>{b.blur();fn()};$('box').appendChild(b);return b}
 function start(){$('modal').style.display='none';running=true;CAM.init=false}
-function menu(){modal('<h2>L1 · Traffic rules, signs and signals</h2><p>Twenty-two drives that follow the L1.A, L1.B and L1.C e-learning text. Break a rule and the drive stops with the reason. Read the card, drive the scene, then answer the quiz. Drive on the right.</p><p style="margin-top:6px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The camera button (top left) switches between chase, driver and high views.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your L1 course text. It is not EDC material.</p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
- const set=$('set'),sb=(t,f)=>{const b=btn(t,f,'');set.appendChild(b);return b};
- sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(menu,1300)});
- sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{GQ=GQ?0:1;try{localStorage.setItem('uaegq',GQ)}catch(e){}PR=GQ?Math.min(DPR,1.25):Math.min(DPR,2.5);SHM=GQ?1024:2048;R.setPixelRatio(PR);R.setSize(AW,AH);load(li);menu()});
+let menuL=1;
+function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. Tap the mirror (top centre) to check your mirrors and blind spot before you change lanes. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material.</p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
+ const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
+ for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
+ sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(()=>menu(menuL),1300)});
+ sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{GQ=GQ?0:1;try{localStorage.setItem('uaegq',GQ)}catch(e){}PR=GQ?Math.min(DPR,1.25):Math.min(DPR,2.5);SHM=GQ?1024:2048;R.setPixelRatio(PR);R.setSize(AW,AH);load(li);menu(menuL)});
  if(ROT)sb('Turn picture 180°',()=>{FLIPROT=!FLIPROT;layout()});
- LESSONS.forEach((l,i)=>{if(i==0||i==6||i==14){const h=document.createElement('h3');h.textContent=i==14?'L1.C · Driving distinctly, exceptions and road users':i?'L1.B · Boards, markings and rules of the road':'L1.A · Signals, lights and signs';$('lv').appendChild(h)}$('lv').appendChild(btn((done.has(i)?'✅ ':'')+(i+1)+' · '+l.title,()=>intro(i),'opt'))})}
-function intro(i){load(i);modal('<h2>'+(i+1)+' · '+L.title+'</h2>'+L.learn.join('')+'<p style="margin-top:8px"><b>Your drive:</b> '+L.d+'</p>');L.extra&&L.extra($('box'));btn('Start driving',start);btn('All scenes',menu,'')}
+ LESSONS.forEach((l,i)=>{if(l.les!==menuL)return;if(l.sec){const h=document.createElement('h3');h.textContent=l.sec;$('lv').appendChild(h)}$('lv').appendChild(btn((done.has(i)?'✅ ':'')+l.no+' · '+l.title,()=>intro(i),'opt'))})}
+function intro(i){load(i);modal('<h2>L'+L.les+' · '+L.no+' · '+L.title+'</h2>'+L.learn.join('')+'<p style="margin-top:8px"><b>Your drive:</b> '+L.d+'</p>');L.extra&&L.extra($('box'));btn('Start driving',start);btn('All scenes',()=>menu(),'')}
 function fail(why){modal('<h2>❌ Try again</h2><p>'+why+'</p>');btn('Retry',()=>{load(li);start()});btn('Read the rules',()=>intro(li),'')}
 function quiz(n,score){if(n>=L.quiz.length){const ok=score==L.quiz.length;if(ok){done.add(li);try{localStorage.setItem('uael1',JSON.stringify([...done]))}catch(e){}}
   modal('<h2>'+(ok?'✅ Scene complete':'Almost there')+'</h2><p>Quiz: '+score+'/'+L.quiz.length+'. '+(ok?done.size+' of '+LESSONS.length+' scenes done.':'Get every question right to complete the scene.')+'</p>');
-  if(!ok)btn('Retake quiz',()=>quiz(0,0));else if(li<LESSONS.length-1)btn('Next scene',()=>intro(li+1));btn('All scenes',menu,'');return}
+  if(!ok)btn('Retake quiz',()=>quiz(0,0));else if(li<LESSONS.length-1)btn('Next scene',()=>intro(li+1));btn('All scenes',()=>menu(),'');return}
  const[q,o,a]=L.quiz[n];modal('<h2>Question '+(n+1)+' of '+L.quiz.length+'</h2><p>'+q+'</p>');
  let picked=false;const bs=o.map((t,i)=>btn(t,()=>{if(picked)return;picked=true;bs[a].style.background='#1b7f4b';if(i!=a)bs[i].style.background='#a4262c';btn('Continue',()=>quiz(n+1,score+(i==a?1:0)))},'opt'))}
 const VIEWN=['Chase view','Driver view','High view'];
-function toggle(k){if(k=='m'){menu();return}if(k=='c'){view=(view+1)%3;CAM.init=false;note(VIEWN[view]);return}if(k=='f'){fullscreen();return}if(k=='t'){tiltOn?disableTilt():enableTilt();return}if(k=='z'){tiltNeutral=rawRoll;note('Tilt recentred');return}if(k=='x'){tiltInv=!tiltInv;note('Tilt direction reversed');return}if(!running)return;
+function toggle(k){if(k=='m'){menu();return}if(k=='c'){view=(view+1)%3;CAM.init=false;note(VIEWN[view]);return}if(k=='f'){fullscreen();return}if(k=='t'){tiltOn?disableTilt():enableTilt();return}if(k=='z'){tiltNeutral=rawRoll;note('Tilt recentred');return}if(k=='x'){tiltInv=!tiltInv;note('Tilt direction reversed');return}if(!running)return;if(k=='v'){check();return}if(k=='r'){setGear();return}if(k=='p'){doAct('pb');return}
  if(k=='q')S.sig=S.sig=='l'?'':'l';if(k=='e')S.sig=S.sig=='r'?'':'r';if(k=='b')S.belt=!S.belt;if(k=='l')S.low=!S.low;if(k=='h')S.hz=!S.hz}
 const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',' ':'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 const norm=e=>e.key.length>1?e.key:e.key.toLowerCase();
-addEventListener('keydown',e=>{const k=norm(e);if(map[k]){if(running){keys[map[k]]=true;e.preventDefault()}}else if(k=='n'){if(running&&!e.repeat)hornDown()}else if(!e.repeat&&'qeblhcmftzx'.includes(k))toggle(k)});
+addEventListener('keydown',e=>{const k=norm(e);if(map[k]){if(running){keys[map[k]]=true;e.preventDefault()}}else if(k=='n'){if(running&&!e.repeat)hornDown()}else if(!e.repeat&&'qeblhcmftzxrvp'.includes(k))toggle(k)});
 addEventListener('keyup',e=>{const k=norm(e);if(k=='n')hornUp();else if(map[k])keys[map[k]]=false});
 document.querySelectorAll('[data-h]').forEach(b=>{const k=b.dataset.h;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys[k]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[k]=false;b.oncontextmenu=e=>e.preventDefault()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggle(b.dataset.t);b.blur()});
 $('mission').onclick=()=>$('mission').classList.toggle('min');
-function physics(dt){S.t+=dt;S.pz=S.z;if(S.sig!==S.ps){S.ps=S.sig;S.sigT=0}else S.sigT+=dt;
- if(keys.up)S.v+=18*dt;else S.v-=5*dt;if(keys.down)S.v-=45*dt;S.v=Math.max(0,Math.min(130,S.v));
- const st=Math.max(-1,Math.min(1,(keys.left?1:0)-(keys.right?1:0)+tilt-wheelA/110));lastSt=st;const ms=S.v/3.6,rate=Math.min(ms/7,1.1)*Math.min(1,14/Math.max(ms,1));
- S.h+=st*rate*dt;if(Math.abs(st)<.02)S.h-=S.h*Math.min(1,2.5*dt);
- S.x-=Math.sin(S.h)*ms*dt;S.z-=Math.cos(S.h)*ms*dt}
+function physics(dt){S.t+=dt;S.pz=S.z;S.px=S.x;if(S.sig!==S.ps){S.ps=S.sig;S.sigT=0}else S.sigT+=dt;
+ const rev=S.gear=='R',can=!S.pb&&S.eng;
+ if(keys.up&&can)S.v+=(rev?6:18)*dt;else S.v-=(S.pb?30:5)*dt;if(keys.down)S.v-=45*dt;S.v=Math.max(0,Math.min(rev?12:130,S.v));
+ const hold=L.holdWheel&&S.v<.5;if(hold&&(keys.left||keys.right))wheelA=Math.max(-135,Math.min(135,wheelA+((keys.right?1:0)-(keys.left?1:0))*170*dt));
+ const st=Math.max(-1,Math.min(1,(hold?0:(keys.left?1:0)-(keys.right?1:0))+tilt-wheelA/110));lastSt=st;
+ const ms=S.v/3.6,rate=Math.min(ms/(L.rmin||7),1.1)*Math.min(1,14/Math.max(ms,1)),sg=rev?-1:1;
+ S.h+=st*rate*dt*sg;if(Math.abs(st)<.02&&S.v>.5){const q=Math.round(S.h/(Math.PI/2))*(Math.PI/2),e=S.h-q;if(Math.abs(e)<.35)S.h-=e*Math.min(1,2.5*dt)}
+ if(S.h>Math.PI)S.h-=TAU;else if(S.h<-Math.PI)S.h+=TAU;
+ S.x-=Math.sin(S.h)*ms*dt*sg;S.z-=Math.cos(S.h)*ms*dt*sg}
 function tick(dt){if(H.on)H.t+=dt;physics(dt);let r=L.step(dt);
  if(r===undefined&&!L.nb){const max=L.xmax||4,min=-3.7;if(S.x>max)r='You left the road.';else if(S.x<min)r='You crossed into the oncoming side.';else if(S.x<.4&&!L.free)r='Keep to the right side of the road. You drifted into oncoming lanes.'}
  if(r===true)quiz(0,0);else if(r)fail(r)}
@@ -756,13 +1434,14 @@ let ivT=0;function drawIn(){const g=car.gc.getContext('2d'),v=Math.round(S.v);g.
  g.fillStyle='#fff';g.beginPath();g.arc(430,70,44,0,7);g.fill();g.lineWidth=11;g.strokeStyle='#d62828';g.stroke();g.fillStyle='#111';g.font='900 36px system-ui,sans-serif';g.fillText(lim,430,72);
  const bl=(S.t*2.5|0)%2==0;g.fillStyle=(S.sig=='l'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(40,70);g.lineTo(88,36);g.lineTo(88,104);g.fill();g.fillStyle=(S.sig=='r'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(300,70);g.lineTo(340,46);g.lineTo(340,94);g.fill();
  if(!S.belt){g.fillStyle='#ff4d4d';g.font='800 30px system-ui,sans-serif';g.fillText('BELT',80,200)}if(S.low){g.fillStyle='#4cc3ff';g.font='800 30px system-ui,sans-serif';g.fillText('BEAM',430,200)}car.gt.needsUpdate=true}
-const EL={};['i_l','i_r','i_belt','i_beam','i_hz','hornb','brk','gas','mission'].forEach(k=>EL[k]=$(k));const WSVG=$('wheel').firstElementChild;
+const EL={};['i_l','i_r','i_belt','i_beam','i_hz','hornb','brk','gas','mission','mirror','gD','gR'].forEach(k=>EL[k]=$(k));const WSVG=$('wheel').firstElementChild;
 const cl=(id,c,on)=>{const e=EL[id];if(e.classList.contains(c)!==!!on)e.classList.toggle(c,!!on)};
 let lastWR=null;
 function hud(blink){const sl=S.sig=='l',sr=S.sig=='r';
  cl('i_l','on',(sl||S.hz)&&blink&&running);cl('i_l','sel',sl);cl('i_r','on',(sr||S.hz)&&blink&&running);cl('i_r','sel',sr);
  cl('i_belt','on',S.belt);cl('i_belt','warn',!S.belt);cl('i_beam','on',S.low);cl('i_hz','on',S.hz&&(blink||!running));cl('hornb','on',H.on);cl('brk','on',keys.down);cl('gas','on',keys.up);
- if(running&&S.t>6)cl('mission','min',1);
+ if(running&&S.t>6)cl('mission','min',1);const mx=!EL.mission.classList.contains('min');if(APP.classList.contains('mx')!==mx)APP.classList.toggle('mx',mx);cl('gD','on',S.gear=='D');cl('gR','on',S.gear=='R');cl('mirror','on',running&&(S.gear=='R'||mirT>0));
+ const ao=!!(L.acts&&running&&(!L.actsWhen||L.actsWhen()));if(APP.classList.contains('acts')!==ao)APP.classList.toggle('acts',ao);if(ao)for(const b of $('acts').children){const k=b.dataset.k,on=k=='pb'?S.pb:k=='key'?!S.eng:k=='lock'?S.lock:false;if(b.classList.contains('on')!==on)b.classList.toggle('on',on)}
  const key=Math.round(S.v*2)+'|'+lim;if(key!==gKey){gKey=key;drawGauge(S.v,lim)}
  const wr=Math.round(-lastSt*1100)/10;if(wr!==lastWR){lastWR=wr;WSVG.style.transform='rotate('+wr+'deg)'}}
 /* ---------- draw ---------- */
@@ -770,29 +1449,45 @@ let lastDraw=performance.now(),lastBlink=false;
 function draw(dtIn){const now=performance.now();let dt=dtIn!==undefined?dtIn:1/30;lastDraw=now;const snap=!CAM.init;
  const fx=-Math.sin(S.h),fz=-Math.cos(S.h),blink=(S.t*2.5|0)%2==0;
  if(blink!==lastBlink){lastBlink=blink;if(running&&(S.sig||S.hz))clickSnd(blink)}
- car.position.set(S.x,0,S.z);car.rotation.y=S.h;
- const moved=Math.hypot(S.x-car.px,S.z-car.pz);car.px=S.x;car.pz=S.z;car.spin+=moved/.35;
+ const gy=gyAt(S.z);car.position.set(S.x,gy,S.z);car.rotation.y=S.h;car.rotation.x=L.hz?Math.atan(slopeAt(S.z,S.h)):0;
+ const moved=Math.hypot(S.x-car.px,S.z-car.pz);car.px=S.x;car.pz=S.z;car.spin+=moved/.35*(S.gear=='R'?-1:1);
  for(const w of car.wheels){w.t.rotation.x=-car.spin;w.p.rotation.y=w.front?lastSt*.42:0}
  const acc=dt>0?(S.v-car.pv)/dt:0;car.pv=S.v;const B=car.body;
  if(snap){B.rotation.set(0,0,0)}else{const tr=-lastSt*Math.min(S.v/55,1)*.045;B.rotation.z+=(tr-B.rotation.z)*Math.min(1,dt*5);const tp=Math.max(-.032,Math.min(.018,acc*.0011));B.rotation.x+=(tp-B.rotation.x)*Math.min(1,dt*4)}
  for(const k of['l','r'])for(const m of car.lamps[k])m.material.color.setHex(blink&&(S.sig==k||S.hz)?0xffaa00:0x553300);
- const brake=keys.down&&S.v>.2;for(const m of car.brk)m.material.color.setHex(brake?0xff2020:0x7a1010);
+ const brake=keys.down&&S.v>.2;for(const m of car.brk)m.material.color.setHex(brake||S.pb?0xff2020:0x7a1010);for(const m of car.revl)m.material.color.setHex(S.gear=='R'?0xf4f6ff:0x3a3a3a);
+ if(running&&S.gear=='R'){beepT-=dt;if(beepT<=0){beepT=.6;beep()}}mirT=Math.max(0,mirT-dt);
  const bg=scene.background,night=bg!==BG0&&bg&&bg.isColor&&bg.r+bg.g+bg.b<.45,fogd=!night&&scene.fog&&scene.fog.far<200;
  for(const m of car.head)m.material.color.setHex(S.low||night?0xfff7d6:0xdfe5ea);car.spot.intensity=night?2.4:0;
  SKY.visible=bg===BG0;HEMI.intensity=night?.2:fogd?.86:.62;SUN.intensity=night?.1:fogd?.22:.8;EM().lamp.emissive.setHex(night?0xffe2a0:0);
- for(const v of VEH){if(v===car)continue;const d=Math.hypot(v.position.x-v.px,v.position.z-v.pz);if(d>0){const f=-(v.position.x-v.px)*Math.sin(v.rotation.y)-(v.position.z-v.pz)*Math.cos(v.rotation.y);v.spin+=(d<5?(f>=0?d:-d):0)/.4;v.px=v.position.x;v.pz=v.position.z;for(const w of v.wheels)w.t.rotation.x=-v.spin}}
+ for(const v of VEH){if(v===car)continue;const d=Math.hypot(v.position.x-v.px,v.position.z-v.pz);if(d>0){const f=-(v.position.x-v.px)*Math.sin(v.rotation.y)-(v.position.z-v.pz)*Math.cos(v.rotation.y);v.spin+=(d<5?(f>=0?d:-d):0)/.4;v.px=v.position.x;v.pz=v.position.z;for(const w of v.wheels)w.t.rotation.x=-v.spin}
+  if(L.hz){v.position.y=gyAt(v.position.z);v.rotation.x=Math.atan(slopeAt(v.position.z,v.rotation.y))}
+  if(v.sig!==undefined&&v.lamps)for(const k of['l','r'])for(const m of v.lamps[k])m.material.color.setHex(blink&&(v.sig==k||v.sig=='h')?0xffaa00:0x553300);
+  if(v.braking!==undefined&&v.brk)for(const m of v.brk)m.material.color.setHex(v.braking?0xff2020:0x7a1010)}
  for(const p of WALK){const dx=p.position.x-p.px,dz=p.position.z-p.pz,d=Math.hypot(dx,dz);if(d>1e-4&&d<3){p.ph+=d*4.2;p.rotation.y=Math.atan2(dx,dz)}else if(d>=3)p.ph=0;p.px=p.position.x;p.pz=p.position.z;const sw=Math.sin(p.ph)*.55*(d>1e-4?1:0);
-  p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=-sw*.8;p.arms[1].rotation.x=sw*.8}
+  p.legs[0].rotation.x=sw;p.legs[1].rotation.x=-sw;p.arms[0].rotation.x=-sw*.8;p.arms[1].rotation.x=sw*.8;if(L.hz)p.position.y=gyAt(p.position.z);if(p.lean)p.rotation.x=p.lean}
  car.interior.visible=view==1;
  if(view==1){car.updateMatrixWorld(true);const eye=B.localToWorld(new V3(-.36,1.3,.08)),la=B.localToWorld(new V3(-.36,1.02,-20));cam.position.copy(eye);cam.lookAt(la);cam.fov=70;car.sw.rotation.z=lastSt*1.9;ivT-=dt;if(ivT<=0||snap){ivT=.12;drawIn()}}
  else{const c=view==2?{d:13.5,h:8.6,la:8,ly:0,k:3.2,f:52}:{d:6.3,h:2.55,la:2.6,ly:.75,k:5.5,f:57};
-  const tp=new V3(S.x-fx*c.d,c.h,S.z-fz*c.d),tl=new V3(S.x+fx*c.la,c.ly,S.z+fz*c.la);
+  const tp=new V3(S.x-fx*c.d,c.h+(L.hz?(gyAt(S.z-fz*c.d)+gy)/2:0),S.z-fz*c.d),tl=new V3(S.x+fx*c.la,c.ly+gy,S.z+fz*c.la);
   if(snap){CAM.p.copy(tp);CAM.l.copy(tl)}else{CAM.p.lerp(tp,1-Math.exp(-dt*c.k));CAM.l.lerp(tl,1-Math.exp(-dt*9))}
   cam.position.copy(CAM.p);cam.lookAt(CAM.l);const tf=c.f+Math.min(S.v,120)*.07;cam.fov=snap?tf:cam.fov+(tf-cam.fov)*Math.min(1,dt*3)}
  cam.updateProjectionMatrix();CAM.init=true;
- const ax=S.x+fx*15,az=S.z+fz*15,sn=80/SHM,qx=Math.round(ax/sn)*sn,qz=Math.round(az/sn)*sn;SUN.target.position.set(qx,0,qz);SUN.position.set(qx+SUNV.x*110,SUNV.y*110,qz+SUNV.z*110);
+ const ax=S.x+fx*15,az=S.z+fz*15,sn=80/SHM,qx=Math.round(ax/sn)*sn,qz=Math.round(az/sn)*sn;SUN.target.position.set(qx,gy,qz);SUN.position.set(qx+SUNV.x*110,gy+SUNV.y*110,qz+SUNV.z*110);
  SKY.position.copy(cam.position);
- hud(blink);R.render(scene,cam)}
+ hud(blink);R.render(scene,cam);if(running&&(S.gear=='R'||mirT>0))renderMirror()}
+let MR=null,mirT=0,beepT=0;
+function renderMirror(){const el=$('mirror'),w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const x=el.offsetLeft,y=el.offsetTop;
+ if(!MR){const rt=new THREE.WebGLRenderTarget(512,150),sc=new THREE.Scene(),gq=new THREE.PlaneGeometry(2,2),uv=gq.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));sc.add(new THREE.Mesh(gq,new THREE.MeshBasicMaterial({map:rt.texture,depthTest:false})));MR={rt,sc,oc:new THREE.OrthographicCamera(-1,1,1,-1,0,1),mc:new THREE.PerspectiveCamera(46,512/150,.1,600)}}
+ car.updateMatrixWorld(true);const B=car.body,eye=B.localToWorld(new V3(0,1.5,2.1)),la=B.localToWorld(new V3(0,1.1,30));MR.mc.position.copy(eye);MR.mc.lookAt(la);MR.mc.aspect=w/h;MR.mc.updateProjectionMatrix();
+ const au=R.shadowMap.autoUpdate,iv=car.interior.visible;R.shadowMap.autoUpdate=false;car.interior.visible=false;
+ R.setRenderTarget(MR.rt);R.render(scene,MR.mc);R.setRenderTarget(null);const yb=AH-y-h;R.setScissorTest(true);R.setViewport(x,yb,w,h);R.setScissor(x,yb,w,h);R.render(MR.sc,MR.oc);R.setScissorTest(false);R.setViewport(0,0,AW,AH);
+ R.shadowMap.autoUpdate=au;car.interior.visible=iv}
+function beep(){if(!ac||ac.state!='running')return;try{const o=ac.createOscillator(),gg=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=1250;gg.gain.setValueAtTime(.05,t);gg.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(gg);gg.connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
+function check(){if(!running)return;S.chk=S.t;mirT=1.7;if(!S.chkN){S.chkN=1;note('Mirrors and blind spot checked')}}
+function setGear(gr){if(!running)return;if(!L.rev){note('This drive has no reverse gear');return}if(S.v>1){note('Stop before you change gear');return}S.gear=gr||(S.gear=='D'?'R':'D');note(S.gear=='R'?'Reverse: the rear camera is on':'Drive')}
+function buildActs(){const el=$('acts');el.innerHTML='';APP.classList.remove('acts');if(!L.acts)return;for(const[k,t]of L.acts){const b=document.createElement('button');b.className='act';b.dataset.k=k;b.textContent=t;b.onclick=()=>{doAct(k);b.blur()};el.appendChild(b)}}
+function doAct(k){if(!running||!L.acts)return;if(k=='key'&&S.v>.5){note('Stop the car first');return}if(k=='pb')S.pb=!S.pb;else if(k=='key')S.eng=!S.eng;else if(k=='lock')S.lock=!S.lock;S.act[k]=S.t;S.alog.push(k+(k=='pb'?(S.pb?'+':'-'):k=='key'?(S.eng?'+':'-'):(S.lock?'+':'-')))}
 /* ---------- sound, horn, wheel, tilt ---------- */
 let ac=null,osc=null;const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}return ac};
 addEventListener('pointerdown',audio,{capture:true});addEventListener('keydown',audio,{capture:true});
@@ -825,9 +1520,9 @@ function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen(
  bx.addEventListener('pointerup',end);bx.addEventListener('pointercancel',()=>{d=null})})();
 window.tiltMath={rollFrom};
 let last=performance.now(),fAcc=0,fN=0;
-window.sim={tick,draw,load,start,keys,H,intro,menu,horn:o=>o?hornDown():hornUp(),setView:v=>{view=v;CAM.init=false},get S(){return S},get L(){return L},get running(){return running},get car(){return car},get scene(){return scene}};
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!wDrag)wheelA*=Math.exp(-6*dt);
+window.sim={tick,draw,load,start,keys,H,intro,menu,check,setGear,doAct,wheel:a=>{wheelA=a},get AG(){return AG},horn:o=>o?hornDown():hornUp(),setView:v=>{view=v;CAM.init=false},get S(){return S},get L(){return L},get running(){return running},get car(){return car},get scene(){return scene}};
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!wDrag&&!(L&&L.holdWheel&&S&&S.v<.5&&running))wheelA*=Math.exp(-6*dt);
  if(running){tick(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';fAcc+=dt;fN++;if(fN>=90){if(fAcc/fN>.029&&PR>1){PR=Math.max(1,PR-.5);R.setPixelRatio(PR);R.setSize(AW,AH)}fAcc=0;fN=0}}
  draw(dt);requestAnimationFrame(loop)}
-LESSONS.forEach(l=>{l.title=l.t});load(0);menu();requestAnimationFrame(loop);
+{const SECS={0:'L1.A · Signals, lights and signs',6:'L1.B · Boards, markings and rules of the road',14:'L1.C · Driving distinctly, exceptions and road users'},cnt={};LESSONS.forEach((l,i)=>{l.title=l.t;l.les=l.les||1;if(SECS[i])l.sec=SECS[i];cnt[l.les]=(cnt[l.les]||0)+1;l.no=cnt[l.les]})}load(0);menu();requestAnimationFrame(loop);
 </script></body></html>
