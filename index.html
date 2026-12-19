@@ -57,6 +57,11 @@ svg{display:block}
 #mirror{position:absolute;top:calc(var(--u)*1.6);left:calc(50% - var(--u)*23);width:calc(var(--u)*46);height:calc(var(--u)*11.5);border-radius:calc(var(--u)*3.2);background:linear-gradient(#2a3441,#151b23);border:calc(var(--u)*.8) solid #0b0e12;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.6) rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.3);color:#9fb0c0;cursor:pointer;font-weight:800;font-size:calc(var(--u)*2.3);letter-spacing:.8px}
 #mirror svg{height:52%}
 #mirror.on{background:transparent}
+.wing{position:absolute;top:calc(var(--u)*30);width:calc(var(--u)*30);height:calc(var(--u)*18);border:calc(var(--u)*.9) solid #0b0e12;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.6) rgba(0,0,0,.45);display:none;cursor:pointer;z-index:2}
+#mirL{left:calc(var(--u)*1.6);border-radius:calc(var(--u)*5) calc(var(--u)*3.5) calc(var(--u)*6) calc(var(--u)*9)}
+#mirR{right:calc(var(--u)*1.6);border-radius:calc(var(--u)*3.5) calc(var(--u)*5) calc(var(--u)*9) calc(var(--u)*6)}
+#app.mirs .wing{display:block}
+#app .mir.mirc{border-color:#2fbf71}
 #mirror.on>*{visibility:hidden}
 #gearb{position:absolute;right:calc(var(--u)*3.2);bottom:calc(var(--u)*27.5);display:none;flex-direction:column;align-items:center;justify-content:space-between;width:calc(var(--u)*10);height:calc(var(--u)*19);padding:calc(var(--u)*1.6) 0;border-radius:calc(var(--u)*5);background:linear-gradient(#2b333d,#10141a);border:1px solid rgba(255,255,255,.16);box-shadow:0 2px 8px rgba(0,0,0,.4);font-weight:900;font-size:calc(var(--u)*3.8);color:#56616d}
 #gearb i{width:calc(var(--u)*1.2);flex:1;margin:calc(var(--u)*.8) 0;border-radius:4px;background:#05070a}
@@ -82,7 +87,7 @@ svg{display:block}
  <div id="topL"><button class="ib" data-t="m" title="Menu (M)"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="ib" data-t="c" id="camb" title="Camera view (C)"><svg viewBox="0 0 24 24"><path d="M3.5 8h3.5l2-3h6l2 3h3.5v11.5h-17z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
  <div id="mission"><div id="tt"></div><div id="td"></div></div>
  <div id="topR"><button class="ib" data-t="z" id="zerob" title="Recentre tilt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="ib" data-t="x" id="flipb" title="Reverse tilt direction"><svg viewBox="0 0 24 24"><path d="M6 8h12l-3.5-3.5M18 16H6l3.5 3.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="ib" data-t="t" id="tiltb" title="Tilt steering"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="2" transform="rotate(-16 12 12)"/><path d="M3.5 5.2A9.5 9.5 0 0 1 10 2.6M20.5 18.8a9.5 9.5 0 0 1-6.5 2.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button><button class="ib" data-t="f" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
- <div id="mirror" data-t="v" title="Check mirrors and blind spot (V)"><svg viewBox="0 0 30 18"><path d="M2 9c4-6.5 22-6.5 26 0c-4 6.5-22 6.5-26 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg><span>MIRRORS</span></div>
+ <div id="mirror" class="mir" data-t="v" title="Rear-view mirror: tap to check your mirrors and blind spot (V)"><svg viewBox="0 0 30 18"><path d="M2 9c4-6.5 22-6.5 26 0c-4 6.5-22 6.5-26 0z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="15" cy="9" r="3.6" fill="currentColor"/></svg><span>MIRRORS</span></div><div id="mirL" class="mir wing" data-t="v" title="Left mirror: tap to check (V)"></div><div id="mirR" class="mir wing" data-t="v" title="Right mirror: tap to check (V)"></div>
  <button id="gearb" data-t="r" title="Gear: drive or reverse (R)"><span id="gD">D</span><i></i><span id="gR">R</span></button>
  <div id="acts"></div>
  <div id="msg"></div>
@@ -121,8 +126,13 @@ let AW=innerWidth,AH=innerHeight,ROT=0,FLIPROT=false;
 let GQ=0;try{GQ=+(localStorage.getItem('uaegq')||0)}catch(e){}
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 R.domElement.className='gl';APP.prepend(R.domElement);window.__R=R;
+let ctxLost=0;R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ctxLost=performance.now();try{gfxLost()}catch(_){}},false);R.domElement.addEventListener('webglcontextrestored',()=>{ctxLost=0;try{gfxBack()}catch(_){}},false);
 R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const DPR=Math.min(window.devicePixelRatio||1,3);let PR=GQ?Math.min(DPR,1.25):Math.min(DPR,2.5);R.setPixelRatio(PR);
+const DPR=Math.min(window.devicePixelRatio||1,3);let PR=1,UU=4;
+/* pixel budget: big tablet screens at full density use a lot of GPU memory, so cap the total drawing-buffer pixels */
+function prPref(){return GQ?Math.min(DPR,1.25):Math.min(DPR,2.5)}
+function prFit(w,h){const cap=coarse?(GQ?1.5e6:3.2e6):(GQ?2.6e6:6e6);return Math.max(1,Math.min(prPref(),Math.sqrt(cap/Math.max(1,w*h))))}
+PR=prFit(innerWidth,innerHeight);R.setPixelRatio(PR);
 const MAXANI=Math.min(8,R.capabilities.getMaxAnisotropy());
 const cam=new THREE.PerspectiveCamera(58,1,.05,1400);
 function layout(){const vw=innerWidth,vh=innerHeight;let w=vw,h=vh,tr='';ROT=0;
@@ -130,7 +140,7 @@ function layout(){const vw=innerWidth,vh=innerHeight;let w=vw,h=vh,tr='';ROT=0;
   else{h=Math.max(260,Math.round(vw/1.7));tr='translateY('+Math.round((vh-h)/2)+'px)'}}
  AW=w;AH=h;APP.style.width=w+'px';APP.style.height=h+'px';APP.style.transform=tr;
  const u=Math.max(2.8,Math.min(7.2,Math.min(h,w*.5)/100));APP.style.setProperty('--u',u+'px');APP.classList.toggle('rot',!!ROT);
- R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();try{gaugeDirty()}catch(e){}}
+ UU=u;PR=prFit(w,h);R.setPixelRatio(PR);R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();try{gaugeDirty()}catch(e){}}
 layout();addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
 if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 let scene,car,S,L,li=0,running=false,view=0,msgT=0,tilt=0,wheelA=0,lastSt=0;const H={on:0,t:0,n:0,last:0};
@@ -558,7 +568,7 @@ function ltStep(T,dt,veh){const k=laneOf(T,S.x);if(T.cur===null){T.cur=k;return}
  if(T.straddle&&T.stT>3.5)return'Keep to the centre of your lane. Do not drive on the lane line.';
  if(k!==T.cur){const dir=k>T.cur?'r':'l',f=front();
   for(const[a,b]of T.solid)if(f<a&&f>b)return'Do not change lanes across a solid line. Choose your lane well in advance.';
-  if(T.scan&&(!T.scanDir||T.scanDir===dir)&&S.t-S.chk>8)return'Before you change lanes, check your mirrors and blind spot (tap MIRRORS at the top).';
+  if(T.scan&&(!T.scanDir||T.scanDir===dir)&&S.t-S.chk>8)return'Before you change lanes, check your mirrors and blind spot (tap a mirror).';
   if(S.sig!==dir)return'Signal '+(dir=='l'?'left':'right')+' before you change lanes.';
   if(S.sigT<(T.minSig||1.2))return'Signal first and give others time to see it, then move over smoothly.';
   if(veh)for(const v of veh){if(!v.visible)continue;const dz=v.position.z-S.z;if(laneOf(T,v.position.x)===k&&dz>-5.5&&dz<12)return'A car was in the lane you moved into. Check your mirrors and blind spot, and wait for a safe gap.'}
@@ -605,7 +615,7 @@ function flashStep(v,dt){if(!(v._fl>0))return;v._fl-=dt;for(const m of v.head)m.
 function OT(o){return Object.assign({out:0,outT:0,backT:null,n:0,onc:[]},o||{})}
 function otStep(T,dt){const f=front(),was=S.px>=0,now=S.x>=0;
  if(!now){const z=T.zone&&T.zone(f);if(z)return z}
- if(was&&!now){if(S.t-S.chk>8)return'Before you pull out to overtake, check your mirrors and blind spot (tap MIRRORS).';
+ if(was&&!now){if(S.t-S.chk>8)return'Before you pull out to overtake, check your mirrors and blind spot (tap a mirror).';
   if(S.sig!=='l'||S.sigT<1)return'Signal left before you pull out to overtake, and give others time to see it.';T.out=1;T.outT=0}
  if(T.out&&!now){T.outT+=dt;if(T.outT>15)return'Do not stay on the oncoming side. Move back to the right as soon as it is safe.';
   for(const v of T.onc){if(!v.visible)continue;const dz=S.z-v.position.z;if(Math.abs(v.position.x-S.x)<2.6&&dz>0&&dz<20)return'Oncoming traffic! Overtake only when you can see that the road ahead is clear.'}}
@@ -1267,7 +1277,7 @@ const LESSONS=[
   const zone=z<-30&&z>-70?'Do not stop or park at or near a junction. You block the view and the turning traffic.':z<-102&&z>-118?'Do not park in front of a private entrance.':z<-146&&z>-174?'Do not stop or park next to a fire hydrant or on a red kerb.':null;
   if(zone&&this.stT>1&&S.x>2.1)return zone;
   if(z<-186&&z>-254&&this.stT>.6)return'A no-stopping sign applies here: you must not stop at all, not even for a moment.';
-  if(S.px<=3.3&&S.x>3.3&&z<-266&&z>-334){if(S.sig!=='r'||S.sigT<1)return'Signal right before you pull in to park.';if(S.t-S.chk>10)return'Check your mirrors before you pull in (tap MIRRORS).'}
+  if(S.px<=3.3&&S.x>3.3&&z<-266&&z>-334){if(S.sig!=='r'||S.sigT<1)return'Signal right before you pull in to park.';if(S.t-S.chk>10)return'Check your mirrors before you pull in (tap a mirror).'}
   if(S.x>3.4&&!(z<-266&&z>-334)&&Math.abs(z-this.zj)>4)return'You hit the kerb.';
   if(S.x<-3.4)return'You left the road.';if(S.x<.4&&S.v>3)return'Keep to the right side of the road.';
   for(const v of this.Pk)if(vhit(v))return'You hit a parked car.';
@@ -1294,7 +1304,7 @@ const LESSONS=[
    if(!(inSpot&&S.v<.3&&S.x>1.95&&Math.abs(S.h)<.2)){note('Stop in the marked space (P), close to the kerb, then apply the parking brake');continue}
    if(ph==0){if(effW>40)return'Uphill next to a kerb, turn the wheels AWAY from the kerb (left). If the car rolls back, the wheel then rests against the kerb.';if(effW>-40)return'Turn the front wheels before you apply the parking brake. Uphill next to a kerb: away from the kerb (left).';this.ph=1;note('Correct: uphill, wheels turned away from the kerb')}
    else if(ph==2){if(effW<-40)return'Downhill next to a kerb, turn the wheels TOWARDS the kerb (right).';if(effW<40)return'Turn the front wheels before you apply the parking brake. Downhill next to a kerb: towards the kerb (right).';return true}}
-  if(ph==1&&!S.pb&&S.v>1){if(S.sig!=='l')return'Signal left before you pull out from the kerb.';if(S.t-S.chk>10)return'Check your mirrors and blind spot before you pull out (tap MIRRORS).';this.ph=2;this.cz=S.t}
+  if(ph==1&&!S.pb&&S.v>1){if(S.sig!=='l')return'Signal left before you pull out from the kerb.';if(S.t-S.chk>10)return'Check your mirrors and blind spot before you pull out (tap a mirror).';this.ph=2;this.cz=S.t}
   if(this.cz!=null&&S.x<1.95){if(S.sig!=='l')this.cz=null;else if(S.t-this.cz>8)return'Cancel the indicator after pulling out.'}
   if(S.pb&&keys.up)say('Release the parking brake first');
   else if(inSpot&&S.v<.3&&!S.pb)say(ph==0?'Wheel: '+(effW<-40?'LEFT ✓':effW>40?'RIGHT':'STRAIGHT')+'. Uphill: turn it left, then parking brake':'Wheel: '+(effW>40?'RIGHT ✓':effW<-40?'LEFT':'STRAIGHT')+'. Downhill: turn it right, then parking brake');
@@ -1302,8 +1312,8 @@ const LESSONS=[
   else if(z<spot[0]+60&&z>spot[1])say(ph<2?'Uphill parking space ahead on the right':'Downhill parking space ahead on the right');
   if(z<spot[1]-12&&ph!=1)return'You drove past the parking space. Pull in at the space marked P.'}},
 {t:'Reversing: watch for children',les:2,nb:1,rev:1,rmin:5.5,limit:20,start:{x:6.4,z:-40,h:-Math.PI/2},
- d:'You are parked nose-in. Look all around (MIRRORS), select reverse (R) and back out slowly, turning so that you face the exit to the north. A child may run behind your car: stop at once and wait. Then select drive (D) and leave the car park.',
- learn:['<h3>Reversing</h3><ul><li>Before you reverse, look all around: mirrors, blind spots and over your shoulder. Small children can be completely hidden behind a car.</li><li>Reverse slowly, at walking pace, and keep looking all around while you move.</li><li>If anyone appears behind you, stop at once and wait.</li><li>Reverse no further than you need to.</li><li>U-turns are made only from the extreme left lane, where they are allowed and safe.</li></ul>','<p>Controls: tap the gear button (or press R) to switch between D and R. Tap MIRRORS (or V) to look all around. In reverse, the mirror at the top of the screen shows the rear camera.</p>'],
+ d:'You are parked nose-in. Look all around (tap a mirror), select reverse (R) and back out slowly, turning so that you face the exit to the north. A child may run behind your car: stop at once and wait. Then select drive (D) and leave the car park.',
+ learn:['<h3>Reversing</h3><ul><li>Before you reverse, look all around: mirrors, blind spots and over your shoulder. Small children can be completely hidden behind a car.</li><li>Reverse slowly, at walking pace, and keep looking all around while you move.</li><li>If anyone appears behind you, stop at once and wait.</li><li>Reverse no further than you need to.</li><li>U-turns are made only from the extreme left lane, where they are allowed and safe.</li></ul>','<p>Controls: tap the gear button (or press R) to switch between D and R. Tap a mirror (or press V) to look all around. In reverse, the mirror at the top of the screen shows the rear camera.</p>'],
  quiz:[['Before reversing you should…',['Look all around, including over your shoulder','Check only the rear-view mirror','Sound the horn and go'],0],['A child appears behind your car while you are reversing. You…',['Stop at once and wait','Reverse faster to get out of the way','Keep going slowly'],0],['How fast should you reverse?',['Slowly, at walking pace','As fast as possible','At 30 km/h'],0]],
  build(){road(-12,12,0,-112);ENV.main={x0:-12,x1:12,zs:0,ze:-112};
   const C=[0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xd62828,0x1d3557,0xe76f51,0x6b7280,0xb5651d,0x9aa0a6];this.Pk=[];let k=0;
@@ -1314,7 +1324,7 @@ const LESSONS=[
   mkZ(-4,-6,-104,'s');mkZ(4,-6,-104,'s',0xffffff,[[-38.4,-41.6]]);sign('dir',-2,-108,{w:2.6,y:3.2,text:'EXIT',t2:'⬆'});
   this.C=child(-6.4,-34.4,0xff7a00);this.C.rotation.y=Math.PI/2;this.M=person(1.6,-6,0xd62828);this.cs=0;this.rv=0;this.rd=0},
  step(dt){const C=this.C;
-  if(S.gear=='R'&&S.v>.3&&!this.rv){this.rv=1;if(S.t-S.chk>8)return'Before you reverse, look all around (tap MIRRORS). Small children can be hidden behind your car.'}
+  if(S.gear=='R'&&S.v>.3&&!this.rv){this.rv=1;if(S.t-S.chk>8)return'Before you reverse, look all around (tap a mirror). Small children can be hidden behind your car.'}
   if(S.gear=='R')this.rd+=S.v/3.6*dt;if(this.rd>20)return'Reverse no further than you need to. Stop, select D and drive forward.';
   if(!this.cs&&this.rv&&S.x<5.6){this.cs=1;this.ct=0}
   if(this.cs==1){this.ct+=dt;if(this.ct>.4)C.position.x+=2*dt;if(C.position.x>-1.6){this.cs=2;this.cw=0}}else if(this.cs==2){this.cw+=dt;if(this.cw>3.5)this.cs=3}else if(this.cs==3){C.position.x+=2*dt;if(C.position.x>1){this.cs=4}}else if(this.cs==4){C.position.z+=2.2*dt;if(C.position.z>-8){this.cs=5;C.visible=false}}
@@ -1323,7 +1333,7 @@ const LESSONS=[
   if(!inRects(carPts(),[[-11.8,11.8,-111,-1]]))return'You left the car park lane.';
   if(S.gear=='R'&&S.v>9)say('Reverse slowly, at walking pace');
   else if(this.cs>=1&&this.cs<5&&S.gear=='R')say('A child is behind you: stop and wait!');
-  else if(!this.rv)say('Look all around (MIRRORS), then select R');
+  else if(!this.rv)say('Look all around (tap a mirror), then select R');
   else if(S.gear=='R'&&Math.abs(S.h)<.25)say('Stop, select D and drive to the exit');
   if(S.gear=='D'&&S.z<-95)return true}},
 
@@ -1365,25 +1375,26 @@ function skyDome(){const m=new THREE.Mesh(new THREE.SphereGeometry(700,32,16),ne
  vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 top;uniform vec3 hor;uniform vec3 sd;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.0);vec3 c=mix(hor,top,pow(h,0.5));float s=max(dot(d,sd),0.0);c+=vec3(1.0,0.94,0.78)*(pow(s,800.0)*1.3+pow(s,9.0)*0.1);gl_FragColor=vec4(c,1.0);}'}));
  m.renderOrder=-1;m.frustumCulled=false;m.userData.surf=1;return m}
-function disposeScene(sc){if(!sc)return;sc.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(!m.userData.keep){if(m.map&&!m.map.isKeep)m.map.dispose();m.dispose()}}})}
+function disposeScene(sc){if(!sc)return;sc.traverse(o=>{if(o.isLight&&o.shadow&&o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(!m.userData.keep){if(m.map&&!m.map.isKeep)m.map.dispose();m.dispose()}}})}
 function load(i){li=i;L=LESSONS[i];disposeScene(scene);scene=new THREE.Scene();ENV.roads=[];ENV.surf=[];ENV.main=null;VEH.length=0;WALK.length=0;AG.length=0;MK.reset();mirT=0;
  scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620);
  HEMI=new THREE.HemisphereLight(0xe2efff,0xa08c68,.62);scene.add(HEMI);
  SUN=new THREE.DirectionalLight(0xfff1dc,.8);SUN.castShadow=true;SUN.shadow.mapSize.set(SHM,SHM);const sc=SUN.shadow.camera;sc.left=-40;sc.right=40;sc.top=40;sc.bottom=-40;sc.near=1;sc.far=240;SUN.shadow.bias=-.0005;SUN.shadow.normalBias=.04;scene.add(SUN);scene.add(SUN.target);
  plane(2600,2600,EM().sand,0,-500,-.02,14);
  L.build();MK.flush();car=vehicle(0xf2f4f6,{player:1});interior(car);if(!L.bare)dress();SKY=skyDome();scene.add(SKY);
- const st0=L.start||{x:1.75,z:8};S={x:st0.x,z:st0.z,pz:st0.z,px:st0.x,h:st0.h||0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0,gear:'D',chk:-99,chkN:0,pb:false,eng:true,lock:false,act:{},alog:[]};hornUp();H.n=0;H.t=0;H.last=0;
+ const st0=L.start||{x:1.75,z:8};GOOD={x:st0.x,z:st0.z,h:st0.h||0};mirStale();S={x:st0.x,z:st0.z,pz:st0.z,px:st0.x,h:st0.h||0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0,gear:'D',chk:-99,chkN:0,pb:false,eng:true,lock:false,act:{},alog:[]};hornUp();H.n=0;H.t=0;H.last=0;
  $('tt').textContent='L'+L.les+' · '+L.no+' · '+L.title;APP.classList.toggle('rev',!!L.rev);buildActs();$('td').textContent=L.d;$('mission').classList.remove('min');setLim(L.limit);$('msg').textContent='';for(const k in keys)keys[k]=false;wheelA=0;
  CAM.init=false;car.px=S.x;car.pz=S.z;car.pv=0;gaugeDirty()}
 function modal(html){running=false;$('box').innerHTML=html;$('modal').style.display='flex';$('box').scrollTop=0}
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls===undefined?'go':cls;b.onclick=()=>{b.blur();fn()};$('box').appendChild(b);return b}
 function start(){$('modal').style.display='none';running=true;CAM.init=false}
 let menuL=1;
-function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. Tap the mirror (top centre) to check your mirrors and blind spot before you change lanes. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material.</p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
+function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The three mirrors show what is behind you. Tap any mirror to check your mirrors and blind spot before you change lanes, overtake or pull out. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material.</p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
  const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
  for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
  sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(()=>menu(menuL),1300)});
- sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{GQ=GQ?0:1;try{localStorage.setItem('uaegq',GQ)}catch(e){}PR=GQ?Math.min(DPR,1.25):Math.min(DPR,2.5);SHM=GQ?1024:2048;R.setPixelRatio(PR);R.setSize(AW,AH);load(li);menu(menuL)});
+ sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{GQ=GQ?0:1;try{localStorage.setItem('uaegq',GQ)}catch(e){}PR=prFit(AW,AH);SHM=GQ?1024:2048;R.setPixelRatio(PR);R.setSize(AW,AH);load(li);menu(menuL)});
+ sb('Mirrors: '+(MIRON?'shown':'hidden'),()=>{MIRON=MIRON?0:1;try{localStorage.setItem('uaemir',MIRON)}catch(e){}APP.classList.toggle('mirs',!!MIRON);menu(menuL)});
  if(ROT)sb('Turn picture 180°',()=>{FLIPROT=!FLIPROT;layout()});
  LESSONS.forEach((l,i)=>{if(l.les!==menuL)return;if(l.sec){const h=document.createElement('h3');h.textContent=l.sec;$('lv').appendChild(h)}$('lv').appendChild(btn((done.has(i)?'✅ ':'')+l.no+' · '+l.title,()=>intro(i),'opt'))})}
 function intro(i){load(i);modal('<h2>L'+L.les+' · '+L.no+' · '+L.title+'</h2>'+L.learn.join('')+'<p style="margin-top:8px"><b>Your drive:</b> '+L.d+'</p>');L.extra&&L.extra($('box'));btn('Start driving',start);btn('All scenes',()=>menu(),'')}
@@ -1412,7 +1423,9 @@ function physics(dt){S.t+=dt;S.pz=S.z;S.px=S.x;if(S.sig!==S.ps){S.ps=S.sig;S.sig
  S.h+=st*rate*dt*sg;if(Math.abs(st)<.02&&S.v>.5){const q=Math.round(S.h/(Math.PI/2))*(Math.PI/2),e=S.h-q;if(Math.abs(e)<.35)S.h-=e*Math.min(1,2.5*dt)}
  if(S.h>Math.PI)S.h-=TAU;else if(S.h<-Math.PI)S.h+=TAU;
  S.x-=Math.sin(S.h)*ms*dt*sg;S.z-=Math.cos(S.h)*ms*dt*sg}
-function tick(dt){if(H.on)H.t+=dt;physics(dt);let r=L.step(dt);
+function tick(dt){if(!(dt>0))return;if(!isFinite(tilt))tilt=0;if(!isFinite(wheelA))wheelA=0;if(H.on)H.t+=dt;physics(dt);
+ if(!(isFinite(S.x)&&isFinite(S.z)&&isFinite(S.h)&&isFinite(S.v))){S.x=S.px=GOOD.x;S.z=S.pz=GOOD.z;S.h=GOOD.h;S.v=0;CAM.init=false;oops('physics',{message:'invalid car position was reset'})}else{GOOD.x=S.x;GOOD.z=S.z;GOOD.h=S.h}
+ let r=L.step(dt);
  if(r===undefined&&!L.nb){const max=L.xmax||4,min=-3.7;if(S.x>max)r='You left the road.';else if(S.x<min)r='You crossed into the oncoming side.';else if(S.x<.4&&!L.free)r='Keep to the right side of the road. You drifted into oncoming lanes.'}
  if(r===true)quiz(0,0);else if(r)fail(r)}
 /* ---------- dashboard ---------- */
@@ -1434,19 +1447,19 @@ let ivT=0;function drawIn(){const g=car.gc.getContext('2d'),v=Math.round(S.v);g.
  g.fillStyle='#fff';g.beginPath();g.arc(430,70,44,0,7);g.fill();g.lineWidth=11;g.strokeStyle='#d62828';g.stroke();g.fillStyle='#111';g.font='900 36px system-ui,sans-serif';g.fillText(lim,430,72);
  const bl=(S.t*2.5|0)%2==0;g.fillStyle=(S.sig=='l'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(40,70);g.lineTo(88,36);g.lineTo(88,104);g.fill();g.fillStyle=(S.sig=='r'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(300,70);g.lineTo(340,46);g.lineTo(340,94);g.fill();
  if(!S.belt){g.fillStyle='#ff4d4d';g.font='800 30px system-ui,sans-serif';g.fillText('BELT',80,200)}if(S.low){g.fillStyle='#4cc3ff';g.font='800 30px system-ui,sans-serif';g.fillText('BEAM',430,200)}car.gt.needsUpdate=true}
-const EL={};['i_l','i_r','i_belt','i_beam','i_hz','hornb','brk','gas','mission','mirror','gD','gR'].forEach(k=>EL[k]=$(k));const WSVG=$('wheel').firstElementChild;
+const EL={};['i_l','i_r','i_belt','i_beam','i_hz','hornb','brk','gas','mission','mirror','mirL','mirR','gD','gR'].forEach(k=>EL[k]=$(k));const WSVG=$('wheel').firstElementChild;
 const cl=(id,c,on)=>{const e=EL[id];if(e.classList.contains(c)!==!!on)e.classList.toggle(c,!!on)};
 let lastWR=null;
 function hud(blink){const sl=S.sig=='l',sr=S.sig=='r';
  cl('i_l','on',(sl||S.hz)&&blink&&running);cl('i_l','sel',sl);cl('i_r','on',(sr||S.hz)&&blink&&running);cl('i_r','sel',sr);
  cl('i_belt','on',S.belt);cl('i_belt','warn',!S.belt);cl('i_beam','on',S.low);cl('i_hz','on',S.hz&&(blink||!running));cl('hornb','on',H.on);cl('brk','on',keys.down);cl('gas','on',keys.up);
- if(running&&S.t>6)cl('mission','min',1);const mx=!EL.mission.classList.contains('min');if(APP.classList.contains('mx')!==mx)APP.classList.toggle('mx',mx);cl('gD','on',S.gear=='D');cl('gR','on',S.gear=='R');cl('mirror','on',running&&(S.gear=='R'||mirT>0));
+ if(running&&S.t>6)cl('mission','min',1);const mx=!EL.mission.classList.contains('min');if(APP.classList.contains('mx')!==mx)APP.classList.toggle('mx',mx);cl('gD','on',S.gear=='D');cl('gR','on',S.gear=='R');cl('mirror','on',MIRON||running&&(S.gear=='R'||mirT>0));{const mc=mirT>1.1;cl('mirror','mirc',mc);cl('mirL','mirc',mc);cl('mirR','mirc',mc)}
  const ao=!!(L.acts&&running&&(!L.actsWhen||L.actsWhen()));if(APP.classList.contains('acts')!==ao)APP.classList.toggle('acts',ao);if(ao)for(const b of $('acts').children){const k=b.dataset.k,on=k=='pb'?S.pb:k=='key'?!S.eng:k=='lock'?S.lock:false;if(b.classList.contains('on')!==on)b.classList.toggle('on',on)}
  const key=Math.round(S.v*2)+'|'+lim;if(key!==gKey){gKey=key;drawGauge(S.v,lim)}
  const wr=Math.round(-lastSt*1100)/10;if(wr!==lastWR){lastWR=wr;WSVG.style.transform='rotate('+wr+'deg)'}}
 /* ---------- draw ---------- */
 let lastDraw=performance.now(),lastBlink=false;
-function draw(dtIn){const now=performance.now();let dt=dtIn!==undefined?dtIn:1/30;lastDraw=now;const snap=!CAM.init;
+function draw(dtIn){const now=performance.now();let dt=dtIn!==undefined?dtIn:1/30;lastDraw=now;if(!(isFinite(CAM.p.x+CAM.p.y+CAM.p.z+CAM.l.x+CAM.l.y+CAM.l.z)&&isFinite(cam.fov)))CAM.init=false;const snap=!CAM.init;
  const fx=-Math.sin(S.h),fz=-Math.cos(S.h),blink=(S.t*2.5|0)%2==0;
  if(blink!==lastBlink){lastBlink=blink;if(running&&(S.sig||S.hz))clickSnd(blink)}
  const gy=gyAt(S.z);car.position.set(S.x,gy,S.z);car.rotation.y=S.h;car.rotation.x=L.hz?Math.atan(slopeAt(S.z,S.h)):0;
@@ -1475,14 +1488,37 @@ function draw(dtIn){const now=performance.now();let dt=dtIn!==undefined?dtIn:1/3
  cam.updateProjectionMatrix();CAM.init=true;
  const ax=S.x+fx*15,az=S.z+fz*15,sn=80/SHM,qx=Math.round(ax/sn)*sn,qz=Math.round(az/sn)*sn;SUN.target.position.set(qx,gy,qz);SUN.position.set(qx+SUNV.x*110,gy+SUNV.y*110,qz+SUNV.z*110);
  SKY.position.copy(cam.position);
- hud(blink);R.render(scene,cam);if(running&&(S.gear=='R'||mirT>0))renderMirror()}
-let MR=null,mirT=0,beepT=0;
-function renderMirror(){const el=$('mirror'),w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;const x=el.offsetLeft,y=el.offsetTop;
- if(!MR){const rt=new THREE.WebGLRenderTarget(512,150),sc=new THREE.Scene(),gq=new THREE.PlaneGeometry(2,2),uv=gq.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));sc.add(new THREE.Mesh(gq,new THREE.MeshBasicMaterial({map:rt.texture,depthTest:false})));MR={rt,sc,oc:new THREE.OrthographicCamera(-1,1,1,-1,0,1),mc:new THREE.PerspectiveCamera(46,512/150,.1,600)}}
- car.updateMatrixWorld(true);const B=car.body,eye=B.localToWorld(new V3(0,1.5,2.1)),la=B.localToWorld(new V3(0,1.1,30));MR.mc.position.copy(eye);MR.mc.lookAt(la);MR.mc.aspect=w/h;MR.mc.updateProjectionMatrix();
- const au=R.shadowMap.autoUpdate,iv=car.interior.visible;R.shadowMap.autoUpdate=false;car.interior.visible=false;
- R.setRenderTarget(MR.rt);R.render(scene,MR.mc);R.setRenderTarget(null);const yb=AH-y-h;R.setScissorTest(true);R.setViewport(x,yb,w,h);R.setScissor(x,yb,w,h);R.render(MR.sc,MR.oc);R.setScissorTest(false);R.setViewport(0,0,AW,AH);
- R.shadowMap.autoUpdate=au;car.interior.visible=iv}
+ hud(blink);R.render(scene,cam);renderMirrors()}
+let mirT=0,beepT=0,MIRON=1;try{const v=localStorage.getItem('uaemir');if(v!==null)MIRON=+v}catch(e){}
+/* mirrors: rear view (top centre) and left and right wing mirrors. Each is rendered into a small render target
+   (one per frame in turn, the rear one every other frame) and drawn into the screen with rounded corners. */
+const MSPEC={mirror:{eye:[0,1.5,2.1],la:[0,1.1,30],fov:46,rt:[512,150],rad:[2.4,2.4,2.4,2.4]},
+ mirL:{eye:[-1.35,1.12,-.5],la:[-6.7,.95,30],fov:30,rt:[320,192],rad:[4.1,2.6,5.1,8.1]},
+ mirR:{eye:[1.35,1.12,-.5],la:[6.7,.95,30],fov:30,rt:[320,192],rad:[2.6,4.1,8.1,5.1]}};
+let MRS=null,mirK=0;
+function mirSetup(){const mat=new THREE.ShaderMaterial({uniforms:{map:{value:null},sz:{value:new THREE.Vector2(1,1)},rad:{value:new THREE.Vector4()}},depthTest:false,depthWrite:false,
+  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:'uniform sampler2D map;uniform vec2 sz;uniform vec4 rad;varying vec2 vUv;void main(){vec2 p=vUv*sz,h=sz*.5;float r=p.x<h.x?(p.y>h.y?rad.x:rad.w):(p.y>h.y?rad.y:rad.z);vec2 q=abs(p-h)-(h-vec2(r));if(length(max(q,0.))+min(max(q.x,q.y),0.)-r>0.)discard;gl_FragColor=texture2D(map,vec2(1.-vUv.x,vUv.y));}'});
+ const sc=new THREE.Scene(),q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);q.frustumCulled=false;sc.add(q);MRS={sc,oc:new THREE.OrthographicCamera(-1,1,1,-1,0,1),mat};
+ for(const id in MSPEC){const s=MSPEC[id];MRS[id]={rt:new THREE.WebGLRenderTarget(s.rt[0],s.rt[1]),mc:new THREE.PerspectiveCamera(s.fov,s.rt[0]/s.rt[1],.1,500),el:$(id),fresh:false}}}
+function mirStale(){if(MRS)for(const id in MSPEC)MRS[id].fresh=false}
+function renderMirrors(){if(ctxLost)return;const show=MIRON?['mirror','mirL','mirR']:(running&&(S.gear=='R'||mirT>0))?['mirror']:[];if(!show.length)return;if(!MRS)mirSetup();
+ mirK=(mirK+1)%4;const pick=show.length==1?'mirror':mirK%2==0?'mirror':mirK==1?'mirL':'mirR';
+ car.updateMatrixWorld(true);const B=car.body,au=R.shadowMap.autoUpdate,iv=car.interior.visible;R.shadowMap.autoUpdate=false;car.interior.visible=false;
+ for(const id of show){const m=MRS[id];if(m.fresh&&id!==pick)continue;const s=MSPEC[id],el=m.el;m.mc.position.copy(B.localToWorld(new V3(s.eye[0],s.eye[1],s.eye[2])));m.mc.lookAt(B.localToWorld(new V3(s.la[0],s.la[1],s.la[2])));
+  m.mc.aspect=(el.clientWidth||1)/(el.clientHeight||1);m.mc.updateProjectionMatrix();R.setRenderTarget(m.rt);R.render(scene,m.mc);m.fresh=true}
+ R.setRenderTarget(null);R.shadowMap.autoUpdate=au;car.interior.visible=iv;
+ const U=MRS.mat.uniforms;R.autoClear=false;R.setScissorTest(true);
+ for(const id of show){const m=MRS[id],el=m.el,w=el.clientWidth,h=el.clientHeight;if(!w||!h)continue;const x=el.offsetLeft+el.clientLeft,y=el.offsetTop+el.clientTop,yb=AH-y-h,r=MSPEC[id].rad;
+  U.map.value=m.rt.texture;U.sz.value.set(w,h);U.rad.value.set(r[0]*UU,r[1]*UU,r[2]*UU,r[3]*UU);R.setViewport(x,yb,w,h);R.setScissor(x,yb,w,h);R.render(MRS.sc,MRS.oc)}
+ R.setScissorTest(false);R.setViewport(0,0,AW,AH);R.autoClear=true}
+/* errors and lost graphics: keep the game alive and tell the player what happened */
+let GOOD={x:1.75,z:8,h:0},wasRun=false,gfxT=0;
+function oops(where,e,stop){const m=String((e&&e.message)||e||'error').slice(0,90);try{console.error('['+where+']',e)}catch(_){}
+ if(stop&&running){running=false;fail('Something went wrong in this drive ('+m+'). Tap Retry to drive it again.');return}if(!oops[m]){oops[m]=1;try{note('Recovered from a problem: '+m)}catch(_){}}}
+function gfxLost(){if(running){running=false;wasRun=true}note('The browser paused the 3D graphics. Restoring…');clearTimeout(gfxT);
+ gfxT=setTimeout(()=>{if(!ctxLost)return;modal('<h2>Graphics reset</h2><p>Your browser reset the 3D graphics, usually because the device ran short of memory. Tap Reload to come back to this drive.</p><p style="opacity:.75">If this keeps happening, choose Graphics: fast in the menu.</p>');btn('Reload',()=>{try{sessionStorage.setItem('uaeResume',li)}catch(e){}location.reload()})},3500)}
+function gfxBack(){clearTimeout(gfxT);mirStale();CAM.init=false;note('3D graphics restored');if(wasRun){wasRun=false;running=true}}
 function beep(){if(!ac||ac.state!='running')return;try{const o=ac.createOscillator(),gg=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=1250;gg.gain.setValueAtTime(.05,t);gg.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(gg);gg.connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 function check(){if(!running)return;S.chk=S.t;mirT=1.7;if(!S.chkN){S.chkN=1;note('Mirrors and blind spot checked')}}
 function setGear(gr){if(!running)return;if(!L.rev){note('This drive has no reverse gear');return}if(S.v>1){note('Stop before you change gear');return}S.gear=gr||(S.gear=='D'?'R':'D');note(S.gear=='R'?'Reverse: the rear camera is on':'Drive')}
@@ -1505,7 +1541,7 @@ let noteT=0;function note(t){const n=$('note');n.textContent=t;n.style.display='
 let tiltOn=false,tiltInv=false,tiltNeutral=0,rawRoll=0,tiltSeen=0,motionOn=false;
 function pageAngle(){if(screen.orientation&&typeof screen.orientation.angle=='number')return screen.orientation.angle;const w=window.orientation;return typeof w=='number'?(360-w)%360:0}
 function rollFrom(ax,ay,A,ios){if(ios){ax=-ax;ay=-ay}let px,py;if(A==90){px=-ay;py=ax}else if(A==270){px=ay;py=-ax}else if(A==180){px=-ax;py=-ay}else{px=ax;py=ay}return Math.atan2(-px,py)*180/Math.PI}
-function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null||a.y==null)return;rawRoll=rollFrom(a.x,a.y,pageAngle(),/iP(hone|ad|od)/.test(navigator.userAgent));tiltSeen=1;if(!tiltOn)return;let d=rawRoll-tiltNeutral;while(d>180)d-=360;while(d<-180)d+=360;if(tiltInv)d=-d;if(Math.abs(d)<3)d=0;else d-=Math.sign(d)*3;tilt=-Math.max(-1,Math.min(1,d/28))}
+function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null||a.y==null||!isFinite(a.x)||!isFinite(a.y))return;rawRoll=rollFrom(a.x,a.y,pageAngle(),/iP(hone|ad|od)/.test(navigator.userAgent));tiltSeen=1;if(!tiltOn)return;if(!isFinite(tiltNeutral))tiltNeutral=rawRoll;let d=rawRoll-tiltNeutral;while(d>180)d-=360;while(d<-180)d+=360;if(tiltInv)d=-d;if(Math.abs(d)<3)d=0;else d-=Math.sign(d)*3;tilt=-Math.max(-1,Math.min(1,d/28));if(!isFinite(tilt))tilt=0}
 function setTiltUI(on){APP.classList.toggle('tilt',on);$('tiltb').classList.toggle('on',on)}
 async function enableTilt(){try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission){const r=await DeviceMotionEvent.requestPermission();if(r!='granted'){note('Motion permission was denied. Use the steering wheel.');return}}}catch(e){note('Tilt is blocked here. Use the steering wheel.');return}
  if(!window.DeviceMotionEvent){note('This device has no motion sensor. Use the steering wheel.');return}
@@ -1521,8 +1557,8 @@ function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen(
 window.tiltMath={rollFrom};
 let last=performance.now(),fAcc=0,fN=0;
 window.sim={tick,draw,load,start,keys,H,intro,menu,check,setGear,doAct,wheel:a=>{wheelA=a},get AG(){return AG},horn:o=>o?hornDown():hornUp(),setView:v=>{view=v;CAM.init=false},get S(){return S},get L(){return L},get running(){return running},get car(){return car},get scene(){return scene}};
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!wDrag&&!(L&&L.holdWheel&&S&&S.v<.5&&running))wheelA*=Math.exp(-6*dt);
- if(running){tick(dt);if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';fAcc+=dt;fN++;if(fN>=90){if(fAcc/fN>.029&&PR>1){PR=Math.max(1,PR-.5);R.setPixelRatio(PR);R.setSize(AW,AH)}fAcc=0;fN=0}}
- draw(dt);requestAnimationFrame(loop)}
-{const SECS={0:'L1.A · Signals, lights and signs',6:'L1.B · Boards, markings and rules of the road',14:'L1.C · Driving distinctly, exceptions and road users'},cnt={};LESSONS.forEach((l,i)=>{l.title=l.t;l.les=l.les||1;if(SECS[i])l.sec=SECS[i];cnt[l.les]=(cnt[l.les]||0)+1;l.no=cnt[l.les]})}load(0);menu();requestAnimationFrame(loop);
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(now-last)/1000))||0;last=now;if(!wDrag&&!(L&&L.holdWheel&&S&&S.v<.5&&running))wheelA*=Math.exp(-6*dt);
+ if(running){try{tick(dt)}catch(e){oops('drive',e,1)}if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';fAcc+=dt;fN++;if(fN>=90){if(fAcc/fN>.029&&PR>1){PR=Math.max(1,PR-.5);R.setPixelRatio(PR);R.setSize(AW,AH)}fAcc=0;fN=0}}
+ try{draw(dt)}catch(e){oops('draw',e)}}
+{const SECS={0:'L1.A · Signals, lights and signs',6:'L1.B · Boards, markings and rules of the road',14:'L1.C · Driving distinctly, exceptions and road users'},cnt={};LESSONS.forEach((l,i)=>{l.title=l.t;l.les=l.les||1;if(SECS[i])l.sec=SECS[i];cnt[l.les]=(cnt[l.les]||0)+1;l.no=cnt[l.les]})}APP.classList.toggle('mirs',!!MIRON);{let rs=null;try{rs=sessionStorage.getItem('uaeResume');sessionStorage.removeItem('uaeResume')}catch(e){}const ri=rs!=null?+rs:-1;if(ri>=0&&ri<LESSONS.length){load(ri);intro(ri)}else{load(0);menu()}}requestAnimationFrame(loop);
 </script></body></html>

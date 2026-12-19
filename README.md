@@ -34,11 +34,11 @@ Forty-three short drives: 22 for L1 and 21 for L2, each lesson on its own tab in
 | Horn | Centre of the wheel | N |
 | Hazards, seat belt, low beam | Dash buttons | H, B, L |
 | Camera view | Camera button (top left) | C |
-| Check mirrors and blind spot | MIRRORS (top centre) | V |
+| Check mirrors and blind spot | Tap any of the three mirrors (rear-view at the top, wing mirrors at the sides) | V |
 | Reverse gear (some drives) | D/R lever on the right | R |
 | Parking brake, engine off, lock (parking drives) | Buttons on the right | P (parking brake) |
 
-On iPhone, tilt steering asks for motion permission first. The target button recentres the tilt and the arrows button reverses it. If the game runs slowly, set Graphics to "fast" in the menu.
+The mirrors are on by default; you can hide them in the menu if the game runs slowly. On iPhone, tilt steering asks for motion permission first. The target button recentres the tilt and the arrows button reverses it. If the game runs slowly, set Graphics to "fast" in the menu.
 
 ## Run it locally
 
