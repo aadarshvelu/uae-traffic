@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>UAE Driving Theory 3D · L1 to L3</title>
+<title>UAE Driving Theory 3D · L1 to L4</title>
 <meta name="claude:search" content="A landscape 3D driving practice game for lessons L1 and L2 of a UAE driving course, with an on-screen steering wheel, pedals, a dashboard, mirror checks, a reverse gear and optional tilt steering. L1 covers signals, lights, signs, road markings, the rules of the road, indicators, hazards, horn, distance, emergency vehicles, cyclists and pedestrians. L2 covers positioning inside the city, lanes, U-turns, roundabouts, lane changes, congestion, overtaking rules, elderly people and children, stopping and parking, hill parking and reversing. Every drive ends with a quiz.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -695,6 +695,17 @@ function camel(x,z){const g=new THREE.Group(),c=0xc19a6b,b=(w,h,d,px,py,pz)=>box
  b(.8,.85,2,0,1.9,0);b(.6,.55,.8,0,2.5,.1);b(.32,1.1,.32,0,2.35,-1.15).rotation.x=.55;b(.38,.34,.72,0,2.85,-1.55);
  for(const[sx,sz]of[[-.26,-.75],[.26,-.75],[-.26,.75],[.26,.75]])b(.17,1.5,.17,sx,.75,sz);g.position.set(x,0,z);g.len=2.6;g.wid=.9;scene.add(g);return g}
 function digger(x,z){const g=new THREE.Group();box(2.6,1.4,4,0xf2b705,0,1.2,0,g);box(1.9,1.5,1.9,0x333333,0,2.6,.6,g);box(.4,.4,3.4,0xf2b705,0,2.4,-2.6,g).rotation.x=-.5;box(1.2,.8,.8,0x555555,0,1.1,-4.2,g);box(2.8,.7,4.4,0x222222,0,.35,0,g);g.position.set(x,0,z);g.len=8;g.wid=2.8;scene.add(g);return g}
+/* ---------- L4 helpers: difficult conditions ---------- */
+function nightOn(c,near,far){c=c==null?0x0b1020:c;scene.background=new THREE.Color(c);scene.fog=new THREE.Fog(c,near||18,far||210)}
+function nCar(v){for(const m of(v.head||[]))m.material=new THREE.MeshBasicMaterial({color:0xfffbe6});return v}
+/* falling rain / blowing sand around the player */
+function precip(n,col,sz,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*50;p[i*3+1]=Math.random()*18;p[i*3+2]=(Math.random()-.5)*70}
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));const m=new THREE.Points(g,new THREE.PointsMaterial({color:col||0xaab8c8,size:sz||.08,transparent:true,opacity:op||.7,depthWrite:false}));m.frustumCulled=false;m.userData.surf=1;scene.add(m);return m}
+function precipStep(m,dt,vy,vx){const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-vy*dt,x=p.getX(i)+(vx||0)*dt;if(y<0)y+=18;if(x>25)x-=50;else if(x<-25)x+=50;p.setY(i,y);p.setX(i,x)}p.needsUpdate=true;m.position.set(S.x,0,S.z-15)}
+const lightsOn=()=>!!(S.low||(S.tog||{}).fb);
+/* oncoming vehicle (dirZ +1) ahead of the player within d metres */
+function oncAhead(list,d){return list.some(v=>v.visible&&v.position.z<S.z&&S.z-v.position.z<d)}
+function water(x0,x1,z0,z1){const m=new THREE.Mesh(new THREE.PlaneGeometry(x1-x0,z0-z1),new THREE.MeshPhongMaterial({color:0x5b7f95,transparent:true,opacity:.82,shininess:90,specular:0x99bbcc}));m.rotation.x=-Math.PI/2;m.position.set((x0+x1)/2,.09,(z0+z1)/2);m.userData.surf=1;scene.add(m);return m}
 /* ---------- scenes ---------- */
 const front=()=>S.z-2.2;
 const crossed=z=>S.pz-2.2>z&&S.z-2.2<=z;
@@ -1708,6 +1719,206 @@ const LESSONS=[
    if(s>P.len-30)return true}
   if(vhit(this.Dv))return'You ran into the 4x4 ahead. Keep your distance in the dust.';if(vhit(this.Oa.v))return'Collision with an oncoming 4x4. Keep right and drive slowly.'}},
 
+/* ================= Lesson 4: driving under difficult conditions ================= */
+{t:'Hot weather and a long sunny drive',les:4,sec:'L4.A · Heat, sun and driving in the dark',bare:1,nb:1,limit:120,vmax:175,start:{x:9.25,z:8},
+ d:'Before you set off in the heat, check the tyres while they are cold, top up the washer and check the wipers. Put on sunglasses before you drive into the sun. After the first shower the road is slippery: slow to 80 and keep 3 seconds. When you feel sleepy, rest at the service area, never on the hard shoulder.',
+ acts:[['tyr','CHECK TYRES (COLD)'],['wsh','TOP UP WASHER'],['wip','CHECK WIPERS'],['sun','SUNGLASSES']],actsWhen(){return S.v<1||!(S.tog||{}).sun},
+ learn:['<h3>Difficult conditions</h3><ul><li>Heat, fog, rain, high wind and darkness all make driving harder.</li></ul><h3>Before you drive in hot weather</h3><ul><li>Check tyre pressure before the journey, while the tyres are cold. Under- and over-inflation are both dangerous.</li><li>Top up the windscreen washer and keep the windscreen clean. Worn wipers seriously reduce your view.</li><li>After a long dry spell, a sudden shower mixes with oil on the hot road and makes it slippery: watch your speed and keep your distance.</li></ul>','<h3>Heat and sunshine</h3><ul><li>Do not look straight into the sun. Good sunglasses cut the glare and keep your eyes working longer.</li><li>On long trips take plenty of breaks and drinks. If you feel sleepy, stop and rest somewhere safe.</li><li>Never rest on the hard shoulder of a motorway: use a service area.</li><li>Avoid a heavy meal before a long drive; it makes you drowsy. Have a light meal or snacks, or rest first.</li><li>While driving avoid smoking, eating, driving when sleepy and looking into the sun. Smoke leaves a film on the glass that causes glare, and dropped ash distracts you.</li></ul>'],
+ quiz:[['Tyre pressure should be checked…',['Before the trip, while the tyres are cold','After a long drive, while hot','Only once a year'],0],['You feel sleepy on the motorway. You…',['Stop and rest at a service area','Rest on the hard shoulder','Open the window and keep going for hours'],0],['Before a long drive you should…',['Have a light meal or snacks','Eat a large heavy meal','Skip all drinks'],0]],
+ build(){const R=hway(30,-1550,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-60,{w:1.6,text:'120'});
+  board('SHOWER · SLIPPERY ROAD',R.x1+R.sh+2.6,-520,'#ffd60a','#111',3.6);sign('warn',R.x1+R.sh+1.3,-500,{w:1.4});road(R.x0,R.x1,-560,-860,.013,0x2f3236);
+  board('SERVICE AREA 1 km',R.x1+R.sh+2.6,-300,'#0a7a3d','#fff',3.2);board('SERVICE AREA',R.x1+R.sh+2.6,-1180,'#0a7a3d','#fff',2.8);road(R.x1+R.sh,R.x1+16,-1250,-1400,.013);sign('park',R.x1+17,-1240,{w:1.3});
+  for(let i=0;i<3;i++)box(10,4,8,0xe9dcc4,R.x1+24,2,-1280-i*40);
+  this.C=[car0(0x264653,R.lc(1),-640,-1,{sp:21,vt:21}),car0(0x2a9d8f,R.lc(0),200,-1,{sp:34,vt:34})];this.T=LT(R.div,{});this.go=0;this.o=0;this.bad=0;this.rest=0;scene.background=new THREE.Color(0xe8ecd8)},
+ step(dt){const R=this.R,f=front(),tg=S.tog||{};flow(this.C,dt);
+  if(!this.go){if(S.v>1){const m=[['tyr','tyre pressure (cold)'],['wsh','washer fluid'],['wip','wipers']].filter(q=>!tg[q[0]]).map(q=>q[1]);if(m.length)return'Before you set off in the heat, check: '+m.join(', ')+'.';}if(tg.tyr&&tg.wsh&&tg.wip)this.go=1;else{say('Tyres, washer and wipers first');return}}
+  if(!tg.sun){if(S.z<-140)return'Driving into the sun: put on sunglasses to cut the glare (SUNGLASSES button).';say('Low sun ahead: put on sunglasses')}
+  const zf=f+40;if(zf<-560&&zf>-860){this.o=S.v>82?this.o+dt:0;if(this.o>1)return'The first shower makes the hot road slippery. Slow to 80 km/h or less.';
+   const a=aheadOf(this.C);if(a&&S.v>30){const t=a.gap/(S.v/3.6);this.bad=t<3?this.bad+dt:0;if(this.bad>1.5)return'Slippery road: keep at least 3 seconds from the car ahead.';say('Slippery: 80 km/h, gap '+t.toFixed(1)+' s')}}
+  const inSvc=S.x>R.x1+R.sh-.2&&S.z<-1252&&S.z>-1398;this.H.shOK=this.H.edgeOK=S.z<-1235&&S.z>-1400;
+  if(f<-950&&!inSvc)say('You feel sleepy: rest at the service area');
+  if(S.v<3&&S.x>R.x1+.3&&!inSvc&&S.z<-60)return'Never stop on the hard shoulder to rest. Use a service area.';
+  if(inSvc&&S.v<.5){this.rest+=dt;say('Resting… '+Math.max(0,3-this.rest).toFixed(1)+' s');if(this.rest>3)return true}
+  if(S.x>R.x1+15.4)return'You left the service area.';if(S.z<-1405&&S.x>R.x1+R.sh-.5)return'Stay inside the service area.';
+  if(S.z<-1420)return'You felt sleepy: you should have stopped at the service area.';
+  for(const v of this.C)if(vhit(v))return'Collision. Keep your distance.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;return hwStep(this.H,dt)}},
+{t:'Driving in the dark',les:4,bare:1,nb:1,beams:1,limit:100,
+ d:'Night on an unlit two-way road. Switch on your headlights (L). Keep to 70 km/h so you can stop within the reach of your lights. With no oncoming traffic keep closer to the centre line; when a car comes, move halfway between the centre and edge lines. Expect people and cyclists without lights.',
+ learn:['<h3>Driving in the dark</h3><ul><li>Visibility is limited, so you need more concentration and alertness.</li><li>You cannot see as far as in daylight and get less information. Speed and distance are easy to misjudge.</li><li>Give your eyes a minute or two to adjust when you leave a brightly lit place.</li><li>If you cannot stop within the reach of your lights, you are going too fast.</li></ul>','<h3>Your position at night</h3><ul><li>Drive closer to the centre line.</li><li>When you meet an oncoming vehicle, drive halfway between the centre line and the edge line.</li><li>Do not drive on the hard shoulder.</li><li>Always expect pedestrians, cyclists, children and other unprotected road users. Oncoming headlights may dazzle you.</li></ul>'],
+ quiz:[['At night your speed is too high if…',['You cannot stop within the reach of your lights','You are below the limit','Your lights are on'],0],['With no oncoming traffic at night you drive…',['Closer to the centre line','On the hard shoulder','Over the centre line'],0],['When an oncoming car comes at night you move…',['Halfway between the centre line and the edge line','Onto the hard shoulder','Onto the centre line'],0]],
+ build(){twoZ(30,-1650);desert(30,-1650,8);sandTo(-1650);nightOn();sign('speed',4.8,-30,{w:1.5,text:'100'});
+  this.O=[-420,-980,-1400].map((z,i)=>nCar(car0([0x8844cc,0x2a9d8f,0xe9c46a][i],-1.75,z,1,{sp:22,vt:22})));
+  this.P=person(3.1,-650,0x222222);this.Bk=bike(2.9,-1100);this.pT=0;this.cT=0;this.o=0},
+ step(dt){flow(this.O,dt);const f=front();this.P.position.z-=.9*dt;this.Bk.position.z-=4*dt;
+  if(S.v>1&&!lightsOn())return'Switch on your headlights (L) before you drive in the dark.';
+  this.o=S.v>72?this.o+dt:0;if(this.o>1)return'At night you must be able to stop within the reach of your lights. Slow down (70 km/h here).';
+  const near=oncAhead(this.O,90),far=oncAhead(this.O,220);
+  if(near&&S.x<1.25){this.pT+=dt;if(this.pT>1)return'When you meet an oncoming car, move halfway between the centre line and the edge line.'}else this.pT=0;
+  if(!far&&S.x>2.45&&S.z<-40){this.cT+=dt;if(this.cT>4)return'At night with no oncoming traffic, drive closer to the centre line.';if(this.cT>2)say('Move closer to the centre line')}else this.cT=0;
+  for(const q of[this.P,this.Bk]){if(phit(q,.3))return'You hit someone you could not see. At night always expect pedestrians and cyclists.';if(Math.abs(q.position.z-S.z)<3&&Math.abs(q.position.x-S.x)<1.8)return'Give pedestrians and cyclists plenty of room when you pass.';if(q.position.z<S.z&&S.z-q.position.z<60)say('Someone on the road edge ahead!')}
+  for(const v of this.O)if(vhit(v))return'Collision with an oncoming car.';
+  if(S.x>3.5)return'Do not drive on the hard shoulder.';if(S.x<.3)return'Keep to the right of the centre line.';
+  if(S.z<-1600)return true}},
+{t:'Headlights: meeting oncoming cars',les:4,sec:'L4.B · Lights, fog and wind',bare:1,nb:1,beams:1,limit:100,acts:[['fb','FULL BEAM']],
+ d:'It is getting dark: switch on your lights early (L). On the dark road use full beam. As soon as an oncoming car\'s lights meet yours, dip to low beam so you do not dazzle the driver. Once it has passed, switch back to full beam.',
+ learn:['<h3>Vehicle lights</h3><ul><li>Lights are your most important way to inform and communicate with other road users.</li><li>Switch on before dusk; don\'t be afraid to be first. It is better to see and be seen. At dawn keep them on until you are sure it is safe without them.</li><li>Keep your lights clean, unbroken, working and correctly adjusted. Even a small scratch scatters the beam. Low beam points slightly down and to the right; full beam shines straight ahead.</li></ul>','<h3>Meeting oncoming vehicles</h3><ul><li>On a dark two-way road both drivers use full beam. When your lights meet the oncoming car\'s, dip to low beam so you do not dazzle each other.</li><li>Once your lights can no longer dazzle the other driver, switch back to full beam to see clearly.</li><li>Before a right-hand bend dip earlier: your lights cut straight across oncoming drivers\' eyes. In a sharp left-hand bend you may not need to dip at all.</li></ul>'],
+ quiz:[['When should you switch on your lights in the evening?',['Before dusk, even if you are the first','Only when it is completely dark','Only on motorways'],0],['An oncoming car\'s lights meet yours on a dark road. You…',['Dip to low beam','Keep full beam on','Switch off all lights'],0],['Before a right-hand bend at night you should…',['Dip your headlights earlier','Switch to full beam','Switch on hazards'],0]],
+ build(){twoZ(30,-2150);desert(30,-2150,8);sandTo(-2150);nightOn(0x3a3150,40,320);sign('speed',4.8,-30,{w:1.5,text:'100'});
+  this.O=[-750,-1250,-1340,-2000].map((z,i)=>nCar(car0([0x8844cc,0x2a9d8f,0xe9c46a,0xe76f51][i],-1.75,z,1,{sp:23,vt:23})));this.dz=0;this.fT=0;this.dark=0},
+ step(dt){flow(this.O,dt);const tg=S.tog||{};
+  if(!this.dark&&S.z<-260){this.dark=1;nightOn()}
+  if(S.z<-90&&!lightsOn())return'Switch on your lights before dusk (L). It is better to see and be seen.';
+  const near=oncAhead(this.O,230);
+  if(near&&tg.fb){this.dz+=dt;if(this.dz>1.3)return'Dip your lights to low beam: your full beam is dazzling the oncoming driver.';say('Oncoming car: dip your lights')}else this.dz=0;
+  if(this.dark&&!oncAhead(this.O,420)&&!tg.fb){this.fT+=dt;if(this.fT>6)return'No one is coming: switch back to full beam for a clearer view.';if(this.fT>2.5)say('Road clear: full beam on')}else this.fT=0;
+  for(const v of this.O)if(vhit(v))return'Collision with an oncoming car.';
+  if(S.x>3.5)return'You left the road.';if(S.x<.3)return'Keep to the right of the centre line.';
+  this.o=S.v>102?(this.o||0)+dt:0;if(this.o>1)return'Over the speed limit (100 km/h).';
+  if(S.z<-2100)return true}},
+{t:'Headlights when overtaking at night',les:4,bare:1,nb:1,beams:1,limit:100,acts:[['fb','FULL BEAM']],
+ d:'Follow the slow van on low beam: full beam would dazzle its driver through the mirrors. Overtake when the road is clear (mirrors, signal left, pass, signal right). Once you are past and back in lane, switch to full beam again.',
+ learn:['<h3>Headlights when overtaking</h3><ul><li>The vehicle in front drives on full beam; the vehicle behind keeps low beam, because its lights reflect in the mirrors and dazzle the driver ahead.</li><li>Once you have passed and your lights can no longer blind the overtaken driver, switch back to full beam. The overtaken driver then dips to low beam.</li></ul>'],
+ quiz:[['You are following another car at night. Your lights should be on…',['Low beam','Full beam','Off'],0],['Why dip your lights behind another car?',['Full beam reflects in its mirrors and dazzles the driver','To save fuel','It is required only in the city'],0],['After you have overtaken and are clear ahead, you…',['Switch back to full beam','Keep low beam to the end of the trip','Switch on the hazard lights'],0]],
+ build(){twoZ(30,-2150);desert(30,-2150,8);sandTo(-2150);nightOn();sign('speed',4.8,-30,{w:1.5,text:'100'});
+  this.V=car0(0xf4f4f2,1.75,-90,-1,{sp:15,vt:15,len:6,h:1.1,tall:1});this.O=[-700,-1700,-2600].map((z,i)=>nCar(car0([0x8844cc,0x2a9d8f,0xe9c46a][i],-1.75,z,1,{sp:22,vt:22})));
+  this.N=[this.V].concat(this.O);this.T=OT({van:this.V,onc:this.O});this.dz=0;this.fT=0;this.o=0},
+ step(dt){flow(this.N,dt);const V=this.V,tg=S.tog||{};
+  if(S.v>1&&!lightsOn())return'Switch on your headlights (L).';
+  const behind=S.x>0&&V.position.z<S.z&&S.z-V.position.z<150,onc=oncAhead(this.O,230);
+  if((behind||onc)&&tg.fb){this.dz+=dt;if(this.dz>1.3)return behind?'Dip your lights when you follow a vehicle: full beam dazzles its driver through the mirrors.':'Dip your lights: your full beam is dazzling the oncoming driver.';say('Dip your lights')}else this.dz=0;
+  const past=this.T.n>0&&S.x>0&&V.position.z>S.z+15;
+  if(past&&!onc&&!tg.fb){this.fT+=dt;if(this.fT>6)return'You are past the van: switch back to full beam.';if(this.fT>2)say('Clear ahead: full beam on')}else this.fT=0;
+  this.o=S.v>102?this.o+dt:0;if(this.o>1)return'Over the speed limit (100 km/h).';
+  const r=otStep(this.T,dt);if(r)return r;
+  for(const v of this.N)if(vhit(v))return'Collision. Overtake only when the road ahead is clear.';
+  if(S.x>3.5||S.x<-3.5)return'You left the road.';
+  if(S.z<-2050)return this.T.n?true:'Overtake the slow van when the road ahead is clear.'}},
+{t:'Lights in town, and parking at night',les:4,nb:1,beams:1,limit:60,acts:[['fb','FULL BEAM'],['park','PARKING LIGHTS']],
+ d:'Night in town. Use dipped headlights: full beam is not allowed where the street lights work. Where the street lights are out, use full beam, but dip for pedestrians. Then park in the bay on the right: headlights off, parking lights on. Keep noise down: no horn.',
+ learn:['<h3>Headlights in built-up areas</h3><ul><li>Always use dipped headlights in built-up areas at night. It helps others see you.</li><li>Where street lighting is good enough, full beam is prohibited.</li><li>Where street lights leave dark patches or do not light the road enough, you may use full beam until you meet oncoming traffic or unprotected road users. Watch out for pedestrians, who are hard to see.</li></ul>','<h3>Parking and emergencies at night</h3><ul><li>Parking: switch off the headlights and switch on the parking lights, so others see the car is not moving.</li><li>Emergency stop: switch on the hazard lights and place a warning triangle at a proper distance. Never stop or park in a bend.</li></ul><h3>Noise at night</h3><ul><li>Keep noise to a minimum: do not rev the engine, close doors quietly, and take care with car alarms. People and children may be asleep.</li><li>To warn someone at night, use the headlight flasher instead of the horn.</li></ul>'],
+ quiz:[['In a built-up area with good street lighting, full beam is…',['Prohibited','Required','Allowed at any time'],0],['You park at night. You switch…',['Headlights off and parking lights on','Headlights on full beam','Hazard lights on'],0],['To warn someone at night you should use…',['The headlight flasher, not the horn','The horn, several times','The hazard lights'],0]],
+ build(){twoZ(30,-760,{gaps:[[-600,-650]]});mkZ(0,-600,-650,'d');mkZ(-3.3,-600,-650,'s');road(3.5,6.3,-600,-650,.012);bayLines(3.5,6.3,-600,-650,6);nightOn(0x0b1020,25,180);sign('speed',4.8,-30,{w:1.5,text:'60'});
+  board('STREET LIGHTS OUT',5.2,-300,'#ffd60a','#111',3);board('STREET LIGHTS ON',5.2,-500,'#ffffff','#111',3);sign('park',7.2,-590,{w:1.2});
+  this.P=person(3.3,-470,0x333333);this.P.rotation.y=Math.PI;this.O=[nCar(car0(0x8844cc,-1.75,-900,1,{sp:12,vt:12}))];this.dz=0;this.used=0;this.pk=0;this.o=0},
+ step(dt){flow(this.O,dt);const tg=S.tog||{},f=front();this.P.position.z+=.8*dt;
+  if(H.on)return'Keep noise down at night. Use the headlight flasher instead of the horn.';
+  const inBay=S.x>3.9&&S.z<-602&&S.z>-648;
+  if(!inBay&&S.v>1&&!lightsOn())return'Use dipped headlights (L) in built-up areas at night.';
+  const dark=f<-300&&f>-500,pedNear=Math.abs(this.P.position.z-S.z)<70&&this.P.position.z<S.z+5,onc=oncAhead(this.O,200);
+  if(tg.fb&&!dark){this.dz+=dt;if(this.dz>1.2)return'Full beam is prohibited where the street lights work. Use dipped headlights.'}
+  else if(tg.fb&&(pedNear||onc)){this.dz+=dt;if(this.dz>1.2)return'Dip your lights: there is a pedestrian (or oncoming car) ahead.'}else this.dz=0;
+  if(dark){if(tg.fb)this.used=1;say(pedNear?'Pedestrian: dip your lights':'Street lights out: full beam')}
+  if(S.z<-505&&!this.used)return'Where the street lights are out, use full beam (until you meet someone) to see the road.';
+  if(phit(this.P))return'You hit a pedestrian.';for(const v of this.O)if(vhit(v))return'Collision.';
+  this.o=S.v>62?this.o+dt:0;if(this.o>1)return'Over the speed limit (60 km/h).';
+  if(f<-560&&!inBay)say('Park in the bay on the right');
+  if(S.x>3.6&&(S.z>-600||S.z<-650))return'You left the road.';if(S.x<.3)return'Keep to the right side of the road.';
+  if(inBay&&S.v<.5){if(!S.low&&!tg.fb&&tg.park){this.pk+=dt;if(this.pk>1.5)return true}else{this.pk=0;say('Headlights off (L), parking lights on')}}
+  if(S.z<-700)return'Park in the bay on the right.'}},
+{t:'Driving in fog',les:4,bare:1,nb:1,beams:1,limit:120,vmax:175,start:{x:9.25,z:8},acts:[['fog','FOG LIGHTS']],
+ d:'Fog ahead. Before you enter it, switch on dipped headlights (L) and fog lights. The smart board lowers the limit to 80. Keep well back (at least 4 seconds), do not use hazard lights and do not overtake.',
+ learn:['<h3>Driving in fog</h3><ul><li>You cannot see clearly, distances are hard to judge and you cannot anticipate well. Early-morning fog is common on major highways, and poor visibility strains the eyes.</li><li>You must be able to stop well within the distance you can see. Overtaking in fog is dangerous.</li></ul>','<h3>Precautions in fog</h3><ul><li>Use dipped headlights with front and rear fog lights. Use the high-intensity rear fog light only when visibility is seriously reduced.</li><li>Keep well back from the vehicle in front. Do not use hazard lights.</li><li>Never park on the road in fog. If you cannot go on, get off the road; do not stop on the hard shoulder.</li><li>In fog, rain or wind the UAE limit is automatically reduced to 80 km/h and shown on smart boards. Follow official weather notices.</li></ul>'],
+ quiz:[['In fog you should use…',['Dipped headlights and fog lights','Full beam','Hazard lights while driving'],0],['In fog, rain or wind the UAE limit is reduced automatically to…',['80 km/h','100 km/h','60 km/h'],0],['Overtaking in fog is…',['Dangerous, so avoid it','Fine if you are quick','Required to escape the fog'],0]],
+ build(){const R=hway(30,-1550,{n:2});this.R=R;const Z=[[200,120],[-240,80]];this.H=HWS(R,{zones:Z,grace:50});sign('speed',R.x1+R.sh+1.3,-60,{w:1.6,text:'120'});
+  gantry({z:-210,msg:['FOG','MAX 80']});const g=scene.children[scene.children.length-1];g.position.set((R.x0+R.x1)/2,0,-210);
+  this.C=[car0(0x264653,R.lc(1),-420,-1,{sp:20,vt:20})];this.T=LT(R.div,{onChange:(k,dir)=>dir=='l'&&front()<-250&&front()>-1350?'Overtaking in fog is dangerous. Stay in your lane and keep well back.':null});this.fog=0;this.bad=0},
+ step(dt){const R=this.R,f=front(),tg=S.tog||{};flow(this.C,dt);
+  const inF=f<-250&&f>-1350;if(inF!==!!this.fog){this.fog=inF?1:0;if(inF){scene.background=new THREE.Color(0xb9bec4);scene.fog=new THREE.Fog(0xb9bec4,4,70)}else{scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620)}}
+  if(f<-150&&f>-250)say('Fog ahead: dipped headlights and fog lights');
+  if(inF){if(!S.low)return'In fog use dipped headlights (L).';if(!tg.fog)return'In fog switch on your fog lights.';if(S.hz)return'Do not use hazard lights while driving in fog.';
+   const a=aheadOf(this.C);if(a&&S.v>20){const t=a.gap/(S.v/3.6);this.bad=t<4?this.bad+dt:0;if(this.bad>1.5)return'Keep well back in fog: at least 4 seconds from the vehicle ahead.';say('Fog: gap '+t.toFixed(1)+' s')}}
+  for(const v of this.C)if(vhit(v))return'Collision. In fog keep well back.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1480)return true}},
+{t:'Driving in high wind',les:4,bare:1,nb:1,limit:120,vmax:175,start:{x:9.25,z:8},
+ d:'Strong crosswinds and blowing sand. Keep to 80 km/h and steer against the gusts to stay in your lane. Overtake the truck without staying alongside it, and give the wobbling motorcyclist plenty of room.',
+ learn:['<h3>High wind</h3><ul><li>Wind can make vehicles unstable and even lift some off the road. It can blow cyclists and motorcyclists sideways.</li><li>In the desert it raises sandstorms that hide the road.</li><li>High-sided vehicles with large surfaces and low weight are worst affected, especially on exposed motorway stretches. The effect ranges from a pull on the wheel to the whole vehicle wobbling into another lane.</li></ul>','<h3>Staying safe</h3><ul><li>In gusts, watch for cyclists and motorcyclists being blown into your path; leave extra room when overtaking.</li><li>Do not stay alongside or close to large vans and trucks longer than necessary: a gust could topple them onto you.</li></ul>'],
+ quiz:[['In strong crosswinds, which vehicles are most affected?',['High-sided vehicles with large surfaces and low weight','Small low sports cars','Parked cars'],0],['Overtaking a motorcyclist in gusty wind you…',['Leave extra room','Pass as close as possible','Sound the horn'],0],['Next to a large truck in high wind you…',['Do not stay alongside it longer than necessary','Stay alongside it for shelter','Follow very close behind'],0]],
+ build(){const R=hway(30,-1700,{n:2});this.R=R;const Z=[[200,120],[-180,80]];this.H=HWS(R,{zones:Z,grace:50});limSigns(R,Z);board('HIGH WIND · SAND',R.x1+R.sh+2.6,-150,'#ffd60a','#111',3.2);
+  this.Tk=car0(0xd9d9d9,R.lc(1),-380,-1,{sp:17,vt:17,len:11,h:1.4,tall:1});this.M=moto(R.lc(1),-1050,0x1d4ed8);this.M.len=2;this.M.wid=.8;this.mz=-1050;
+  this.C=[this.Tk];this.T=LT(R.div,{});this.al=0;this.sand=null},
+ step(dt){const R=this.R,f=front();flow(this.C,dt,{extra:[this.M]});
+  const inW=f<-180&&f>-1600;if(inW&&!this.sand){this.sand=precip(900,0xd8b98a,.12,.55);scene.background=new THREE.Color(0xd9c49c);scene.fog=new THREE.Fog(0xd9c49c,30,240)}
+  if(this.sand){precipStep(this.sand,dt,1.5,-9);if(S.v>5)S.x+=(.75*Math.sin(S.t*.8)+.45*Math.sin(S.t*2.3))*dt}
+  const M=this.M;this.mz-=16*dt;M.position.z=this.mz;M.position.x=R.lc(1)+.55*Math.sin(S.t*1.7);M.rotation.z=.12*Math.cos(S.t*1.7);
+  if(Math.abs(M.position.z-S.z)<4&&Math.abs(M.position.x-S.x)<2.9)return'Give extra room: in gusts a motorcyclist can be blown into your path.';if(vhit(M))return'You hit the motorcyclist.';
+  const Tk=this.Tk,dz=Math.abs(Tk.position.z-S.z);if(dz<9&&Math.abs(Tk.position.x-S.x)>2){this.al+=dt;if(this.al>4)return'Do not stay alongside a large vehicle in high wind. Pass it without delay.'}else this.al=0;
+  if(inW)say('Crosswind: steer against the gusts');
+  for(const v of this.C)if(vhit(v))return'Collision.';
+  const r=ltStep(this.T,dt,this.C.concat([M]));if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1650)return true}},
+{t:'Driving in light rain',les:4,sec:'L4.C · Rain, skids, ABS and floods',bare:1,nb:1,limit:100,start:{x:9.25,z:8},acts:[['wip','WIPERS']],
+ d:'Light rain starts. Switch on the wipers. Light rain makes dusty roads very slippery: drive slower than normal (80 km/h or less) and keep at least 4 seconds from the car ahead.',
+ learn:['<h3>Light rain</h3><ul><li>Light rain turns dirty roads into slippery skid pans with little grip.</li><li>Drive slower than normal and keep further back from the vehicle ahead.</li><li>The less grip your tyres have, the longer you need to brake, so leave more stopping room.</li></ul>','<h3>Heavy rain</h3><ul><li>Heavy rain washes the slippery film away, but spray from vehicles ahead can blind you even with the wipers at full speed.</li><li>Spray carries oil and grease that smear the windscreen. Washer fluid helps dissolve the smears.</li></ul>'],
+ quiz:[['Light rain on a dusty road makes it…',['Very slippery','Grippier than normal','Unchanged'],0],['In light rain you should…',['Drive slower and keep further back','Keep your normal speed and gap','Use hazard lights and speed up'],0],['Less tyre grip means…',['Longer braking distance','Shorter braking distance','No change'],0]],
+ build(){const R=hway(30,-1500,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'100'});
+  this.C=[car0(0x264653,R.lc(1),-260,-1,{sp:21,vt:21})];this.T=LT(R.div,{});this.rain=null;this.o=0;this.bad=0},
+ step(dt){const R=this.R,f=front(),tg=S.tog||{};flow(this.C,dt);
+  if(!this.rain&&f<-120){this.rain=precip(1400);scene.background=new THREE.Color(0xa9b2bb);scene.fog=new THREE.Fog(0xa9b2bb,40,300)}
+  if(this.rain){precipStep(this.rain,dt,14);if(!tg.wip){if(f<-170)return'Switch on the wipers in the rain.';say('Rain: wipers on')}
+   this.o=S.v>82?this.o+dt:0;if(this.o>1)return'Light rain makes the road slippery. Drive slower than normal (80 km/h or less).';
+   const a=aheadOf(this.C);if(a&&S.v>20){const t=a.gap/(S.v/3.6);this.bad=t<4&&f<-200?this.bad+dt:0;if(this.bad>1.5)return'Keep further back in the rain: at least 4 seconds.';say('Rain: gap '+t.toFixed(1)+' s')}}
+  for(const v of this.C)if(vhit(v))return'Collision.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1430)return true}},
+{t:'Heavy rain and aquaplaning',les:4,bare:1,nb:1,limit:80,start:{x:9.25,z:8},acts:[['wip','WIPERS'],['fog','FOG LIGHTS']],
+ d:'Heavy rain, limit 80. Wipers on; fog lights help; never use hazard lights. There is deep water ahead. If the steering suddenly feels light you are aquaplaning: ease off the accelerator, and do not brake or steer until the tyres grip again.',
+ learn:['<h3>Aquaplaning</h3><ul><li>Aquaplaning (hydroplaning) is when the tyres ride on a film of water: you cannot steer or brake.</li><li>Causes: high speed, worn tread and very broad tyres. Even good tyres aquaplane at high speed, and more water means more risk. At 80 km/h tyres must clear up to 25 litres of water per second.</li><li>A sign of aquaplaning is steering that suddenly feels very light. Ease off the accelerator. Never brake or change direction.</li></ul>','<h3>Precautions in rain</h3><ul><li>Check tyre tread, wipers and washer fluid.</li><li>In heavy rain you may use fog lights.</li><li>Do not use hazard lights as an excuse to speed, and do not speed: it causes aquaplaning.</li></ul>'],
+ quiz:[['A sign of aquaplaning is…',['The steering suddenly feels very light','The engine gets louder','The brakes feel harder'],0],['When aquaplaning you…',['Ease off the accelerator, no braking or steering','Brake hard','Steer sharply to the side'],0],['Aquaplaning is more likely with…',['High speed and worn tyres','Low speed','New tyres at walking pace'],0]],
+ build(){const R=hway(30,-1500,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'80'});scene.background=new THREE.Color(0x7d8790);scene.fog=new THREE.Fog(0x7d8790,15,150);
+  this.rain=precip(2200,0x9fb0c0,.09,.8);water(R.x0,R.x1,-700,-730);board('STANDING WATER',R.x1+R.sh+2.6,-560,'#ffd60a','#111',3);this.C=[car0(0x2a9d8f,R.lc(0),150,-1,{sp:24,vt:24})];this.T=LT(R.div,{});this.aq=0},
+ step(dt){const R=this.R,tg=S.tog||{};flow(this.C,dt);precipStep(this.rain,dt,20);
+  if(!tg.wip){if(S.z<-50)return'Switch on the wipers in heavy rain.';say('Heavy rain: wipers on')}
+  if(S.hz)return'Do not use hazard lights while driving in rain.';
+  const onW=S.z<-697&&S.z>-733&&S.x>R.x0&&S.x<R.x1;
+  if(!this.aq&&onW&&S.v>45){this.aq=1;this.at=0;this.h0=S.h;note('The steering suddenly feels light: AQUAPLANING')}
+  if(this.aq==1){this.at+=dt;S.h=this.h0;say('AQUAPLANING: ease off the gas, no brake, no steering');
+   if(keys.down)return'Never brake when aquaplaning: you have no control over braking or steering.';if(Math.abs(lastSt)>.35)return'Do not try to change direction when aquaplaning. Hold the wheel straight.';
+   if(this.at>.5&&keys.up)return'Ease off the accelerator when aquaplaning.';if(this.at>1.4){this.aq=2;note('Grip is back.')}}
+  for(const v of this.C)if(vhit(v))return'Collision.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1430)return true}},
+{t:'Skids and ABS',les:4,bare:1,nb:1,limit:80,start:{x:9.25,z:8},
+ d:'Wet road, 80 km/h. A load falls into your lane: press the brake firmly and keep it pressed (ABS stops the wheels locking) while you steer into the free left lane. Later, on an oil patch, the back slides right: release the pedals and steer right, but do not oversteer.',
+ learn:['<h3>Causes of skids</h3><ul><li>The driver, the vehicle and the road all play a part.</li><li>Skids happen when the clutch is engaged or released suddenly, the brakes are applied too hard, the car accelerates too quickly, or the wheel is turned too sharply.</li><li>Hard braking at high speed locks the wheels. Worn or bald tyres and slippery roads also cause skids.</li></ul>','<h3>In a skid</h3><ol><li>Release the brake fully.</li><li>Release the accelerator.</li><li>Steer in the same direction as the skid.</li><li>Do not oversteer, or the car skids the other way.</li></ol><p>Let the tyres roll so they regain grip.</p><h3>ABS</h3><ul><li>The anti-lock braking system stops the wheels locking and lets you keep steering while braking firmly. Drivers once pumped the brake; with ABS, just press firmly.</li></ul>'],
+ quiz:[['With ABS in an emergency you…',['Press the brake firmly and steer','Pump the brake pedal','Pull the parking brake'],0],['ABS helps you to…',['Keep steering while braking firmly','Accelerate faster','Never skid in any situation'],0],['Correcting a skid, oversteering will…',['Cause a skid in the opposite direction','Stop the skid faster','Lock the brakes'],0]],
+ build(){const R=hway(30,-1400,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'80'});scene.background=new THREE.Color(0x9aa3ad);scene.fog=new THREE.Fog(0x9aa3ad,40,320);
+  this.Tk=car0(0xb5651d,R.lc(1),-140,-1,{sp:23,vt:23,len:9,h:1.2,tall:1});this.Tk.endZ=-1500;this.L=[];this.ls=0;this.np=0;this.pd=false;this.sk=0;
+  for(let i=0;i<3;i++)flat(2.4,1.4,0x1c1c22,R.lc(1)+(i-1)*.8,-1000-i*3,.02)},
+ step(dt){const R=this.R,Tk=this.Tk;flow([Tk],dt,{player:false});
+  if(!this.ls&&S.z<-420&&S.v>50){this.ls=1;const z=Math.min(S.z-42,Tk.position.z+8);for(let i=0;i<3;i++)this.L.push(box(1.1,1,1.1,0xc8a26b,R.lc(1)+(i-1)*.9,.5,z-i*1.4));this.lz=z;note('A load fell off the truck!')}
+  if(this.ls==1){const pass=S.z<this.lz-6;if(keys.down&&!this.pd)this.np++;this.pd=keys.down;
+   if(this.np>1&&S.v>35&&!pass)return'With ABS, press the brake firmly and keep it pressed. Do not pump it.';
+   for(const b of this.L)if(Math.abs(b.position.x-S.x)<1.5&&Math.abs(b.position.z-S.z)<2.8)return'You hit the fallen load. Brake firmly and steer around it: ABS lets you steer while braking.';
+   say('Brake firmly and steer left!');if(pass){this.ls=2;note('Well avoided. Move back right when safe.')}}
+  if(!this.sk&&S.z<-997&&S.z>-1010&&Math.abs(S.x-R.lc(1))<2.2&&S.v>15){this.sk=1;this.st=0;this.cor=0;this.ov=0;note('Oil! The back of the car slides RIGHT')}
+  else if(!this.sk&&S.z<-1010)this.sk=3;
+  if(this.sk==1){this.st+=dt;S.h+=.55*dt;say('SKID: release the pedals, steer RIGHT gently');
+   if(this.st>.25&&keys.down)return'In a skid, release the brake fully.';if(this.st>.25&&keys.up)return'In a skid, release the accelerator.';
+   if(lastSt>.15)return'Wrong way: the back slid right, so steer right, in the direction of the skid.';
+   if(lastSt<-.85){this.ov+=dt;if(this.ov>.3)return'Do not oversteer: it starts a skid in the opposite direction.'}else this.ov=0;
+   if(lastSt<-.15)this.cor+=dt;if(this.cor>.6){this.sk=2;note('Skid corrected.')}else if(this.st>1.8)return'Steer into the skid quickly, and gently.'}
+  if(vhit(Tk))return'Collision with the truck.';
+  if(S.x<R.x0+.6)return'You drove onto the central median.';if(S.x>R.x1+R.sh-.55)return'You left the road.';
+  this.o=S.v>82?(this.o||0)+dt:0;if(this.o>1)return'Over the speed limit (80 km/h).';
+  if(S.z<-1350)return true}},
+{t:'Dealing with floods',les:4,bare:1,nb:1,limit:60,
+ d:'The road ahead is flooded. Stop before the water and assess its depth. Drive through as slowly as possible (10 km/h or less) along the crown in the middle of the road, where the water is shallowest. Afterwards, test your brakes before you speed up.',
+ learn:['<h3>Floods</h3><ul><li>Stop and assess how deep the water is. If it looks too deep for your car, turn back and find another road. Taking longer is better than being stranded.</li><li>If it is shallow and you drive through, go as slowly as possible in first gear at a steady speed, and keep to the shallowest part: the crown in the middle of the road. Water is usually deepest near the edge.</li><li>When you are through, test your brakes. If they do not work properly, dry them by pressing the brake repeatedly while driving slowly. Do not drive at normal speed until they work normally.</li></ul>'],
+ quiz:[['When you reach a flooded road you first…',['Stop and assess how deep the water is','Drive through fast to get across','Sound the horn'],0],['The water on a road is usually shallowest…',['At the crown, in the middle','Near the edge','Next to the kerb'],0],['After driving through water you…',['Test your brakes','Speed up straight away','Switch off the engine'],0]],
+ build(){twoZ(30,-950);desert(30,-950,8);sign('speed',4.8,-30,{w:1.5,text:'60'});board('FLOODED ROAD',5.2,-380,'#ffd60a','#111',3);sign('warn',4.8,-360,{w:1.4});
+  water(-3.6,3.6,-500,-570);water(-6,-3.6,-505,-565);water(3.6,6,-505,-565);this.ast=0;this.asd=0;this.tb=0;this.bd=false;this.done=0},
+ step(dt){const f=front();
+  if(!this.asd){if(f<-440&&f>-500&&S.v<.5){this.ast+=dt;say('Assessing the depth… '+Math.max(0,2-this.ast).toFixed(1)+' s');if(this.ast>2){this.asd=1;note('Shallow enough. Go slowly along the middle of the road.')}}else if(f<-420)say('Stop before the water and assess it');
+   if(f<-494)return'Stop and assess how deep the water is before you drive in.'}
+  const inW=S.z<-497&&S.z>-573;
+  if(inW){if(S.v>11)return'Drive through the water as slowly as possible (first gear).';if(Math.abs(S.x)>1.3)return'Keep to the crown in the middle of the road, where the water is shallowest.';say('Slowly, along the middle')}
+  if(S.z<-573&&!this.done){if(keys.down&&!this.bd&&S.v>2)this.tb++;this.bd=keys.down;if(this.tb>=2){this.done=1;note('Brakes tested: they work.')}else say('Test your brakes: press the brake a few times');if(S.v>40)return'Test your brakes after the flood before you drive at normal speed.'}
+  if(!inW&&S.z>-440&&S.x<.3)return'Keep to the right side of the road.';if(!inW&&S.z<-650&&S.x<.3)return'Move back to the right side of the road.';if(Math.abs(S.x)>3.5)return'You left the road.';
+  this.o=S.v>62?(this.o||0)+dt:0;if(this.o>1)return'Over the speed limit (60 km/h).';
+  if(S.z<-900)return this.done?true:'Test your brakes after the flood.'}},
+
 ];
 function askSign(sc,s){const names=sc.G;modal('<h2>Sign ahead. Which group is it?</h2>');const c=document.createElement('canvas');drawSign(c,s.k,s.k=='dir'?'ABU DHABI':'');c.style.width=(s.k=='dir'||s.k=='temp'?200:130)+'px';$('box').appendChild(c);
  if(s.a==4){const c2=document.createElement('canvas');drawSign(c2,'plate','500 m');c2.style.width='110px';c2.style.display='block';$('box').appendChild(c2);const n=document.createElement('p');n.textContent='Which group is the small plate under the triangle?';$('box').appendChild(n)}
@@ -1759,10 +1970,10 @@ function load(i){li=i;L=LESSONS[i];disposeScene(scene);try{R.renderLists.dispose
 function modal(html){running=false;$('box').innerHTML=html;$('modal').style.display='flex';$('box').scrollTop=0}
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls===undefined?'go':cls;b.onclick=()=>{b.blur();fn()};$('box').appendChild(b);return b}
 function start(){$('modal').style.display='none';running=true;CAM.init=false}
-const APPV='2026.12.19-6';$('ver').textContent='v'+APPV;let menuL=1;
+const APPV='2026.12.19-7';$('ver').textContent='v'+APPV;let menuL=1;
 function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The three mirrors show what is behind you. Tap any mirror to check your mirrors and blind spot before you change lanes, overtake or pull out. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · G read the speedometer (when covered) · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material. <span style="opacity:.6">Version '+APPV+'</span></p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
  const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
- for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city'],[3,'Lesson 3 · Driving outside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
+ for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city'],[3,'Lesson 3 · Driving outside the city'],[4,'Lesson 4 · Difficult conditions']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
  sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(()=>menu(menuL),1300)});
  sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{try{localStorage.setItem('uaegq',GQ?0:1);sessionStorage.setItem('uaeMenu',menuL)}catch(e){}location.reload()});
  sb('Mirrors: '+(MIRON?'shown':'hidden'),()=>{MIRON=MIRON?0:1;try{localStorage.setItem('uaemir',MIRON)}catch(e){}APP.classList.toggle('mirs',!!MIRON);menu(menuL)});
@@ -1846,7 +2057,7 @@ function draw(dtIn){const now=performance.now();let dt=dtIn!==undefined?dtIn:1/3
  const brake=keys.down&&S.v>.2;for(const m of car.brk)m.material.color.setHex(brake||S.pb?0xff2020:0x7a1010);for(const m of car.revl)m.material.color.setHex(S.gear=='R'?0xf4f6ff:0x3a3a3a);
  if(running&&S.gear=='R'){beepT-=dt;if(beepT<=0){beepT=.6;beep()}}mirT=Math.max(0,mirT-dt);
  const bg=scene.background,night=bg!==BG0&&bg&&bg.isColor&&bg.r+bg.g+bg.b<.45,fogd=!night&&scene.fog&&scene.fog.far<200;
- for(const m of car.head)m.material.color.setHex(S.low||night?0xfff7d6:0xdfe5ea);car.spot.intensity=night?2.4:0;
+ for(const m of car.head)m.material.color.setHex(S.low||night?0xfff7d6:0xdfe5ea);car.spot.intensity=night?(L.beams?((S.tog||{}).fb?3.6:S.low?2.2:0):2.4):0;car.spot.distance=L.beams&&(S.tog||{}).fb?170:70;car.spot.angle=L.beams&&(S.tog||{}).fb?.5:.62;
  SKY.visible=bg===BG0;HEMI.intensity=night?.2:fogd?.86:.62;SUN.intensity=night?.1:fogd?.22:.8;EM().lamp.emissive.setHex(night?0xffe2a0:0);
  for(const v of VEH){if(v===car)continue;const d=Math.hypot(v.position.x-v.px,v.position.z-v.pz);if(d>0){const f=-(v.position.x-v.px)*Math.sin(v.rotation.y)-(v.position.z-v.pz)*Math.cos(v.rotation.y);v.spin+=(d<5?(f>=0?d:-d):0)/.4;v.px=v.position.x;v.pz=v.position.z;for(const w of v.wheels)w.t.rotation.x=-v.spin}
   if(L.hz){v.position.y=gyAt(v.position.z);v.rotation.x=Math.atan(slopeAt(v.position.z,v.rotation.y))}

@@ -1,6 +1,6 @@
-# UAE Traffic · L1, L2 and L3 driving practice in 3D
+# UAE Traffic · L1 to L4 driving practice in 3D
 
-A landscape 3D driving game for practising lessons L1 to L3 of a UAE light-vehicle theory course: traffic rules, signs and signals (L1), driving inside the city (L2), and driving outside the city (L3).
+A landscape 3D driving game for practising lessons L1 to L4 of a UAE light-vehicle theory course: traffic rules, signs and signals (L1), driving inside the city (L2), driving outside the city (L3), and driving under difficult conditions (L4).
 
 **Play it:** https://aadarshvelu.github.io/uae-traffic/
 
@@ -10,7 +10,7 @@ A landscape 3D driving game for practising lessons L1 to L3 of a UAE light-vehic
 
 ## What's inside
 
-Fifty-seven short drives: 22 for L1, 21 for L2 and 14 for L3, each lesson on its own tab in the menu. Each drive opens with a rule card, then you drive the scene. Break a rule and the drive stops and tells you why. Finish it cleanly and a quiz follows. Progress is saved in your browser.
+Sixty-eight short drives: 22 for L1, 21 for L2, 14 for L3 and 11 for L4, each lesson on its own tab in the menu. Each drive opens with a rule card, then you drive the scene. Break a rule and the drive stops and tells you why. Finish it cleanly and a quiz follows. Progress is saved in your browser.
 
 ### Lesson 1 · Rules, signs and signals
 
@@ -30,6 +30,12 @@ Fifty-seven short drives: 22 for L1, 21 for L2 and 14 for L3, each lesson on its
 - **L3.B · Tunnel vision, bends, distance and lane changes** (drives 5–9): scanning against tunnel vision, speed and position in bends, the three-second rule, changing lanes at road works, and overtaking on the highway (left side only).
 - **L3.C · Overtaking, lay-bys, motorways and off-road** (drives 10–14): judging the meeting point behind a heavy vehicle, using a lay-by, joining a motorway, lane discipline, leaving a motorway and correcting a skid, and dirt roads with 4WD.
 
+### Lesson 4 · Driving under difficult conditions
+
+- **L4.A · Heat, sun and driving in the dark** (drives 1–2): checks before a hot-weather trip, sunglasses, a slippery first shower, resting at a service area, and speed and position on an unlit road.
+- **L4.B · Lights, fog and wind** (drives 3–7): dipping for oncoming cars, headlights when overtaking, lights in town and parking at night, fog lights and distance in fog, and crosswinds near trucks and motorcyclists.
+- **L4.C · Rain, skids, ABS and floods** (drives 8–11): light rain, aquaplaning in heavy rain, braking with ABS and correcting a skid, and driving through a flood.
+
 ## Controls
 
 | Action | Phone (hold it sideways) | Keyboard |
@@ -44,7 +50,7 @@ Fifty-seven short drives: 22 for L1, 21 for L2 and 14 for L3, each lesson on its
 | Reverse gear (some drives) | D/R lever on the right | R |
 | Parking brake, engine off, lock (parking drives) | Buttons on the right | P (parking brake) |
 | Read a covered speedometer (speed blindness drive) | Tap the speedometer | G |
-| POWER checks, 4WD (some L3 drives) | Buttons on the right | |
+| POWER checks, 4WD, full beam, fog lights, wipers and other L3/L4 controls | Buttons on the right | |
 
 The mirrors are on by default; you can hide them in the menu if the game runs slowly. On iPhone, tilt steering asks for motion permission first. The target button recentres the tilt and the arrows button reverses it. If the game runs slowly, set Graphics to "fast" in the menu.
 
@@ -54,4 +60,4 @@ Everything is in `index.html`. Open it in a browser. Three.js r128 loads from cd
 
 ## Disclaimer
 
-Unofficial practice tool based on L1 to L3 course notes. It is not official Emirates Driving Company (EDC) material and does not replace your driving school's lessons or the official rules.
+Unofficial practice tool based on L1 to L4 course notes. It is not official Emirates Driving Company (EDC) material and does not replace your driving school's lessons or the official rules.
