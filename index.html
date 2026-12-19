@@ -69,7 +69,7 @@ svg{display:block}
 #gD.on{color:#fff;text-shadow:0 0 calc(var(--u)*1.2) rgba(110,190,255,.9)}
 #gR.on{color:#ff6b6b;text-shadow:0 0 calc(var(--u)*1.2) rgba(255,90,90,.9)}
 #qs{position:absolute;right:calc(var(--u)*2.8);bottom:calc(var(--u)*27);display:flex;gap:calc(var(--u)*1.6)}
-.qb{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);border-radius:50%;background:rgba(14,19,27,.85);border:1px solid rgba(255,255,255,.25);color:#2a5a3a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.45);touch-action:manipulation}
+.qb{width:calc(var(--u)*9.5);height:calc(var(--u)*9.5);border-radius:50%;background:rgba(14,19,27,.85);border:1px solid rgba(255,255,255,.25);color:#2a5a3a;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.45);touch-action:none;-webkit-touch-callout:none;user-select:none}
 .qb svg{width:62%;height:62%}.qb.hz{color:#7a2a2a}.qb.sel{color:#33ec80;border-color:#33ec80}.qb.hz.sel{color:#ff4d4d;border-color:#ff4d4d}.qb.on{background:rgba(51,236,128,.25)}.qb.hz.on{background:rgba(255,77,77,.25)}
 #acts{position:absolute;right:calc(var(--u)*3.2);bottom:calc(var(--u)*40);display:none;flex-direction:column;gap:calc(var(--u)*1.3);align-items:stretch}
 #app.acts #acts{display:flex}
@@ -1757,7 +1757,7 @@ function load(i){li=i;L=LESSONS[i];disposeScene(scene);try{R.renderLists.dispose
 function modal(html){running=false;$('box').innerHTML=html;$('modal').style.display='flex';$('box').scrollTop=0}
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls===undefined?'go':cls;b.onclick=()=>{b.blur();fn()};$('box').appendChild(b);return b}
 function start(){$('modal').style.display='none';running=true;CAM.init=false}
-const APPV='2026.12.19-4';let menuL=1;
+const APPV='2026.12.19-5';let menuL=1;
 function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The three mirrors show what is behind you. Tap any mirror to check your mirrors and blind spot before you change lanes, overtake or pull out. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · G read the speedometer (when covered) · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material. <span style="opacity:.6">Version '+APPV+'</span></p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
  const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
  for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city'],[3,'Lesson 3 · Driving outside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
@@ -1781,7 +1781,9 @@ const norm=e=>e.key.length>1?e.key:e.key.toLowerCase();
 addEventListener('keydown',e=>{const k=norm(e);if(map[k]){if(running){keys[map[k]]=true;e.preventDefault()}}else if(k=='n'){if(running&&!e.repeat)hornDown()}else if(!e.repeat&&'qeblhcmftzxrvpg'.includes(k))toggle(k)});
 addEventListener('keyup',e=>{const k=norm(e);if(k=='n')hornUp();else if(map[k])keys[map[k]]=false});
 document.querySelectorAll('[data-h]').forEach(b=>{const k=b.dataset.h;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys[k]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[k]=false;b.oncontextmenu=e=>e.preventDefault()});
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggle(b.dataset.t);b.blur()});
+document.querySelectorAll('[data-t]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();toggle(b.dataset.t);b.blur()};b.onclick=e=>{if(e.detail===0)toggle(b.dataset.t)};b.oncontextmenu=e=>e.preventDefault()});
+/* driving controls: keep every finger independent and stop long-press system gestures (e.g. AI Touch) */
+['wheel','pedals','qs','dash'].forEach(id=>{const el=$(id);if(!el)return;for(const t of['touchstart','touchmove','touchend'])el.addEventListener(t,e=>{if(e.cancelable)e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault())});
 $('mission').onclick=()=>$('mission').classList.toggle('min');
 function physics(dt){S.t+=dt;S.pz=S.z;S.px=S.x;if(S.sig!==S.ps){S.ps=S.sig;S.sigT=0}else S.sigT+=dt;
  const rev=S.gear=='R',can=!S.pb&&S.eng;
