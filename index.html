@@ -124,14 +124,14 @@ const APP=$('app'),V3=THREE.Vector3;
 const mq=q=>!!(window.matchMedia&&matchMedia(q).matches),coarse=mq('(pointer:coarse)')||(navigator.maxTouchPoints>0&&!mq('(pointer:fine)'));
 let AW=innerWidth,AH=innerHeight,ROT=0,FLIPROT=false;
 let GQ=0;try{GQ=+(localStorage.getItem('uaegq')||0)}catch(e){}
-const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+const R=new THREE.WebGLRenderer({antialias:!GQ,powerPreference:GQ?'default':'high-performance'});
 R.domElement.className='gl';APP.prepend(R.domElement);window.__R=R;
 let ctxLost=0;R.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();ctxLost=performance.now();try{gfxLost()}catch(_){}},false);R.domElement.addEventListener('webglcontextrestored',()=>{ctxLost=0;try{gfxBack()}catch(_){}},false);
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.shadowMap.enabled=true;R.shadowMap.type=GQ?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;
 const DPR=Math.min(window.devicePixelRatio||1,3);let PR=1,UU=4;
 /* pixel budget: big tablet screens at full density use a lot of GPU memory, so cap the total drawing-buffer pixels */
 function prPref(){return GQ?Math.min(DPR,1.25):Math.min(DPR,2.5)}
-function prFit(w,h){const cap=coarse?(GQ?1.5e6:3.2e6):(GQ?2.6e6:6e6);return Math.max(1,Math.min(prPref(),Math.sqrt(cap/Math.max(1,w*h))))}
+function prFit(w,h){const cap=coarse?(GQ?1.1e6:3.2e6):(GQ?2.6e6:6e6);return Math.max(1,Math.min(prPref(),Math.sqrt(cap/Math.max(1,w*h))))}
 PR=prFit(innerWidth,innerHeight);R.setPixelRatio(PR);
 const MAXANI=Math.min(8,R.capabilities.getMaxAnisotropy());
 const cam=new THREE.PerspectiveCamera(58,1,.05,1400);
@@ -140,7 +140,7 @@ function layout(){const vw=innerWidth,vh=innerHeight;let w=vw,h=vh,tr='';ROT=0;
   else{h=Math.max(260,Math.round(vw/1.7));tr='translateY('+Math.round((vh-h)/2)+'px)'}}
  AW=w;AH=h;APP.style.width=w+'px';APP.style.height=h+'px';APP.style.transform=tr;
  const u=Math.max(2.8,Math.min(7.2,Math.min(h,w*.5)/100));APP.style.setProperty('--u',u+'px');APP.classList.toggle('rot',!!ROT);
- UU=u;PR=prFit(w,h);R.setPixelRatio(PR);R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();try{gaugeDirty()}catch(e){}}
+ UU=u;const pr=prFit(w,h);if(pr!==PR||w!==layout.w||h!==layout.h){PR=pr;layout.w=w;layout.h=h;R.setPixelRatio(PR);R.setSize(w,h)}cam.aspect=w/h;cam.updateProjectionMatrix();try{gaugeDirty()}catch(e){}}
 layout();addEventListener('resize',layout);addEventListener('orientationchange',()=>setTimeout(layout,300));
 if(window.visualViewport)visualViewport.addEventListener('resize',layout);
 let scene,car,S,L,li=0,running=false,view=0,msgT=0,tilt=0,wheelA=0,lastSt=0;const H={on:0,t:0,n:0,last:0};
@@ -1369,14 +1369,14 @@ let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('uael1')||'[
 function say(t){$('msg').textContent=t;msgT=1.4}
 let lim=0;function setLim(v){if(v!==lim){lim=v;$('lim').textContent=v;gaugeDirty()}}
 const SUNV=new V3(.42,1,.3).normalize(),BG0=new THREE.Color(0xcfe3f1);
-let SUN=null,HEMI=null,SKY=null,SHM=GQ?1024:2048;const CAM={p:new V3(),l:new V3(),init:false};
+let SUN=null,HEMI=null,SKY=null,SHM=GQ?512:2048;const CAM={p:new V3(),l:new V3(),init:false};
 function skyDome(){const m=new THREE.Mesh(new THREE.SphereGeometry(700,32,16),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
  uniforms:{top:{value:new THREE.Color(0x2b7fd0)},hor:{value:BG0.clone()},sd:{value:SUNV.clone()}},
  vertexShader:'varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.0);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 top;uniform vec3 hor;uniform vec3 sd;varying vec3 vW;void main(){vec3 d=normalize(vW-cameraPosition);float h=max(d.y,0.0);vec3 c=mix(hor,top,pow(h,0.5));float s=max(dot(d,sd),0.0);c+=vec3(1.0,0.94,0.78)*(pow(s,800.0)*1.3+pow(s,9.0)*0.1);gl_FragColor=vec4(c,1.0);}'}));
  m.renderOrder=-1;m.frustumCulled=false;m.userData.surf=1;return m}
 function disposeScene(sc){if(!sc)return;sc.traverse(o=>{if(o.isLight&&o.shadow&&o.shadow.map){o.shadow.map.dispose();o.shadow.map=null}if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.material){for(const m of(Array.isArray(o.material)?o.material:[o.material]))if(!m.userData.keep){if(m.map&&!m.map.isKeep)m.map.dispose();m.dispose()}}})}
-function load(i){li=i;L=LESSONS[i];disposeScene(scene);scene=new THREE.Scene();ENV.roads=[];ENV.surf=[];ENV.main=null;VEH.length=0;WALK.length=0;AG.length=0;MK.reset();mirT=0;
+function load(i){li=i;L=LESSONS[i];disposeScene(scene);try{R.renderLists.dispose()}catch(e){}scene=new THREE.Scene();ENV.roads=[];ENV.surf=[];ENV.main=null;VEH.length=0;WALK.length=0;AG.length=0;MK.reset();mirT=0;
  scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620);
  HEMI=new THREE.HemisphereLight(0xe2efff,0xa08c68,.62);scene.add(HEMI);
  SUN=new THREE.DirectionalLight(0xfff1dc,.8);SUN.castShadow=true;SUN.shadow.mapSize.set(SHM,SHM);const sc=SUN.shadow.camera;sc.left=-40;sc.right=40;sc.top=40;sc.bottom=-40;sc.near=1;sc.far=240;SUN.shadow.bias=-.0005;SUN.shadow.normalBias=.04;scene.add(SUN);scene.add(SUN.target);
@@ -1393,7 +1393,7 @@ function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D 
  const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
  for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
  sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(()=>menu(menuL),1300)});
- sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{GQ=GQ?0:1;try{localStorage.setItem('uaegq',GQ)}catch(e){}PR=prFit(AW,AH);SHM=GQ?1024:2048;R.setPixelRatio(PR);R.setSize(AW,AH);load(li);menu(menuL)});
+ sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{try{localStorage.setItem('uaegq',GQ?0:1);sessionStorage.setItem('uaeMenu',menuL)}catch(e){}location.reload()});
  sb('Mirrors: '+(MIRON?'shown':'hidden'),()=>{MIRON=MIRON?0:1;try{localStorage.setItem('uaemir',MIRON)}catch(e){}APP.classList.toggle('mirs',!!MIRON);menu(menuL)});
  if(ROT)sb('Turn picture 180°',()=>{FLIPROT=!FLIPROT;layout()});
  LESSONS.forEach((l,i)=>{if(l.les!==menuL)return;if(l.sec){const h=document.createElement('h3');h.textContent=l.sec;$('lv').appendChild(h)}$('lv').appendChild(btn((done.has(i)?'✅ ':'')+l.no+' · '+l.title,()=>intro(i),'opt'))})}
@@ -1517,7 +1517,9 @@ let GOOD={x:1.75,z:8,h:0},wasRun=false,gfxT=0;
 function oops(where,e,stop){const m=String((e&&e.message)||e||'error').slice(0,90);try{console.error('['+where+']',e)}catch(_){}
  if(stop&&running){running=false;fail('Something went wrong in this drive ('+m+'). Tap Retry to drive it again.');return}if(!oops[m]){oops[m]=1;try{note('Recovered from a problem: '+m)}catch(_){}}}
 function gfxLost(){if(running){running=false;wasRun=true}note('The browser paused the 3D graphics. Restoring…');clearTimeout(gfxT);
- gfxT=setTimeout(()=>{if(!ctxLost)return;modal('<h2>Graphics reset</h2><p>Your browser reset the 3D graphics, usually because the device ran short of memory. Tap Reload to come back to this drive.</p><p style="opacity:.75">If this keeps happening, choose Graphics: fast in the menu.</p>');btn('Reload',()=>{try{sessionStorage.setItem('uaeResume',li)}catch(e){}location.reload()})},3500)}
+ gfxT=setTimeout(()=>{if(!ctxLost)return;let n=[];try{n=JSON.parse(sessionStorage.getItem('uaeGfx')||'[]').filter(t=>Date.now()-t<120000)}catch(e){}
+  if(n.length<3){n.push(Date.now());try{sessionStorage.setItem('uaeGfx',JSON.stringify(n));sessionStorage.setItem('uaeResume',li);sessionStorage.setItem('uaeAuto',wasRun?1:0);if(!GQ)localStorage.setItem('uaegq',1)}catch(e){}location.reload();return}
+  modal('<h2>Graphics reset</h2><p>Your browser keeps resetting the 3D graphics. Close other tabs and apps, then tap Reload.</p>');btn('Reload',()=>{try{sessionStorage.setItem('uaeResume',li);sessionStorage.removeItem('uaeGfx')}catch(e){}location.reload()})},1200)}
 function gfxBack(){clearTimeout(gfxT);mirStale();CAM.init=false;note('3D graphics restored');if(wasRun){wasRun=false;running=true}}
 function beep(){if(!ac||ac.state!='running')return;try{const o=ac.createOscillator(),gg=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.value=1250;gg.gain.setValueAtTime(.05,t);gg.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(gg);gg.connect(ac.destination);o.start(t);o.stop(t+.18)}catch(e){}}
 function check(){if(!running)return;S.chk=S.t;mirT=1.7;if(!S.chkN){S.chkN=1;note('Mirrors and blind spot checked')}}
@@ -1560,5 +1562,5 @@ window.sim={tick,draw,load,start,keys,H,intro,menu,check,setGear,doAct,wheel:a=>
 function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,Math.max(0,(now-last)/1000))||0;last=now;if(!wDrag&&!(L&&L.holdWheel&&S&&S.v<.5&&running))wheelA*=Math.exp(-6*dt);
  if(running){try{tick(dt)}catch(e){oops('drive',e,1)}if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';fAcc+=dt;fN++;if(fN>=90){if(fAcc/fN>.029&&PR>1){PR=Math.max(1,PR-.5);R.setPixelRatio(PR);R.setSize(AW,AH)}fAcc=0;fN=0}}
  try{draw(dt)}catch(e){oops('draw',e)}}
-{const SECS={0:'L1.A · Signals, lights and signs',6:'L1.B · Boards, markings and rules of the road',14:'L1.C · Driving distinctly, exceptions and road users'},cnt={};LESSONS.forEach((l,i)=>{l.title=l.t;l.les=l.les||1;if(SECS[i])l.sec=SECS[i];cnt[l.les]=(cnt[l.les]||0)+1;l.no=cnt[l.les]})}APP.classList.toggle('mirs',!!MIRON);{let rs=null;try{rs=sessionStorage.getItem('uaeResume');sessionStorage.removeItem('uaeResume')}catch(e){}const ri=rs!=null?+rs:-1;if(ri>=0&&ri<LESSONS.length){load(ri);intro(ri)}else{load(0);menu()}}requestAnimationFrame(loop);
+{const SECS={0:'L1.A · Signals, lights and signs',6:'L1.B · Boards, markings and rules of the road',14:'L1.C · Driving distinctly, exceptions and road users'},cnt={};LESSONS.forEach((l,i)=>{l.title=l.t;l.les=l.les||1;if(SECS[i])l.sec=SECS[i];cnt[l.les]=(cnt[l.les]||0)+1;l.no=cnt[l.les]})}APP.classList.toggle('mirs',!!MIRON);{let rs=null;try{rs=sessionStorage.getItem('uaeResume');sessionStorage.removeItem('uaeResume')}catch(e){}let au=0,mt=0;try{au=+sessionStorage.getItem('uaeAuto');sessionStorage.removeItem('uaeAuto');mt=+sessionStorage.getItem('uaeMenu');sessionStorage.removeItem('uaeMenu')}catch(e){}const ri=rs!=null?+rs:-1;if(ri>=0&&ri<LESSONS.length){load(ri);if(au){start();note('Graphics were reset. The drive restarted.')}else intro(ri)}else if(mt){load(0);menu(mt)}else{load(0);menu()}}requestAnimationFrame(loop);
 </script></body></html>
