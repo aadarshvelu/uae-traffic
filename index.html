@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>UAE Driving Theory 3D · L1 and L2</title>
+<title>UAE Driving Theory 3D · L1 to L3</title>
 <meta name="claude:search" content="A landscape 3D driving practice game for lessons L1 and L2 of a UAE driving course, with an on-screen steering wheel, pedals, a dashboard, mirror checks, a reverse gear and optional tilt steering. L1 covers signals, lights, signs, road markings, the rules of the road, indicators, hazards, horn, distance, emergency vehicles, cyclists and pedestrians. L2 covers positioning inside the city, lanes, U-turns, roundabouts, lane changes, congestion, overtaking rules, elderly people and children, stopping and parking, hill parking and reversing. Every drive ends with a quiz.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -449,6 +449,9 @@ function drawSign2(g,kind,text,t2,poly){const circ=(fill,ring,rw)=>{g.beginPath(
  else if(kind=='oneway'){g.fillStyle='#1257b5';rr(g,4,14,248,100,10);g.fill();g.fillStyle='#fff';g.fillRect(30,56,150,18);g.beginPath();g.moveTo(232,64);g.lineTo(176,30);g.lineTo(176,98);g.fill();g.font='bold 26px sans-serif';g.fillText(text||'ONE WAY',100,96)}
  else if(kind=='ped'){g.fillStyle='#1257b5';rr(g,14,14,228,228,22);g.fill();poly([[128,34],[226,210],[30,210]],'#fff');g.fillStyle='#111';for(let i=0;i<5;i++)g.fillRect(64+i*26,186,15,16);fig(128,140,.82)}
  else if(kind=='speed'){circ('#fff','#d62828',26);g.fillStyle='#111';g.font='bold 104px sans-serif';g.fillText(text||'40',128,134)}
+ else if(kind=='bendl'||kind=='bendr'){tri();g.save();if(kind=='bendr'){g.translate(256,0);g.scale(-1,1)}g.strokeStyle='#111';g.lineWidth=20;g.lineCap='butt';g.beginPath();g.moveTo(146,208);g.lineTo(146,156);g.quadraticCurveTo(146,112,108,106);g.stroke();g.fillStyle='#111';g.beginPath();g.moveTo(72,104);g.lineTo(112,78);g.lineTo(112,132);g.fill();g.restore()}
+ else if(kind=='camel'){tri();g.fillStyle='#111';g.beginPath();g.ellipse(124,168,44,20,0,0,TAU);g.fill();g.beginPath();g.ellipse(118,148,22,17,0,0,TAU);g.fill();g.fillRect(88,172,9,40);g.fillRect(104,176,9,36);g.fillRect(138,176,9,36);g.fillRect(154,172,9,40);g.save();g.translate(160,160);g.rotate(-.8);g.fillRect(0,-6,44,12);g.restore();g.beginPath();g.ellipse(192,122,14,9,0,0,TAU);g.fill()}
+ else if(kind=='mway'){rr(g,14,14,228,228,22);g.fillStyle='#1257b5';g.fill();g.strokeStyle='#fff';g.lineWidth=14;g.beginPath();g.moveTo(78,226);g.lineTo(116,58);g.moveTo(178,226);g.lineTo(140,58);g.stroke();g.lineWidth=8;g.beginPath();g.moveTo(128,206);g.lineTo(128,176);g.moveTo(128,146);g.lineTo(128,118);g.moveTo(128,90);g.lineTo(128,70);g.stroke()}
  else if(kind=='privat'){g.fillStyle='#fff';g.fillRect(4,10,248,108);g.lineWidth=6;g.strokeStyle='#c1121f';g.strokeRect(8,14,240,100);g.fillStyle='#c1121f';g.font='bold 30px sans-serif';g.fillText('PRIVATE',128,46);g.fillText('ENTRANCE',128,84)}}
 /* ---------- roads ---------- */
 function lineSet(x0,x1,zs,ze,o){const n=o.n||2,w=(x1-x0)/n,g=o.gaps||[],yl=o.dir>0?x0+.2:x1-.2,wl=o.dir>0?x1-.2:x0+.2;
@@ -573,7 +576,7 @@ function ltStep(T,dt,veh){const k=laneOf(T,S.x);if(T.cur===null){T.cur=k;return}
   if(S.sigT<(T.minSig||1.2))return'Signal first and give others time to see it, then move over smoothly.';
   if(veh)for(const v of veh){if(!v.visible)continue;const dz=v.position.z-S.z;if(laneOf(T,v.position.x)===k&&dz>-5.5&&dz<12)return'A car was in the lane you moved into. Check your mirrors and blind spot, and wait for a safe gap.'}
   T.cur=k;T.cnt++;T.doneT=S.t;T.lastDir=dir;if(T.onChange){const r=T.onChange(k,dir);if(r)return r}}
- if(T.cancel&&!T.keepSig&&(!T.cancelDir||T.cancelDir===T.lastDir)&&T.doneT!==null&&S.t-T.doneT>6&&S.sig===T.lastDir)return'Cancel the indicator after the lane change.'}
+ if(T.cancel&&!T.keepSig&&(!T.cancelDir||T.cancelDir===T.lastDir)&&T.doneT!==null&&S.t-T.doneT>6&&S.sig===T.lastDir&&S.sigT>=S.t-T.doneT-.1)return'Cancel the indicator after the lane change.'}
 /* roundabout manoeuvre checker */
 function rbT(R,kin,kout,lane,sig,o){return Object.assign({R,kin,kout,lane,sig,st:0,cum:0,band:null,stopT:0},o||{})}
 function rbNeed(T){let n=((T.kout-T.kin)%4+4)%4;if(n==0)n=4;return n*Math.PI/2}
@@ -636,6 +639,56 @@ function hKerb(x,zs,ze,s){hWall(x,zs,ze,.18,new THREE.MeshLambertMaterial({color
 function carPts(){const c=Math.cos(S.h),s=Math.sin(S.h),fx=-s,fz=-c,rx=c,rz=-s,P=[];for(const a of[2.2,-2.2])for(const b of[1,-1])P.push([S.x+fx*a+rx*b,S.z+fz*a+rz*b]);return P}
 function inRects(P,R,t){t=t||0;return P.every(([x,z])=>R.some(([x0,x1,z0,z1])=>x>=x0-t&&x<=x1+t&&z>=z0-t&&z<=z1+t))}
 
+/* ---------- L3 helpers: driving outside the city ---------- */
+/* extra desert floor for drives that run past the base ground */
+function sandTo(ze){const a=-1700,b=ze-650;if(b<a)plane(2600,a-b,EM().sand,0,(a+b)/2,-.025,14)}
+/* dunes and shrubs either side, merged into two meshes */
+function desert(zs,ze,xin){srand(li*131+17);const D=[],B=[];
+ for(let z=zs;z>ze-260;z-=26)for(const s of[-1,1]){if(rnd()<.55){const r=6+rnd()*15;D.push(new THREE.SphereGeometry(r,12,6,0,TAU,0,Math.PI/2).scale(1,.2+rnd()*.25,1+rnd()*.8).translate(s*(xin+r*.8+6+rnd()*90),-.3,z+rnd()*20))}
+  if(rnd()<.6)B.push(new THREE.SphereGeometry(.45+rnd()*.5,7,5).scale(1,.6,1).translate(s*(xin+1+rnd()*45),.15,z+rnd()*20))}
+ if(D.length){const m=new THREE.Mesh(mergeGeos(D),mat(0xd9bb8c));m.receiveShadow=true;m.userData.surf=1;scene.add(m)}
+ if(B.length){const m=new THREE.Mesh(mergeGeos(B),mat(0x6f7f3a));m.castShadow=true;scene.add(m)}}
+/* divided highway going north: our carriageway x0..x1 (lane 0 by the median), hard shoulder, median barrier, light poles, mirrored oncoming side */
+function hway(zs,ze,o){o=o||{};const n=o.n||2,m=o.m||4,W=n*3.5,sh_=o.sh==null?3:o.sh,x0=m,x1=m+W;
+ road(x0,x1+sh_,zs,ze);road(-x1-sh_,-x0,zs,ze);
+ lineSet(x0,x1,zs,ze,{n,dir:1,gaps:o.gaps,solid:o.solid});lineSet(-x1,-x0,zs,ze,{n,dir:-1});
+ flat(2*m-.2,zs-ze,0xcdb58a,0,(zs+ze)/2,.004);box(.5,.85,zs-ze,0xb9b4aa,0,.42,(zs+ze)/2).castShadow=false;
+ const P=[];for(let z=zs-20;z>ze;z-=60){P.push(new THREE.BoxGeometry(.2,9,.2).translate(0,4.5,z));P.push(new THREE.BoxGeometry(6,.16,.24).translate(0,9,z))}
+ const pm=new THREE.Mesh(mergeGeos(P),mat(0x9aa0a6));pm.castShadow=true;scene.add(pm);
+ const K=[];for(let z=zs-10;z>ze;z-=50)K.push(new THREE.BoxGeometry(.12,1,.12).translate(x1+sh_+.7,.5,z));const km=new THREE.Mesh(mergeGeos(K),mat(0xf2f2f2));km.castShadow=true;scene.add(km);
+ desert(zs,ze,x1+sh_+4);sandTo(ze);ENV.main={x0:-x1,x1,zs,ze};
+ return{x0,x1,n,m,sh:sh_,lc:i=>x0+1.75+3.5*i,div:Array.from({length:n-1},(_,k)=>x0+3.5*(k+1))}}
+/* speed signs on both sides for zones [[z,limit],...] */
+function limSigns(R,Z){for(const[z,l]of Z){if(z>20)continue;sign('speed',R.x1+R.sh+1.3,z,{w:1.6,text:''+l});sign('speed',2.3,z,{w:1.6,text:''+l})}}
+/* highway rule state: road edges, hard shoulder, minimum speed, no stopping, speed zones */
+function HWS(R,o){return Object.assign({R,shT:0,slowT:0,stopT:0,ovT:0,minFrom:-60,grace:50,enf:null},o||{})}
+function zoneAt(Z,f){let v=Z[0][1];for(const[z,l]of Z)if(f<=z)v=l;return v}
+function hwStep(H,dt){const R=H.R,f=front();
+ if(H.zones){setLim(zoneAt(H.zones,f));H.enf=zoneAt(H.zones,f+H.grace)}
+ if(S.x<R.x0+.6)return'You drove onto the central median. Stay in your lane.';
+ if(S.x>R.x1+R.sh-.55&&!H.edgeOK)return'You left the road.';
+ if(!H.shOK){H.shT=S.x>R.x1+.6?H.shT+dt:0;if(H.shT>1.5)return'Do not drive on the hard shoulder. It is for emergencies only.'}
+ if(H.noStop&&S.z<H.minFrom){H.stopT=S.v<3?H.stopT+dt:0;if(H.stopT>1.5)return'Never stop on a motorway. Use a lay-by, a parking or a rest area.'}
+ if(H.min&&S.z<H.minFrom){H.slowT=S.v<60?H.slowT+dt:0;if(H.slowT>(H.minT||6))return'Too slow. The minimum speed on the motorway is 60 km/h.'}
+ const lm=H.enf||lim;H.ovT=S.v>lm+2?H.ovT+dt:0;if(H.ovT>1)return'Over the speed limit ('+lm+' km/h). Never exceed the limit on the signs.'}
+/* the nearest vehicle ahead of the player in the same lane: {v,gap} */
+function aheadOf(list,w){let best=null;for(const v of list){if(!v.visible||Math.abs(v.position.x-S.x)>(w||1.9))continue;const g=(S.z-2.25)-(v.position.z+(v.len||4.4)/2);if(g>-2&&(!best||g<best.gap))best={v,gap:g}}return best}
+/* curved roads: a ribbon along a Path, d0..d1 to the right of it */
+function ribGeo(P,d0,d1,y,s0,s1,step){step=step||2;s0=s0||0;s1=s1==null?P.len:s1;const pos=[],uv=[],idx=[];let k=0;
+ for(let s=s0;;s+=step){const ss=Math.min(s,s1),[x,z]=P.at(ss),h=P.head(ss),c=Math.cos(h),sn=Math.sin(h);
+  pos.push(x+d0*c,y,z-d0*sn,x+d1*c,y,z-d1*sn);uv.push(d0/7,ss/7,d1/7,ss/7);if(k){const a=(k-1)*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}k++;if(ss>=s1)break}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g}
+function ribAdd(geos,material,cast){const m=new THREE.Mesh(geos.length>1?mergeGeos(geos):geos[0],material);m.receiveShadow=true;m.userData.surf=1;if(cast)m.castShadow=true;scene.add(m);return m}
+/* line along a path at offset d; dashed unless solid; skip ranges [[s0,s1]] */
+function ribLine(G,P,d,s0,s1,dash){if(!dash){G.push(ribGeo(P,d-.075,d+.075,.03,s0,s1,1.5));return}for(let s=s0;s+3.5<=s1;s+=9)G.push(ribGeo(P,d-.075,d+.075,.03,s,s+3.5,1))}
+/* signed offset of a point to the right of a path */
+function latOf(P,x,z){const s=P.near(x,z),[px,pz]=P.at(s),h=P.head(s);return{s,d:(x-px)*Math.cos(h)-(z-pz)*Math.sin(h),h}}
+function offPath(P,d,rev,s0,s1){s0=s0||0;s1=s1==null?P.len:s1;const pts=[];for(let s=s0;s<=s1;s+=2){const[x,z]=P.at(s),h=P.head(s);pts.push([x+d*Math.cos(h),z-d*Math.sin(h)])}if(rev)pts.reverse();const Q=new Path(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)Q.pt(pts[i][0],pts[i][1]);return Q}
+function atOff(P,s,d){const[x,z]=P.at(s),h=P.head(s);return[x+d*Math.cos(h),z-d*Math.sin(h),h]}
+function camel(x,z){const g=new THREE.Group(),c=0xc19a6b,b=(w,h,d,px,py,pz)=>box(w,h,d,c,px,py,pz,g);
+ b(.8,.85,2,0,1.9,0);b(.6,.55,.8,0,2.5,.1);b(.32,1.1,.32,0,2.35,-1.15).rotation.x=.55;b(.38,.34,.72,0,2.85,-1.55);
+ for(const[sx,sz]of[[-.26,-.75],[.26,-.75],[-.26,.75],[.26,.75]])b(.17,1.5,.17,sx,.75,sz);g.position.set(x,0,z);g.len=2.6;g.wid=.9;scene.add(g);return g}
+function digger(x,z){const g=new THREE.Group();box(2.6,1.4,4,0xf2b705,0,1.2,0,g);box(1.9,1.5,1.9,0x333333,0,2.6,.6,g);box(.4,.4,3.4,0xf2b705,0,2.4,-2.6,g).rotation.x=-.5;box(1.2,.8,.8,0x555555,0,1.1,-4.2,g);box(2.8,.7,4.4,0x222222,0,.35,0,g);g.position.set(x,0,z);g.len=8;g.wid=2.8;scene.add(g);return g}
 /* ---------- scenes ---------- */
 const front=()=>S.z-2.2;
 const crossed=z=>S.pz-2.2>z&&S.z-2.2<=z;
@@ -1336,6 +1389,318 @@ const LESSONS=[
   else if(!this.rv)say('Look all around (tap a mirror), then select R');
   else if(S.gear=='R'&&Math.abs(S.h)<.25)say('Stop, select D and drive to the exit');
   if(S.gear=='D'&&S.z<-95)return true}},
+/* ================= Lesson 3: driving outside city limits ================= */
+{t:'POWER check before the trip',les:3,sec:'L3.A · Before the trip, speed limits and speed blindness',bare:1,nb:1,limit:100,start:{x:12.6,z:8},
+ d:'You are on the hard shoulder before a long desert drive. Tap the five POWER checks: Petrol, Oil, Water, Electric, Rubber. Then check your mirrors, signal left, wait for a gap and join the right-hand lane.',
+ acts:[['P','P · PETROL'],['O','O · OIL'],['W','W · WATER'],['E','E · ELECTRIC'],['R','R · RUBBER (TYRES)']],actsWhen(){return S.v<.5&&!this.go},
+ learn:['<h3>Before a long drive outside the city</h3><ul><li>Long trips outside the city take you onto highways and motorways.</li><li>Think about speed limits, speed blindness, tunnel vision, safe distance, joining and leaving highways, overtaking, and dirt or off-road driving.</li><li>Take into account the weather, where you are going and the state of the road.</li><li>Your car\'s manual gives advice and instructions.</li></ul>','<h3>Check your car with POWER</h3><ul><li><b>P</b>etrol: enough fuel for the trip.</li><li><b>O</b>il: engine oil level.</li><li><b>W</b>ater: coolant and washer water.</li><li><b>E</b>lectric: lights, indicators and battery.</li><li><b>R</b>ubber: tyre pressure and tread.</li><li>Check systematically, and think about anything else that could affect your journey.</li></ul>'],
+ quiz:[['The pre-trip check word POWER stands for…',['Petrol, Oil, Water, Electric, Rubber','Power, Oil, Wheels, Engine, Radio','Petrol, Oil, Windows, Exhaust, Roof'],0],['Before a long trip you take into account…',['The weather, your destination and the state of the road','Only the radio station','Only the fuel price'],0],['Advice and instructions for your car are found in…',["The car's manual",'The registration card','The fuel receipt'],0]],
+ build(){const R=hway(30,-900,{n:2});this.R=R;this.H=HWS(R,{shOK:1});this.go=0;this.out=0;this.c=[0,0,0,0,0];
+  sign('speed',R.x1+R.sh+1.3,-60,{w:1.6,text:'100'});
+  this.C=[[0,60],[1,110],[0,190],[1,250],[0,330]].map(([l,z],i)=>car0([0x2a9d8f,0xe9c46a,0x8844cc,0x264653,0xe76f51][i],R.lc(1-l),z,-1,{sp:24,vt:24}));
+  this.T=LT(R.div.concat([R.x1]),{scanDir:'l',cancelDir:'l',straddle:false,minSig:1.2})},
+ step(dt){flow(this.C,dt);const R=this.R,K=['P','O','W','E','R'],N=['Petrol: enough fuel for the trip','Oil: level between MIN and MAX','Water: coolant and washer water topped up','Electric: lights, indicators and battery work','Rubber: tyre pressure and tread are fine'],tg=S.tog||{};
+  for(let i=0;i<5;i++)if(tg[K[i]]&&!this.c[i]){this.c[i]=1;note(N[i])}
+  const n=this.c.reduce((a,b)=>a+b,0);
+  if(!this.go){if(S.v>1)return'Do the POWER check before you set off. Still to check: '+['Petrol','Oil','Water','Electric','Rubber'].filter((_,i)=>!this.c[i]).join(', ')+'.';if(n==5){this.go=1;note('POWER check done. Now mirrors, signal left and join in a gap.')}else{say('Tap all five POWER checks');return}}
+  const r=ltStep(this.T,dt,this.C);if(r)return r;
+  if(!this.out&&S.x<R.x1-.3){this.out=1;this.H.shOK=0;for(const v of this.C){const g=v.position.z-S.z;if(Math.abs(v.position.x-R.lc(1))<1.2&&g>-3&&g<45)return'A car was coming in the right-hand lane. Wait for a safe gap before you join.'}}
+  if(!this.out){if(S.z<-60)return'Do not drive along the hard shoulder. Join the right-hand lane.';say('Mirrors, signal left, wait for a gap')}
+  const h=hwStep(this.H,dt);if(h)return h;
+  for(const v of this.C)if(vhit(v))return'Collision. Check your mirrors and wait for a safe gap.';
+  if(S.z<-820)return true}},
+{t:'Speed limits outside the city',les:3,bare:1,nb:1,limit:80,vmax:175,start:{x:9.25,z:8},
+ d:'Follow the limit on every sign: 80 km/h in the built-up area, 100 outside it, 140 on the major road and 160 where the signs allow it. Slow down before a lower limit starts.',
+ learn:['<h3>Never exceed the speed limit</h3><ul><li>Built-up areas: usually 80 km/h.</li><li>Outside built-up areas: 100 km/h.</li><li>Major roads: 140 km/h.</li><li>Some UAE roads allow 160 km/h. Always follow the speed limit signs.</li></ul>','<h3>Things to think about outside the city</h3><ul><li>Speed limits and adapting your speed.</li><li>Speed blindness and tunnel vision.</li><li>Road markings, your position on the road, and bends.</li><li>The three-second rule for a safe distance.</li></ul>'],
+ quiz:[['The usual speed limit in a built-up area is…',['80 km/h','120 km/h','60 km/h'],0],['Outside built-up areas the limit is usually…',['100 km/h','140 km/h','160 km/h'],0],['Some UAE roads allow 160 km/h. You should…',['Follow the speed limit signs','Drive at 160 on every highway','Never go above 100'],0]],
+ build(){const R=hway(30,-2450,{n:2});this.R=R;const Z=[[200,80],[-350,100],[-900,140],[-1600,160],[-2150,100]];this.H=HWS(R,{zones:Z,grace:80});limSigns(R,Z);
+  board('BUILT-UP AREA',R.x1+R.sh+2.4,-25,'#1257b5','#fff',3.2);board('END OF BUILT-UP AREA',R.x1+R.sh+2.4,-340,'#ffffff','#111',3.6);
+  for(let i=0;i<7;i++){box(9,5+(i%3)*3,11,[0xe9dcc4,0xd8c3a0,0xf1e7d0][i%3],R.x1+R.sh+14+(i%2)*4,2.5+(i%3)*1.5,-40-i*42);box(9,4+(i%2)*3,11,0xe2d3b5,-R.x1-R.sh-14,2+(i%2)*1.5,-60-i*40)}
+  this.C=[car0(0xeeeeee,R.lc(1),-520,-1,{sp:20,vt:20,len:9,h:1.2,tall:1}),car0(0x2a9d8f,R.lc(0),140,-1,{sp:36,vt:36}),car0(0xe76f51,R.lc(1),-1350,-1,{sp:31,vt:31})];this.T=LT(R.div,{})},
+ step(dt){flow(this.C,dt);const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  for(const v of this.C)if(vhit(v))return'Collision. Keep a safe distance.';
+  const f=front();if(f>-350)say('Built-up area: 80 km/h');else if(f<-1600&&f>-2150)say('This road allows 160 km/h');else if(f<-2050&&f>-2200)say('Limit drops to 100: slow down now');
+  if(S.z<-2380)return true}},
+{t:'Adapt your speed',les:3,bare:1,nb:1,limit:100,start:{x:9.25,z:8},
+ d:'The limit is 100, but conditions change. In the rain slow to 80. On the gravel section slow to 60 (your brakes need much longer). After the camel sign keep to 80 and watch for animals.',
+ learn:['<h3>Adapt your speed</h3><ul><li>Match your speed to the traffic, the weather, the visibility, the weight of your load, the condition of the road and your car, and your own abilities.</li><li><b>Hidden dangers:</b> be ready to avoid dangers, whether they are already there or might appear.</li><li><b>Your limits:</b> never overestimate your driving skills. Keep the car under control at all times.</li></ul>','<h3>The car and the road</h3><ul><li>A borrowed car is unfamiliar, so drive with extra concentration.</li><li>On gravel the braking distance is much longer than on asphalt.</li><li>On a wet road, reduce your speed.</li></ul>'],
+ quiz:[['Compared with asphalt, braking distance on gravel is…',['Much longer','Shorter','The same'],0],['On a wet asphalt road you should…',['Reduce your speed','Keep the posted limit exactly','Use hazard lights and keep going'],0],['You borrow a friend\'s car. You should…',['Drive with more concentration','Drive faster to get used to it','Drive exactly as in your own car'],0]],
+ build(){const R=hway(30,-1850,{n:2});this.R=R;this.H=HWS(R,{});
+  sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'100'});board('RAIN · WET ROAD',R.x1+R.sh+2.4,-190,'#ffd60a','#111',3.2);sign('warn',R.x1+R.sh+1.3,-170,{w:1.4});
+  road(R.x0,R.x1+R.sh,-800,-1150,.013,0x8a7556);board('GRAVEL ROAD',R.x1+R.sh+2.4,-760,'#ffd60a','#111',3);sign('warn',R.x1+R.sh+1.3,-740,{w:1.4});
+  sign('camel',R.x1+R.sh+1.3,-1250,{w:1.6});sign('camel',2.3,-1250,{w:1.6});
+  this.B=vehicle(0x6b7280);this.B.position.set(R.lc(1),0,-1060);box(.5,.45,.05,0xd62828,R.lc(1),.25,-1040);
+  this.cam=camel(R.x1+1.2,-1450);this.cam.rotation.y=Math.PI/2;this.cs=0;
+  this.C=[car0(0x2a9d8f,R.lc(0),160,-1,{sp:27,vt:27})];this.T=LT(R.div,{});this.o=0;this.rain=false},
+ step(dt){const R=this.R,f=front();flow(this.C,dt);
+  const rain=f<-200&&f>-650;if(rain!==this.rain){this.rain=rain;if(rain){scene.background=new THREE.Color(0x9aa3ad);scene.fog=new THREE.Fog(0x9aa3ad,18,150)}else{scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620)}}
+  const zf=f+40,zn=zf<-200&&zf>-650?1:zf<-800&&zf>-1150?2:zf<-1260&&zf>-1620?3:0,need=[100,80,60,80][zn];
+  this.o=S.v>need+2?this.o+dt:0;if(this.o>1)return['Over the speed limit (100 km/h).','Rain and a wet road: adapt your speed. Slow to 80 km/h or less.','Gravel road: braking distance is much longer. Slow to 60 km/h or less.','Camel crossing sign: a hidden danger. Adapt your speed (80 km/h or less here).'][zn];
+  if(S.z<-800&&S.z>-1150&&keys.down&&S.v>.5)S.v+=20*dt;
+  if(f<-200&&f>-650)say('Rain: slow to 80');else if(f<-760&&f>-1150)say('Gravel: slow to 60, brake early');else if(f<-1250&&f>-1600)say('Camels may cross: 80 max');
+  const M=this.cam;if(!this.cs&&f<-1450+95){this.cs=1}if(this.cs==1){M.position.x-=1.4*dt;if(M.position.x<2.2){M.position.x=2.2;this.cs=2}}
+  if(vhit(M,.1))return'You hit the camel. Adapt your speed to hidden dangers so you can stop in time.';
+  if(vhit(this.B))return'You hit the broken-down car. Look far ahead and change lanes in good time.';
+  for(const v of this.C)if(vhit(v))return'Collision. Check your mirrors before you change lanes.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1760)return true}},
+{t:'Speed blindness',les:3,bare:1,nb:1,limit:140,vmax:175,hideSpd:1,start:{x:12.75,z:8},
+ d:'A long, empty highway. Your speedometer is covered: tap it (or press G) to read it for a moment. Cruise at up to 140 km/h, then slow to 80 km/h for the town. Keep checking the speedometer.',
+ learn:['<h3>Speed blindness</h3><ul><li>Speed blindness means you underestimate how fast you are going.</li><li>In the city you rarely hold one speed. Outside the city nothing slows you down, so you hold a steady speed and get used to it.</li><li>You can creep faster without noticing. And when you brake, it may feel slow enough while the speedometer still shows more than you think.</li><li>To avoid it, keep checking the speedometer.</li></ul>'],
+ quiz:[['Speed blindness is…',['Underestimating how fast you are going','Being dazzled by headlights','Not seeing road signs at night'],0],['To avoid speed blindness you should…',['Keep checking the speedometer','Drive with the windows open','Follow the car in front closely'],0],['After a long time at high speed you slow down for a town. The speed feels slow enough. You…',['Check the speedometer, because it may still be too fast','Trust your feeling','Speed up again'],0]],
+ build(){const R=hway(30,-2350,{n:3});this.R=R;const Z=[[200,140],[-1500,80]];this.H=HWS(R,{zones:Z,grace:90});limSigns(R,Z);
+  board('TOWN AHEAD · 80',R.x1+R.sh+2.4,-1380,'#1257b5','#fff',3.4);board('BUILT-UP AREA',R.x1+R.sh+2.4,-1520,'#1257b5','#fff',3.2);
+  for(let i=0;i<9;i++)box(9,5+(i%3)*3,11,[0xe9dcc4,0xd8c3a0,0xf1e7d0][i%3],R.x1+R.sh+14+(i%2)*4,2.5+(i%3)*1.5,-1560-i*45);
+  this.C=[car0(0x2a9d8f,R.lc(0),-400,-1,{sp:38,vt:38})];this.T=LT(R.div,{});this.c1=0;this.c2=0},
+ step(dt){flow(this.C,dt);const f=front(),look=S.spdT>S.t;
+  if(look&&S.v>100&&f>-1450)this.c1=1;if(look&&f<-1480)this.c2=1;
+  if(f>-150&&!S.spdN)say('Tap the speedometer to read your speed');else if(f<-1380&&f>-1560)say('Town ahead: 80 km/h');
+  const r=ltStep(this.T,dt,this.C);if(r)return r;
+  const h=hwStep(this.H,dt);if(h)return h.startsWith('Over')?'Speed blindness: you were doing '+Math.round(S.v)+' km/h where the limit is '+this.H.enf+' km/h. Keep checking the speedometer.':h;
+  for(const v of this.C)if(vhit(v))return'Collision.';
+  if(S.z<-1350&&!this.c1)return'Speed blindness: you never checked the speedometer at high speed. Keep checking it.';
+  if(S.z<-1750&&!this.c2)return'After you slow down, check the speedometer. It often shows more than you think.';
+  if(S.z<-2250)return true}},
+{t:'Tunnel vision: keep scanning',les:3,sec:'L3.B · Tunnel vision, bends, distance and lane changes',bare:1,nb:1,limit:120,vmax:175,start:{x:12.75,z:8},
+ d:'Highway at up to 120 km/h. Keep shifting your gaze: tap a mirror at least every 15 seconds. Watch the slip road on the right, where a car is joining.',
+ learn:['<h3>Tunnel vision</h3><ul><li>The faster you go, the narrower your field of vision becomes.</li><li>At speed you must look further ahead to react in time. If you stare at one spot for long, you see only a small part of the scene.</li><li>To avoid it: adapt your speed, keep shifting your gaze, and scan every part of the road ahead and around you.</li></ul>'],
+ quiz:[['Tunnel vision means…',['Your field of vision narrows as speed increases','You can only drive in tunnels','Your headlights are too narrow'],0],['To avoid tunnel vision you…',['Adapt your speed and keep shifting your gaze','Stare at the centre of the lane','Drive faster to get through quickly'],0],['Tunnel vision gets worse when you…',['Drive faster and fix your eyes on one spot','Check your mirrors often','Drive slowly'],0]],
+ build(){const R=hway(30,-1750,{n:3,sh:3.6});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'120'});
+  mkZ(R.x1,-300,-420,'s');mkZ(R.x1,-420,-600,'d');road(R.x1+3.6,R.x1+30,-300,-312,.012);board('SLIP ROAD',R.x1+R.sh+2.4,-280,'#0a7a3d','#fff',2.6);
+  this.C=[car0(0x264653,R.lc(1),120,-1,{sp:33,vt:33}),car0(0xe9c46a,R.lc(0),260,-1,{sp:37,vt:37}),car0(0x8844cc,R.lc(1),-700,-1,{sp:29,vt:29})];
+  this.M=car0(0xd62828,R.x1+1.75,-330,-1,{sp:0,vt:0});this.M.visible=false;this.ms=0;this.C.push(this.M);this.t0=null;this.T=LT(R.div,{})},
+ step(dt){const R=this.R,f=front(),M=this.M;flow(this.C,dt);
+  if(S.v>80&&this.t0==null)this.t0=S.t;if(this.t0!=null){const lk=Math.max(S.chk,this.t0),q=S.t-lk;if(q>15)return'Tunnel vision: you stared straight ahead for too long. Keep shifting your gaze and scan the mirrors and road sides (tap a mirror).';if(q>10)say('Shift your gaze: tap a mirror')}
+  if(!this.ms&&f<-280){this.ms=1;M.visible=true;M.position.z=Math.min(S.z-105,-330);M.sp=M.vt=Math.max(15,S.v/3.6*.75)}
+  if(this.ms==1&&M.position.z<-540){this.ms=2;M.tx=R.lc(2);M.sig='l';M.lcs=1.1}if(this.ms==2&&Math.abs(M.position.x-R.lc(2))<.05){this.ms=3;M.sig='';M.vt=27}
+  if(this.ms>=1&&this.ms<3&&f<-400&&f>-640)say('A car is joining from the slip road');
+  if(vhit(M))return'A car was joining from the slip road. Scan the whole road, not just the spot ahead: slow down or move left in time.';
+  for(const v of this.C)if(v!==M&&vhit(v))return'Collision. Check your mirrors before you change lanes.';
+  const r=ltStep(this.T,dt,this.C.filter(v=>v!==M||this.ms>=2));if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1650)return true}},
+{t:'Bends',les:3,bare:1,nb:1,nosnap:1,limit:80,
+ d:'A winding two-way desert road. Slow down to the speed on each bend sign before you reach the bend. In a left-hand bend keep towards the right of your lane; in a right-hand bend keep to the centre of your lane.',
+ learn:['<h3>Bends</h3><ul><li>Bends can be single, double or a series. Warning signs tell you about them in good time.</li><li>In a bend, centrifugal force pushes the car outwards, so always slow down before you reach it.</li><li>Judge how sharp the bend is and set your speed and position for it. The right speed depends on the sharpness and the other traffic.</li><li>Too much acceleration in a bend can make the car skid or lose grip.</li></ul>','<h3>Position in a bend (two-way road)</h3><ul><li>Bend to the left: keep towards the right.</li><li>Bend to the right: keep to the centre of your lane.</li></ul><h3>Road markings</h3><ul><li>Markings explain the rules, warn of dangers, divide the road into lanes and show prohibitions. A solid line means you must not cross it.</li></ul>'],
+ quiz:[['When should you reduce your speed for a bend?',['Before you reach the bend','In the middle of the bend','After the bend'],0],['On a two-way road, in a bend to the LEFT you keep…',['Towards the right','Towards the centre line','In the middle of the road'],0],['On a two-way road, in a bend to the RIGHT you keep…',['In the centre of your lane','On the edge line','Over the centre line'],0]],
+ build(){const P=new Path(0,30),B=[];const arc=(cx,cz,r,a0,a1,dir,adv)=>{const s0=P.len;P.arc(cx,cz,r,a0,a1);B.push({s0,s1:P.len,dir,adv})};
+  P.line(0,-150);arc(-70,-150,70,Math.PI/2,Math.PI,'l',70);P.line(-170,-220);arc(-170,-270,50,0,-Math.PI/2,'r',60);P.line(-220,-420);arc(-185,-420,35,-Math.PI/2,-Math.PI,'r',45);P.line(-85,-455);arc(-85,-500,45,0,Math.PI/2,'l',50);P.line(-40,-780);
+  this.P=P;this.B=B;ribAdd([ribGeo(P,-3.9,3.9,.012,0,P.len,2)],ASPH());const G=[];ribLine(G,P,-3.55,0,P.len);ribLine(G,P,3.55,0,P.len);
+  let s=0;const sol=B.map(b=>[b.s0-70,b.s1+20]);for(const[a,b]of sol){ribLine(G,P,0,s,a,true);ribLine(G,P,0,a,b);s=b}ribLine(G,P,0,s,P.len,true);ribAdd(G,mat(0xffffff));
+  for(const b of B){const[x,z,h]=atOff(P,b.s0-110,5.2);sign(b.dir=='l'?'bendl':'bendr',x,z,{w:1.4,rot:h,plate:b.adv+' km/h'})}
+  const Q=offPath(P,-1.75,true);this.A=[60,330,600].map((s0,i)=>agent(vehicle([0x2a9d8f,0xe9c46a,0x8844cc][i]),Q,{s:s0,vt:15,sp:15,hideEnd:1}));
+  ENV.main={x0:-4,x1:4,zs:30,ze:-780};this.bt=0;this.ps=0;this.cT=0;this.o=0},
+ step(dt){for(const a of this.A)agStep(a,dt);const P=this.P,{s,d}=latOf(P,S.x,S.z);
+  for(const a of this.A)if(vhit(a.v))return'Collision with an oncoming car. Keep to your side of the road.';
+  if(d>3.6)return'You left the road on the outside of the bend. Slow down before the bend.';if(d<-3.6)return'You left the road.';
+  this.cT=d<.3?this.cT+dt:0;if(this.cT>.5)return'Keep to your side of the road. Do not cut across the centre line.';
+  this.o=S.v>lim+2?this.o+dt:0;if(this.o>1)return'Over the speed limit (80 km/h).';
+  let inB=null;for(const b of this.B){if(this.ps<b.s0&&s>=b.s0&&S.v>b.adv+5)return'Too fast for the bend: '+Math.round(S.v)+' km/h. Slow down to '+b.adv+' km/h before the bend, not in it.';if(s>b.s0+8&&s<b.s1-8)inB=b;if(s>b.s0-150&&s<b.s0)say('Bend ahead: slow to '+b.adv+' km/h')}
+  this.ps=s;
+  if(inB){if(S.v>inB.adv+10)return'Too much speed in the bend. The car can skid or lose grip.';
+   const bad=inB.dir=='l'?d<1.85:(d>2.55||d<1.0);this.bt=bad?this.bt+dt:0;
+   if(this.bt>1.3)return inB.dir=='l'?'In a left-hand bend keep towards the right of your lane.':'In a right-hand bend keep to the centre of your lane.';
+   say(inB.dir=='l'?'Left bend: keep right':'Right bend: keep to the centre')}else this.bt=0;
+  if(s>P.len-25)return true}},
+{t:'The three-second rule',les:3,bare:1,nb:1,limit:120,vmax:175,start:{x:9.25,z:8},
+ d:'Follow the car ahead. When it passes a roadside post, count "one thousand one, one thousand two, one thousand three". If you reach the post before you finish counting, drop back. Keep at least 3 seconds all the way.',
+ learn:['<h3>The three-second rule</h3><ul><li>To avoid running into the car ahead you need time to react. Outside the city, three seconds is enough.</li><li>Pick a fixed object at the roadside. When the car ahead passes it, count "one thousand one, one thousand two, one thousand three".</li><li>If you have not reached the object when you finish counting, your distance is safe. If you pass it earlier, increase the gap.</li></ul>'],
+ quiz:[['Outside city limits the safe time gap to the car ahead is at least…',['Three seconds','One second','Half a second'],0],['To check the gap you…',['Count three seconds after the car ahead passes a fixed object','Count the cars around you','Look at the fuel gauge'],0],['You reach the post before you finish counting. You…',['Drop back to increase the gap','Overtake at once','Keep the same distance'],0]],
+ build(){const R=hway(30,-2050,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'120'});
+  const G=[];for(let z=-50;z>-2050;z-=100)G.push(new THREE.BoxGeometry(.35,1.6,.35).translate(R.x1+R.sh+1.2,.8,z));const pm=new THREE.Mesh(mergeGeos(G),mat(0xf4f4f2));pm.castShadow=true;scene.add(pm);
+  this.Ld=car0(0x1d3557,R.lc(1),-80,-1,{sp:26,vt:26});this.K=car0(0xe76f51,R.lc(0),120,-1,{sp:35,vt:35});this.F=car0(0x2a9d8f,R.lc(0),420,-1,{sp:37,vt:37});
+  this.C=[this.Ld,this.K,this.F];this.ks=0;this.bad=0;this.cutT=-99;this.T=LT(R.div,{})},
+ step(dt){const R=this.R,Ld=this.Ld,K=this.K;Ld.vt=23.5+5*Math.sin(-Ld.position.z/170);flow(this.C,dt);
+  if(this.ks==0&&K.position.z<S.z-8&&K.position.z>Ld.position.z+22&&Math.abs(S.x-R.lc(1))<1.5){this.ks=1;K.tx=R.lc(1);K.sig='r';K.vt=27;this.cutT=S.t}
+  else if(this.ks==1&&Math.abs(K.position.x-R.lc(1))<.05){K.sig='';this.ks=2;this.kT=S.t}else if(this.ks==2&&S.t-this.kT>9){K.tx=R.lc(0);K.sig='l';K.vt=37;this.ks=3}else if(this.ks==3&&Math.abs(K.position.x-R.lc(0))<.05){K.sig='';this.ks=4}
+  if(this.ks==1)say('A car has cut in: drop back to 3 seconds');
+  const a=aheadOf(this.C),sv=S.v/3.6;if(a&&S.v>30){const tg=a.gap/Math.max(sv,1);if(this.ks!=1)say('Gap: '+tg.toFixed(1)+' s');if(tg<3&&S.t-this.cutT>5)this.bad+=dt;else this.bad=Math.max(0,this.bad-dt*.5);if(this.bad>1.5)return'Too close: only '+tg.toFixed(1)+' s behind. Keep at least three seconds: pick a roadside post and count.'}else this.bad=Math.max(0,this.bad-dt);
+  for(const v of this.C)if(vhit(v))return'Collision. Keep a safe distance.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1950)return true}},
+{t:'Road works: changing lanes',les:3,bare:1,nb:1,limit:120,vmax:175,start:{x:12.75,z:8},
+ d:'The right lane is closed for road works ahead. Plan ahead, adapt your speed, check mirrors and blind spot, signal and move one lane left smoothly into a safe gap. Keep to 60 km/h through the works, then return to the right lane.',
+ learn:['<h3>Road works</h3><ul><li>At construction sites watch out for heavy machines and workers.</li><li>Be considerate to road workers: slow down and keep your distance.</li></ul>','<h3>Changing lanes, step by step</h3><ul><li>Plan ahead.</li><li>Adapt your speed (slow down or speed up as needed).</li><li>Scan the road.</li><li>Check your mirrors.</li><li>Check the blind spot over your shoulder.</li><li>Signal in good time.</li><li>Move into the next lane smoothly. Never jump across lanes.</li></ul>'],
+ quiz:[['The first step of changing lanes is…',['Plan ahead','Move over quickly','Sound the horn'],0],['The blind spot is checked by…',['Looking over your shoulder','Looking in the centre mirror only','Braking hard'],0],['At road works you should…',['Slow down and watch for workers and heavy machines','Overtake the works traffic quickly','Drive on the hard shoulder'],0]],
+ build(){const R=hway(30,-1550,{n:3});this.R=R;const Z=[[200,120],[-430,60],[-1010,120]];this.H=HWS(R,{zones:Z,grace:50});limSigns(R,Z);
+  sign('temp',R.x1+R.sh+1.6,-300,{w:2.6});sign('temp',2.4,-300,{w:2.6});board('RIGHT LANE CLOSED',R.x1+R.sh+2.6,-380,'#ff8a00','#111',3.6);board('END OF ROAD WORKS',R.x1+R.sh+2.6,-1000,'#ffffff','#111',3.6);
+  const dv=R.div[1],K=[];for(let i=0;i<=8;i++)K.push([R.x1-.4-(R.x1-.4-dv-.4)*i/8,-560-i*10]);for(let z=-650;z>=-950;z-=12)K.push([dv+.4,z]);for(let i=1;i<=4;i++)K.push([dv+.4+(R.x1-.4-dv-.4)*i/4,-950-i*10]);
+  this.K=K;for(const[x,z]of K)cone(x,z);
+  this.W=[worker(R.lc(2)+.4,-700),worker(R.lc(2)-.6,-840)];this.W[1].rotation.y=Math.PI/2;this.D=digger(R.lc(2)+.2,-770);
+  this.C=[[1,90,27],[1,165,27],[1,250,27],[0,60,33],[1,360,26],[0,300,33]].map(([l,z,v],i)=>car0([0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xe76f51,0x1d3557][i],R.lc(l),z,-1,{sp:v,vt:v}));
+  this.T=LT(R.div,{onChange:(k,dir)=>{if(this.lc!=null&&S.t-this.lc<3)return'Move one lane at a time. Never jump across lanes.';this.lc=S.t}});this.lc=null},
+ step(dt){const R=this.R,f=front();flow(this.C,dt);
+  for(const[x,z]of this.K)if(Math.abs(x-S.x)<1.2&&Math.abs(z-S.z)<2.5)return'You hit a cone. Leave the closed lane in good time.';
+  for(const w of this.W)if(phit(w,.2))return'You hit a road worker.';if(vhit(this.D))return'You hit the digger.';
+  if(S.x>R.div[1]+.3&&S.z<-600&&S.z>-955)return'The right lane is closed. Change lanes before the cones.';
+  for(const v of this.C)if(vhit(v))return'Collision. Check your mirrors and blind spot and wait for a safe gap.';
+  if(f<-250&&f>-560&&S.x>R.div[1])say('Right lane closed: mirrors, signal left, move over');else if(f<-430&&f>-1000)say('Road works: 60 km/h');
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h.startsWith('Over')&&f<-430&&f>-1060?'Road works: keep to 60 km/h. Be careful of workers and heavy machines.':h;
+  if(S.z<-1450)return laneOf(this.T,S.x)==2?true:'After the road works, move back to the right-hand lane to drive straight on.'}},
+{t:'Overtaking on the highway',les:3,bare:1,nb:1,limit:120,vmax:175,start:{x:9.25,z:8},
+ d:'Overtake the slow truck on the left: centre mirror, side mirror, look over your shoulder, signal left, check again, then move out smoothly. Move back right once you can see the truck in your centre mirror. Never overtake on the right.',
+ learn:['<h3>Overtaking</h3><ul><li>Scan as you do for a lane change: centre mirror, side mirror, look over your shoulder.</li><li>Switch on the left indicator, check the centre mirror again, then move smoothly into the left lane.</li><li>Move back into the right lane once the vehicle you passed appears in your centre mirror.</li></ul>','<h3>Remember</h3><ul><li>Overtaking is only allowed on the left.</li></ul>'],
+ quiz:[['On a highway you may overtake…',['Only on the left','On either side','Only on the right'],0],['You move back to the right lane after overtaking when…',['The overtaken vehicle appears in your centre mirror','You are level with it','Right away'],0],['Before moving out to overtake you check…',['Centre mirror, side mirror and over your shoulder','Only the speedometer','Nothing, if you signal'],0]],
+ build(){const R=hway(30,-2300,{n:2});this.R=R;this.H=HWS(R,{});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'120'});
+  this.Tk=car0(0xf4f4f2,R.lc(1),-130,-1,{sp:19,vt:19,len:10,h:1.25,tall:1});this.Hg=car0(0x8a817c,R.lc(0),-1000,-1,{sp:23.5,vt:23.5});this.F=car0(0x2a9d8f,R.lc(0),250,-1,{sp:36,vt:36});
+  this.C=[this.Tk,this.Hg,this.F];this.hs=0;this.hT=0;this.lT=0;this.rel=new Map();
+  this.T=LT(R.div,{onChange:(k,dir)=>{if(dir!='r')return;for(const v of this.C){if(!v.visible||Math.abs(v.position.x-R.lc(1))>1.2)continue;const g=(v.position.z-(v.len||4.4)/2)-(S.z+2.25);if(g>-6&&g<14)return'Move back to the right only when you can see the overtaken vehicle in your centre mirror.'}}})},
+ step(dt){const R=this.R,Hg=this.Hg;flow(this.C,dt);
+  for(const v of this.C){if(!v.visible)continue;const rl=v.position.z-S.z,pr=this.rel.get(v);this.rel.set(v,rl);
+   if(pr!==undefined&&pr<0&&rl>=0&&Math.abs(v.position.x-R.lc(0))<1.2&&S.x>R.div[0])return'Overtaking is only allowed on the left. Never pass a vehicle on its right side.'}
+  const bh=S.z-Hg.position.z;if(this.hs==0&&bh>8&&bh<80){this.hT+=dt;if(bh<70)say('Slow car in the left lane: do not pass it on the right');if(this.hT>5){this.hs=1;Hg.tx=R.lc(1);Hg.sig='r'}}else if(this.hs==1&&Math.abs(Hg.position.x-R.lc(1))<.05){this.hs=2;Hg.sig=''}
+  const ln=laneOf(this.T,S.x);if(ln==0){let need=false;for(const v of this.C){if(!v.visible)continue;const dz=S.z-v.position.z;if(dz>-12&&dz<150&&(Math.abs(v.position.x-R.lc(1))<1.2||v===Hg&&this.hs==0))need=true}this.lT=need?0:this.lT+dt;if(this.lT>10)return'The left lane is for overtaking. Move back to the right-hand lane.';if(this.lT>5)say('Move back to the right lane')}else this.lT=0;
+  for(const v of this.C)if(vhit(v))return'Collision. Check your mirrors and keep a safe gap.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-2200)return true}},
+{t:'Overtaking on a main road',les:3,sec:'L3.C · Overtaking, lay-bys, motorways and off-road',bare:1,nb:1,limit:100,
+ d:'A heavy truck is ahead on a two-way road. Stay well back so you can see past it. Overtake only when you can judge that you will pass it well before you meet any oncoming car. Never pull out if a car behind is already overtaking, or if the truck signals left.',
+ learn:['<h3>Judging the meeting point</h3><ul><li>Think about the distance to the oncoming vehicle and its speed.</li><li>Think about the distance you need to pass the vehicle ahead.</li><li>Work out where you will meet the oncoming vehicle, and whether you can pass in good time before that point.</li></ul>','<h3>Before you overtake</h3><ul><li>Hidden dangers, speed difference, engine power, overtaking distance, traffic and road conditions.</li><li>Never overtake a heavy vehicle from close behind: it blocks your view. Drop back to widen the gap, then move gradually towards the centre line. If there is no bend and nothing coming, you may overtake.</li></ul>','<h3>Do not overtake if…</h3><ul><li>the lane you want to use is blocked,</li><li>the vehicle ahead signals a left turn,</li><li>a vehicle behind has started to overtake you.</li><li>If in doubt, do not overtake.</li></ul>'],
+ quiz:[['You are behind a heavy truck. Before overtaking you…',['Drop back to get a better view ahead','Drive very close to it','Flash your lights constantly'],0],['The vehicle ahead signals a left turn. You…',['Do not overtake it','Overtake it on the left quickly','Sound the horn'],0],['You are not sure you can overtake safely. You…',['Do not overtake','Try anyway','Overtake on the right'],0]],
+ build(){const zj=-1050;this.zj=zj;twoZ(30,-2100,{gaps:[[zj+4,zj-4]]});sideX(zj,4,-90,-3.5,{});desert(30,-2100,8);sandTo(-2100);sign('speed',4.8,-30,{w:1.5,text:'100'});
+  this.Tk=car0(0xd9d9d9,1.75,-70,-1,{sp:16,vt:16,len:11,h:1.3,tall:1});this.Tk.gap=6;
+  this.O=[-330,-395,-1000,-1070,-1700,-1760,-2500,-3150,-3230,-3900,-4600].map((z,i)=>car0([0x8844cc,0x2a9d8f,0xe9c46a,0x264653,0xe76f51,0x1d3557][i%6],-1.75,z,1,{sp:24,vt:24}));
+  this.Fw=car0(0x6d597a,1.75,40,-1,{sp:0,vt:0});this.Fw.hold=1;this.fs=0;this.ts=0;this.close=0;this.o=0;
+  this.T=OT({van:this.Tk,onc:this.O,zone:f=>f<zj+70&&f>zj-10?'Never overtake at or near a junction.':null})},
+ step(dt){const zj=this.zj,Tk=this.Tk,Fw=this.Fw,FP=Fw.position,f=front(),sv=S.v/3.6;flow(this.O.concat([Tk]),dt,{extra:[Fw]});
+  const oncNear=(z0,dist)=>this.O.some(v=>v.visible&&v.position.z<z0&&z0-v.position.z<dist);
+  if(this.fs==0){const want=Math.min(sv+4,26);FP.z-=want*dt;if(FP.z<S.z+14)FP.z=S.z+14;FP.x=1.75;Fw.rotation.y=0;
+   if(S.z<-260&&S.x>.4&&Tk.position.z<S.z&&!oncNear(S.z,520)&&Tk.position.z>zj+300){this.fs=1;this.ft=0;Fw.sig='l'}}
+  else if(this.fs==1){this.ft+=dt;FP.z-=sv*dt;if(this.ft>1.4){this.fs=2}}
+  else if(this.fs==2){FP.z-=(Math.max(sv,16)+9)*dt;FP.x=Math.max(-1.75,FP.x-2.2*dt);Fw.rotation.y=FP.x>-1.7?.15:0;if(FP.z<Tk.position.z-(Tk.len||4.4)/2-16){this.fs=3;Fw.sig='r'}}
+  else if(this.fs==3){FP.z-=(Math.max(sv,16)+8)*dt;FP.x=Math.min(1.75,FP.x+2*dt);Fw.rotation.y=FP.x<1.7?-.14:0;if(FP.x>=1.75){this.fs=4;Fw.sig=''}}
+  else{FP.z-=26*dt;if(FP.z<-2100)Fw.visible=false}
+  if((this.fs==1||this.fs==2)&&S.x<.4&&FP.z>S.z-6)return'A vehicle behind you had started to overtake. Never pull out when someone behind is overtaking.';
+  if(this.fs==1||this.fs==2)say('The car behind is overtaking: stay in your lane');
+  if(this.ts==0&&Tk.position.z<zj+220){this.ts=1;Tk.sig='l'}
+  if(this.ts==1){Tk.stopZ=oncNear(zj,160)?zj+7:null;if(Tk.position.z<zj+6.5&&!oncNear(zj,160)){this.ts=2;Tk.hold=1;this.ta=0}}
+  if(this.ts==2){this.ta+=dt*.32;const a=Math.min(this.ta,Math.PI/2),r=7.5;Tk.position.x=1.75-r+r*Math.cos(a);Tk.position.z=zj+6.5-r*Math.sin(a);Tk.rotation.y=a;if(this.ta>=Math.PI/2){this.ts=3}}
+  if(this.ts==3){Tk.position.x-=10*dt;Tk.rotation.y=Math.PI/2;if(Tk.position.x<-85){Tk.visible=false;this.ts=4;Tk.sig=''}}
+  if(Tk.sig=='l'&&S.x<.4&&S.px>=.4&&S.z>Tk.position.z-3)return'Never overtake a vehicle that signals a left turn.';
+  if(this.ts<1&&S.x>.4&&Tk.visible){const g=(S.z-2.25)-(Tk.position.z+(Tk.len||4.4)/2);this.close=g>-1&&g<18&&S.v>20?this.close+dt:0;if(this.close>2.5)return'Too close behind a heavy vehicle: it blocks your view ahead. Drop back so you can see the road.';if(g>-1&&g<25)say('Heavy vehicle: drop back to see past it')}else this.close=0;
+  if(S.x<0){for(const v of this.O){if(!v.visible)continue;const dz=S.z-v.position.z;if(dz>0&&dz<55)return'You misjudged the meeting point: an oncoming car came too close. Overtake only when you can finish well before you meet it.'}}
+  this.o=S.v>lim+2?this.o+dt:0;if(this.o>1)return'Over the speed limit ('+lim+' km/h).';
+  const r=otStep(this.T,dt);if(r)return r;
+  for(const v of this.O.concat([Tk,Fw]))if(vhit(v))return'Collision. If in doubt, do not overtake.';
+  if(S.x<-3.5||(S.x>3.5&&Math.abs(S.z-zj)>4))return'You left the road.';
+  if(S.z<-1450)return true}},
+{t:'Using a lay-by',les:3,bare:1,nb:1,limit:100,
+ d:'Main road outside the city. You feel tired and need a rest. Never stop on the road itself: signal right and stop in the lay-by. When you are ready, scan well, signal left and pull out into a safe gap.',
+ learn:['<h3>Lay-bys, stopping and parking</h3><ul><li>To stop, use lay-bys or parking places.</li><li>Stop and park only where it is properly marked: parking areas, lay-bys or rest areas.</li><li>Parking on a primary road outside built-up areas is prohibited.</li><li>When you move out of a lay-by or parking place, scan well and signal.</li></ul>'],
+ quiz:[['You need to stop for a rest outside the city. You stop…',['In a lay-by, parking area or rest area','On the road with hazard lights on','On the centre line'],0],['Parking on a primary road outside built-up areas is…',['Prohibited','Allowed at night','Allowed with hazards on'],0],['Before moving out of a lay-by you…',['Scan well and signal','Just drive off','Sound the horn'],0]],
+ build(){twoZ(30,-1350,{gaps:[[-640,-780]]});mkZ(0,-640,-780,'d');mkZ(-3.3,-640,-780,'s');road(3.5,7.6,-640,-780,.012);mkZ(3.5,-640,-780,'d');mkZ(7.4,-640,-780,'s');
+  desert(30,-1350,10);sign('park',9,-600,{w:1.3});board('LAY-BY 500 m',5,-150,'#1257b5','#fff',2.8);board('LAY-BY',9.5,-635,'#1257b5','#fff',2);sign('speed',4.8,-30,{w:1.5,text:'100'});
+  this.C=[200,330,470].map((z,i)=>car0([0x2a9d8f,0x8844cc,0xe9c46a][i],1.75,z,-1,{sp:25,vt:25}));this.O=[-300,-520,-900,-1300].map((z,i)=>car0([0xe76f51,0x264653,0x1d3557,0x6d597a][i],-1.75,z,1,{sp:24,vt:24}));
+  this.st=0;this.o=0;this.stopT=0;this.restT=0;this.inn=0;this.outT=null;this.sp2=0},
+ step(dt){const f=front();flow(this.C,dt);flow(this.O,dt);const inLay=S.x>3.8&&S.z<-645&&S.z>-778;
+  if(f<-150&&!this.st&&f>-640)say('Tired: stop in the lay-by ahead');
+  if(S.z<-120){this.stopT=S.v<3&&!inLay?this.stopT+dt:0;if(this.stopT>1.2)return'Stopping or parking on a primary road outside built-up areas is prohibited. Use the lay-by.'}
+  if(!this.inn&&S.x>3.6&&S.px<=3.6){if(S.sig!=='r'||S.sigT<1)return'Signal right before you pull into the lay-by.';this.inn=1}
+  if(S.x>3.6&&(S.z>-642||S.z<-778))return'You left the road. Enter and leave the lay-by on the road surface.';
+  if(this.st==0&&inLay&&S.v<.5){this.restT+=dt;say('Resting… '+Math.max(0,3-this.restT).toFixed(1)+' s');if(this.restT>3){this.st=1;this.restAt=S.t;note('Rested. Now scan well and signal left before you move out.')}}
+  if(this.st==1&&!this.sp2){this.sp2=1;for(const[k,z]of[[0,S.z+150],[1,S.z+230]]){const v=car0([0xd62828,0x0a9396][k],1.75,z,-1,{sp:25,vt:25});this.C.push(v)}}
+  if(this.st==1&&inLay)say('Mirrors, signal left, wait for a gap');
+  if(this.st==1&&S.x<3.4&&S.px>=3.4){if(S.chk<this.restAt)return'Before you move out of the lay-by, check your mirrors and blind spot (tap a mirror).';if(S.sig!=='l'||S.sigT<1)return'Signal left before you move out of the lay-by.';
+   for(const v of this.C){if(!v.visible)continue;const g=v.position.z-S.z;if(Math.abs(v.position.x-1.75)<1.2&&g>-4&&g<60)return'A car was coming. Scan well and wait for a safe gap before you pull out of the lay-by.'}this.st=2;this.outT=S.t}
+  if(this.outT!=null&&S.x<3.3&&S.t-this.outT>6&&S.sig==='l')return'Cancel the indicator after you pull out.';
+  if(this.st==0&&S.z<-790)return'You needed a rest: stop in the lay-by.';
+  for(const v of this.C.concat(this.O))if(vhit(v))return'Collision. Scan well before you move.';
+  this.o=S.v>lim+2?this.o+dt:0;if(this.o>1)return'Over the speed limit ('+lim+' km/h).';
+  if(S.x<.4)return'Keep to the right side of the road.';if(S.x>7.4)return'You left the road.';
+  if(S.z<-1280)return true}},
+{t:'Joining the motorway',les:3,bare:1,nb:1,limit:120,vmax:175,start:{x:16.25,z:8},
+ d:'Use the slip road to build up speed to match the motorway traffic. Check your mirrors and blind spot, signal left, give way, and join in a suitable gap. Do not stop at the end of the slip road and do not cut in sharply.',
+ learn:['<h3>On a motorway, never…</h3><ul><li>drive slower than 60 km/h (the minimum speed),</li><li>stop or park,</li><li>walk or ride a bicycle,</li><li>reverse or turn around.</li></ul>','<h3>Joining from the slip road</h3><ul><li>Adapt your speed to the motorway traffic.</li><li>Give way to vehicles already on the motorway.</li><li>Join in a suitable gap.</li><li>Avoid stopping at the end of the slip road, and do not cut in sharply.</li></ul>'],
+ quiz:[['The minimum speed on a motorway is…',['60 km/h','40 km/h','100 km/h'],0],['When joining a motorway you…',['Give way to motorway traffic and join in a suitable gap','Expect motorway traffic to stop for you','Stop at the end of the slip road and wait'],0],['On a motorway you may…',['Drive at a steady speed within the limits','Reverse if you miss your exit','Stop on the hard shoulder for a rest'],0]],
+ build(){const R=hway(30,-1250,{n:3});this.R=R;road(R.x1,R.x1+3.6,60,-280,.013);mkZ(R.x1,60,-90,'s');mkZ(R.x1,-90,-270,'d');mkZ(R.x1+3.4,60,-280,'s');
+  for(let i=0;i<6;i++)MK.add(0xffffff,.15,5,R.x1+3.4-i*.55,-283-i*5,.035);
+  sign('mway',R.x1+5.4,-25,{w:1.5});board('MIN 60',R.x1+5.6,-120,'#1257b5','#fff',2);sign('speed',2.3,-60,{w:1.6,text:'120'});
+  this.H=HWS(R,{min:1,noStop:1,shOK:1,edgeOK:1,minFrom:-300});this.C=[];this.gq=[30,36,95,30,34,110,32,38,120,28,90];this.gi=0;this.last=null;
+  const add=(x,z,v)=>{const c=car0([0x2a9d8f,0x8844cc,0xe9c46a,0x264653,0xe76f51,0x1d3557,0x6d597a][this.C.length%7],x,z,-1,{sp:v,vt:v});c.endZ=-1300;this.C.push(c);return c};this.add=add;
+  add(R.lc(1),-60,30);add(R.lc(1),110,30);add(R.lc(0),40,35);
+  let z=-40;while(z<300){this.last=add(R.lc(2),z,26);z+=this.gq[this.gi++%this.gq.length]}
+  this.j=0;this.jT=null;this.stopT=0;this.T=LT(R.div,{})},
+ step(dt){const R=this.R;flow(this.C,dt);
+  while(this.last.position.z<S.z+330-this.gq[this.gi%this.gq.length]){const g=this.gq[this.gi++%this.gq.length];this.last=this.add(R.lc(2),this.last.position.z+g,26)}
+  for(const v of this.C)if(vhit(v))return'Collision. Give way to motorway traffic and join in a suitable gap.';
+  if(!this.j){
+   if(S.z<-40){this.stopT=S.v<5?this.stopT+dt:0;if(this.stopT>1.5)return'Avoid stopping at the end of the slip road. Adapt your speed and look for a gap early.'}
+   if(S.x>R.x1+3.6-.5)return'You left the road.';
+   if(S.z<-262)return'The slip road ended. Join the motorway in a suitable gap before it ends.';
+   say(S.z>-90?'Build up speed on the slip road':'Mirrors, signal left, join in a gap');
+   if(S.x<R.x1&&S.px>=R.x1){
+    if(S.t-S.chk>8)return'Check your mirrors and blind spot (tap a mirror) before you join the motorway.';
+    if(S.sig!=='l'||S.sigT<1)return'Signal left before you join the motorway.';
+    if(S.v<50)return'Too slow to join. Use the slip road to match the speed of the motorway traffic.';
+    if(Math.abs(S.h)>.22)return'Do not cut in sharply. Move onto the motorway smoothly.';
+    for(const v of this.C){if(!v.visible||Math.abs(v.position.x-R.lc(2))>1.2)continue;const vl=(v.len||4.4)/2,gb=(v.position.z-vl)-(S.z+2.25),ga=(S.z-2.25)-(v.position.z+vl);
+     if(gb>-4.5&&gb<11)return'You cut in front of a motorway vehicle. Give way and join in a suitable gap.';if(ga>-4.5&&ga<4)return'Too close to the car ahead. Join in a suitable gap.'}
+    this.j=1;this.jT=S.t;this.H.shOK=0;this.H.edgeOK=0;this.T.cur=null}
+   return}
+  if(S.t-this.jT>6&&S.t-this.jT<20&&S.sig==='l'&&!this.T.doneT)return'Cancel the indicator after you join the motorway.';
+  const r=ltStep(this.T,dt,this.C);if(r)return r;const h=hwStep(this.H,dt);if(h)return h;
+  if(S.z<-1150)return true}},
+{t:'Lane discipline and leaving the motorway',les:3,bare:1,nb:1,nosnap:1,limit:120,vmax:175,start:{x:12.75,z:8},
+ d:'Keep to the right-hand lane; use the other lanes only to overtake. Take exit 31: be in the right lane in good time, signal right, and slow down on the slip road, not on the motorway. The exit bend is sharp. If the car skids: release gas and brake and steer into the skid.',
+ learn:['<h3>Lane discipline</h3><ul><li>To drive straight on, keep to the right-hand lane. Use the left lane only for overtaking.</li><li>Do not change lanes without need, and do not stay in the far-left lane for long.</li><li>Keep steady in the centre of your lane, and watch for other drivers changing lanes.</li><li>Be aware of the speed of the vehicles around you.</li></ul>','<h3>Leaving a motorway</h3><ul><li>Move to the right lane and take the correct position in time.</li><li>Signal, check your mirrors and adapt your speed.</li><li>Use the slip road to slow down. Exit roads can curve sharply and be quite short.</li></ul>','<h3>If you skid</h3><ul><li>Release the accelerator and the brake.</li><li>Steer in the same direction as the skid.</li><li>Let the wheels roll so they regain their grip.</li></ul>'],
+ quiz:[['On a three-lane motorway, to drive straight on you use…',['The right-hand lane','The left-hand lane','The middle lane always'],0],['Where should you slow down to leave a motorway?',['On the slip road','In the right lane of the motorway','In the left lane'],0],['Your car skids. You…',['Release accelerator and brake and steer in the direction of the skid','Brake as hard as you can','Accelerate out of it'],0]],
+ build(){const R=hway(30,-1750,{n:3});this.R=R;this.H=HWS(R,{min:1,noStop:1});sign('speed',R.x1+R.sh+1.3,-30,{w:1.6,text:'120'});
+  road(R.x1,R.x1+3.6,-1240,-1470,.013);mkZ(R.x1,-1240,-1460,'d');
+  board('EXIT 31 · 1 km',R.x1+R.sh+2.6,-800,'#0a7a3d','#fff',3.4);board('EXIT 31 · 500 m',R.x1+R.sh+2.6,-1050,'#0a7a3d','#fff',3.4);board('EXIT 31',R.x1+R.sh+4.4,-1265,'#0a7a3d','#fff',2.4);
+  const ex=R.x1+1.75,E=new Path(ex,-1240);E.line(ex,-1460);this.es0=E.len;E.arc(ex+45,-1460,45,-Math.PI/2,-Math.PI);this.es1=E.len;E.line(ex+330,-1505);this.E=E;
+  ribAdd([ribGeo(E,-2.1,2.1,.012,this.es0-6,E.len,2)],ASPH());const G=[];ribLine(G,E,-1.95,this.es0,E.len);ribLine(G,E,1.95,this.es0,E.len);ribAdd(G,mat(0xffffff));
+  {const[x,z,h]=atOff(E,this.es0-60,4);sign('bendr',x,z,{w:1.3,rot:h,plate:'50 km/h'})}
+  this.sk0=this.es1+50;for(let i=0;i<5;i++){const[x,z]=atOff(E,this.sk0+i*3,(i%2?.6:-.5));flat(2.2,1.6,0xc7a26b,x,z,.02)}
+  this.Vn=car0(0xf4f4f2,R.lc(2),-230,-1,{sp:22,vt:22,len:6.2,h:1.1,tall:1});this.Vn.endZ=-1000;
+  this.C=[this.Vn,car0(0x2a9d8f,R.lc(1),120,-1,{sp:34,vt:34}),car0(0xe9c46a,R.lc(0),300,-1,{sp:37,vt:37}),car0(0x8844cc,R.lc(1),-700,-1,{sp:29,vt:29})];
+  this.T=LT(R.div.concat([R.x1]),{});this.hog=0;this.ps=0;this.sk=0;this.cor=0;this.ex=0},
+ step(dt){const R=this.R,f=front();flow(this.C,dt);
+  for(const v of this.C)if(vhit(v))return'Collision. Watch out for other drivers changing lanes.';
+  if(!this.ex&&S.z<-1452&&S.x>R.x1+.3)this.ex=1;
+  if(!this.ex){const r=ltStep(this.T,dt,this.C);if(r)return r;
+   const ln=laneOf(this.T,S.x);if(ln<2){let need=false;for(const v of this.C){if(!v.visible||Math.abs(v.position.x-R.lc(2))>1.2)continue;const dz=S.z-v.position.z;if(dz>-15&&dz<130)need=true}
+    this.hog=need?0:this.hog+dt;if(ln==0&&this.hog>8)return'Do not drive in the far-left lane for long. It is for overtaking only.';if(this.hog>12)return'Keep to the right-hand lane to drive straight on. Use the other lanes only to overtake.';if(this.hog>6)say('Move back to the right lane')}else this.hog=0;
+   if(f<-1150&&ln<2)return'Take the correct lane in time: be in the right-hand lane well before the exit.';
+   if(f<-1060&&f>-1240&&ln<=2&&S.v<70)return'Do not slow down on the motorway. Keep your speed until you are on the slip road, then slow down there.';
+   if(f<-800&&f>-1240)say('Exit 31: right lane, then signal right');else if(S.x>R.x1)say('Slow down on the slip road');
+   if(S.x>R.x1&&S.z<-1240&&S.v>0)this.H.shOK=1;this.H.min=S.x<R.x1;if(!this.H.min)this.H.slowT=0;
+   if(S.x<R.x1&&S.z<-1470)return'You missed the exit. Never stop, reverse or turn around on a motorway: carry on to the next exit.';
+   if(S.x>R.x1+3.6-.55&&S.z<-1240)return'You left the road.';
+   const h=hwStep(this.H,dt);if(h)return h;return}
+  const E=this.E,{s,d}=latOf(E,S.x,S.z);if(Math.abs(d)>2.7)return'You left the exit road.';
+  if(this.ps<this.es0&&s>=this.es0&&S.v>55)return'Too fast for the exit bend ('+Math.round(S.v)+' km/h). Exit roads can curve sharply: slow down on the slip road.';
+  this.ps=s;if(S.v>62)return'Too fast on the exit road. Watch your speed.';
+  if(!this.sk&&s>this.sk0&&S.v>15){this.sk=1;this.skT=0;this.cor=0;note('Sand on the road: the back of the car slides LEFT')}
+  if(this.sk==1){this.skT+=dt;S.h-=.6*dt;say('SKID! Release gas and brake, steer LEFT');
+   if(this.skT>.25&&keys.up)return'In a skid, release the accelerator.';if(this.skT>.25&&keys.down)return'In a skid, release the brake: let the wheels roll so they regain grip.';
+   if(lastSt<-.15)return'Wrong way: the back of the car slid left, so steer left, in the direction of the skid.';
+   if(lastSt>.15)this.cor+=dt;if(this.cor>.6){this.sk=2;note('Skid corrected. Well done.')}else if(this.skT>1.8)return'Steer into the skid quickly: release the pedals and steer in the direction the back of the car slides.'}
+  if(s>E.len-30)return true}},
+{t:'Dirt roads and off-road',les:3,bare:1,nb:1,nosnap:1,limit:80,
+ d:'The asphalt ends and a desert track begins. Engage 4WD before you leave the asphalt. Drive slowly (40 km/h or less) and never overtake in dust: stay behind the dusty 4x4 until it turns off.',
+ acts:[['4wd','4WD']],actsWhen(){return S.v<30},
+ learn:['<h3>Dirt roads and off-road</h3><ul><li>Off-road, use four-wheel drive (4WD).</li><li>Drive slowly, and never overtake when it is dusty.</li><li>Before you drive off-road, take one of the designated off-road courses.</li></ul>'],
+ quiz:[['When driving off-road you should use…',['Four-wheel drive (4WD)','Two-wheel drive only','The parking brake'],0],['On a dusty track you…',['Drive slowly and never overtake','Overtake quickly to get out of the dust','Switch on hazards and speed up'],0],['Before you drive off-road for the first time it is best to…',['Attend a designated off-road course','Follow any car into the desert','Let some air out of one tyre'],0]],
+ build(){twoZ(30,-150);const P=new Path(0,-140);P.line(0,-300).bez(0,-360,20,-400).bez(40,-440,40,-500).line(40,-1020);this.P=P;
+  ribAdd([ribGeo(P,-4.2,4.2,.008,0,P.len,2)],mat(0xb08a5a));desert(30,-1020,10);board('END OF ASPHALT · 4WD ONLY',5.4,-110,'#ffd60a','#111',3.6);sign('speed',5,-20,{w:1.5,text:'80'});
+  const D=new Path(),q=[];for(let s=140;s<=640;s+=2)q.push(atOff(P,s,1.9));D.pt(q[0][0],q[0][1]);for(const[x,z]of q)D.pt(x,z);const[lx,lz]=D.last();D.bez(lx,lz-30,lx+40,lz-40).line(lx+220,lz-46);
+  ribAdd([ribGeo(D,-2.2,2.2,.006,D.len-260,D.len,2)],mat(0xb08a5a));
+  this.Dv=vehicle(0x7a6a4f,{len:4.8,h:1,tall:1});this.Da=agent(this.Dv,D,{vt:7,sp:7,hideEnd:1});
+  const Q=offPath(P,-1.9,true,0,P.len);this.Oa=agent(vehicle(0x3d5a80,{len:4.8,h:1,tall:1}),Q,{s:0,vt:0,sp:0});this.Oa.wait=1;this.os=0;
+  this.dust=0;this.ps=0;this.o=0},
+ step(dt){agStep(this.Da,dt);agStep(this.Oa,dt);const P=this.P,onDirt=S.z<-142,f=front();
+  if(!onDirt){if(S.x<.4)return'Keep to the right side of the road.';if(S.x>3.5)return'You left the road.';if(f<-60)say('Dirt track ahead: engage 4WD');setLim(80)}
+  else{if(!(S.tog||{})['4wd'])return'Engage four-wheel drive (4WD) before you drive off-road.';setLim(40);const{s,d}=latOf(P,S.x,S.z);if(Math.abs(d)>4.1)return'Stay on the track.';
+   this.o=S.v>42?this.o+dt:0;if(this.o>1)return'Drive slowly on dirt roads: 40 km/h or less here.';
+   const Dp=this.Dv.position,ds=this.Da.off?null:latOf(P,Dp.x,Dp.z).s;
+   if(ds!=null&&this.Da.s<this.Da.p.len-230){if((this.ps<=ds&&s>ds)||(ds-s<14&&ds-s>-6&&d<.6))return'Never overtake when it is dusty: you cannot see what is coming.'}
+   this.ps=s;
+   const gap=ds!=null&&this.Da.s<this.Da.p.len-200?ds-s:999,dense=gap<90;
+   if(dense){if(!this.dust){this.dust=1;scene.background=new THREE.Color(0xcdb38a);scene.fog=new THREE.Fog(0xcdb38a,4,60)}scene.fog.near=Math.max(2,gap*.25);scene.fog.far=25+gap*1.3;say('Dust: stay behind, no overtaking')}
+   else if(this.dust){this.dust=0;scene.background=BG0;scene.fog=new THREE.Fog(BG0,150,620)}
+   if(!this.os&&s>300){this.os=1;this.Oa.wait=0;this.Oa.vt=8;this.Oa.sp=8;this.Oa.s=Math.max(0,this.Oa.p.len-(s+150))}
+   if(d<-.3)return'Keep to the right side of the track.';
+   if(s>P.len-30)return true}
+  if(vhit(this.Dv))return'You ran into the 4x4 ahead. Keep your distance in the dust.';if(vhit(this.Oa.v))return'Collision with an oncoming 4x4. Keep right and drive slowly.'}},
 
 ];
 function askSign(sc,s){const names=sc.G;modal('<h2>Sign ahead. Which group is it?</h2>');const c=document.createElement('canvas');drawSign(c,s.k,s.k=='dir'?'ABU DHABI':'');c.style.width=(s.k=='dir'||s.k=='temp'?200:130)+'px';$('box').appendChild(c);
@@ -1382,16 +1747,16 @@ function load(i){li=i;L=LESSONS[i];disposeScene(scene);try{R.renderLists.dispose
  SUN=new THREE.DirectionalLight(0xfff1dc,.8);SUN.castShadow=true;SUN.shadow.mapSize.set(SHM,SHM);const sc=SUN.shadow.camera;sc.left=-40;sc.right=40;sc.top=40;sc.bottom=-40;sc.near=1;sc.far=240;SUN.shadow.bias=-.0005;SUN.shadow.normalBias=.04;scene.add(SUN);scene.add(SUN.target);
  plane(2600,2600,EM().sand,0,-500,-.02,14);
  L.build();MK.flush();car=vehicle(0xf2f4f6,{player:1});interior(car);if(!L.bare)dress();SKY=skyDome();scene.add(SKY);
- const st0=L.start||{x:1.75,z:8};GOOD={x:st0.x,z:st0.z,h:st0.h||0};mirStale();S={x:st0.x,z:st0.z,pz:st0.z,px:st0.x,h:st0.h||0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0,gear:'D',chk:-99,chkN:0,pb:false,eng:true,lock:false,act:{},alog:[]};hornUp();H.n=0;H.t=0;H.last=0;
+ const st0=L.start||{x:1.75,z:8};GOOD={x:st0.x,z:st0.z,h:st0.h||0};mirStale();S={x:st0.x,z:st0.z,pz:st0.z,px:st0.x,h:st0.h||0,v:0,belt:true,sig:'',low:false,hz:false,t:0,ps:'',sigT:0,gear:'D',chk:-99,chkN:0,pb:false,eng:true,lock:false,act:{},tog:{},alog:[]};hornUp();H.n=0;H.t=0;H.last=0;
  $('tt').textContent='L'+L.les+' · '+L.no+' · '+L.title;APP.classList.toggle('rev',!!L.rev);buildActs();$('td').textContent=L.d;$('mission').classList.remove('min');setLim(L.limit);$('msg').textContent='';for(const k in keys)keys[k]=false;wheelA=0;
  CAM.init=false;car.px=S.x;car.pz=S.z;car.pv=0;gaugeDirty()}
 function modal(html){running=false;$('box').innerHTML=html;$('modal').style.display='flex';$('box').scrollTop=0}
 function btn(text,fn,cls){const b=document.createElement('button');b.textContent=text;b.className=cls===undefined?'go':cls;b.onclick=()=>{b.blur();fn()};$('box').appendChild(b);return b}
 function start(){$('modal').style.display='none';running=true;CAM.init=false}
-const APPV='2026.12.19-2';let menuL=1;
-function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The three mirrors show what is behind you. Tap any mirror to check your mirrors and blind spot before you change lanes, overtake or pull out. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material. <span style="opacity:.6">Version '+APPV+'</span></p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
+const APPV='2026.12.19-3';let menuL=1;
+function menu(les){menuL=les||(L&&L.les)||1;modal('<h2>UAE driving theory · 3D practice</h2><p>Each lesson follows your e-learning text. Read the card, drive the scene, then answer the quiz. Break a rule and the drive stops and tells you why. Drive on the right.</p><div class="row" id="tabs"></div><p style="margin-top:8px;opacity:.85">Hold your phone sideways. Turn the wheel (bottom left) to steer, or tap the tilt button (top right) to steer by tilting the phone. GAS is bottom right with BRAKE beside it. Tap the centre of the wheel for the horn. The three mirrors show what is behind you. Tap any mirror to check your mirrors and blind spot before you change lanes, overtake or pull out. Some drives add a D/R gear lever and parking controls.</p><p style="margin-top:6px;opacity:.7">Keyboard: arrows or WASD · Q/E signals · V mirrors · G read the speedometer (when covered) · R gear · P parking brake · B belt · L beam · H hazards · N horn · C camera.</p><p style="margin-top:6px;opacity:.7">Unofficial practice tool made from your course text. It is not EDC material. <span style="opacity:.6">Version '+APPV+'</span></p><div class="row" id="set"></div><div class="lv" id="lv"></div>');
  const tb=$('tabs'),sb=(t,f)=>{const b=btn(t,f,'');$('set').appendChild(b);return b};
- for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
+ for(const[n,t]of[[1,'Lesson 1 · Rules, signs and signals'],[2,'Lesson 2 · Driving inside the city'],[3,'Lesson 3 · Driving outside the city']]){const b=btn(t,()=>menu(n),menuL==n?'go':'');tb.appendChild(b)}
  sb(tiltOn?'Tilt steering: on':'Turn on tilt steering',()=>{tiltOn?disableTilt():enableTilt();setTimeout(()=>menu(menuL),1300)});
  sb('Graphics: '+(GQ?'fast':'sharp HD'),()=>{try{localStorage.setItem('uaegq',GQ?0:1);sessionStorage.setItem('uaeMenu',menuL)}catch(e){}location.reload()});
  sb('Mirrors: '+(MIRON?'shown':'hidden'),()=>{MIRON=MIRON?0:1;try{localStorage.setItem('uaemir',MIRON)}catch(e){}APP.classList.toggle('mirs',!!MIRON);menu(menuL)});
@@ -1405,22 +1770,22 @@ function quiz(n,score){if(n>=L.quiz.length){const ok=score==L.quiz.length;if(ok)
  const[q,o,a]=L.quiz[n];modal('<h2>Question '+(n+1)+' of '+L.quiz.length+'</h2><p>'+q+'</p>');
  let picked=false;const bs=o.map((t,i)=>btn(t,()=>{if(picked)return;picked=true;bs[a].style.background='#1b7f4b';if(i!=a)bs[i].style.background='#a4262c';btn('Continue',()=>quiz(n+1,score+(i==a?1:0)))},'opt'))}
 const VIEWN=['Chase view','Driver view','High view'];
-function toggle(k){if(k=='m'){menu();return}if(k=='c'){view=(view+1)%3;CAM.init=false;note(VIEWN[view]);return}if(k=='f'){fullscreen();return}if(k=='t'){tiltOn?disableTilt():enableTilt();return}if(k=='z'){tiltNeutral=rawRoll;note('Tilt recentred');return}if(k=='x'){tiltInv=!tiltInv;note('Tilt direction reversed');return}if(!running)return;if(k=='v'){check();return}if(k=='r'){setGear();return}if(k=='p'){doAct('pb');return}
+function toggle(k){if(k=='m'){menu();return}if(k=='c'){view=(view+1)%3;CAM.init=false;note(VIEWN[view]);return}if(k=='f'){fullscreen();return}if(k=='t'){tiltOn?disableTilt():enableTilt();return}if(k=='z'){tiltNeutral=rawRoll;note('Tilt recentred');return}if(k=='x'){tiltInv=!tiltInv;note('Tilt direction reversed');return}if(!running)return;if(k=='g'){spdLook();return}if(k=='v'){check();return}if(k=='r'){setGear();return}if(k=='p'){doAct('pb');return}
  if(k=='q')S.sig=S.sig=='l'?'':'l';if(k=='e')S.sig=S.sig=='r'?'':'r';if(k=='b')S.belt=!S.belt;if(k=='l')S.low=!S.low;if(k=='h')S.hz=!S.hz}
 const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',' ':'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 const norm=e=>e.key.length>1?e.key:e.key.toLowerCase();
-addEventListener('keydown',e=>{const k=norm(e);if(map[k]){if(running){keys[map[k]]=true;e.preventDefault()}}else if(k=='n'){if(running&&!e.repeat)hornDown()}else if(!e.repeat&&'qeblhcmftzxrvp'.includes(k))toggle(k)});
+addEventListener('keydown',e=>{const k=norm(e);if(map[k]){if(running){keys[map[k]]=true;e.preventDefault()}}else if(k=='n'){if(running&&!e.repeat)hornDown()}else if(!e.repeat&&'qeblhcmftzxrvpg'.includes(k))toggle(k)});
 addEventListener('keyup',e=>{const k=norm(e);if(k=='n')hornUp();else if(map[k])keys[map[k]]=false});
 document.querySelectorAll('[data-h]').forEach(b=>{const k=b.dataset.h;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}keys[k]=true};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys[k]=false;b.oncontextmenu=e=>e.preventDefault()});
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{toggle(b.dataset.t);b.blur()});
 $('mission').onclick=()=>$('mission').classList.toggle('min');
 function physics(dt){S.t+=dt;S.pz=S.z;S.px=S.x;if(S.sig!==S.ps){S.ps=S.sig;S.sigT=0}else S.sigT+=dt;
  const rev=S.gear=='R',can=!S.pb&&S.eng;
- if(keys.up&&can)S.v+=(rev?6:18)*dt;else S.v-=(S.pb?30:5)*dt;if(keys.down)S.v-=45*dt;S.v=Math.max(0,Math.min(rev?12:130,S.v));
+ if(keys.up&&can)S.v+=(rev?6:18)*dt;else S.v-=(S.pb?30:5)*dt;if(keys.down)S.v-=45*dt;S.v=Math.max(0,Math.min(rev?12:(L.vmax||130),S.v));
  const hold=L.holdWheel&&S.v<.5;if(hold&&(keys.left||keys.right))wheelA=Math.max(-135,Math.min(135,wheelA+((keys.right?1:0)-(keys.left?1:0))*170*dt));
  const st=Math.max(-1,Math.min(1,(hold?0:(keys.left?1:0)-(keys.right?1:0))+tilt-wheelA/110));lastSt=st;
  const ms=S.v/3.6,rate=Math.min(ms/(L.rmin||7),1.1)*Math.min(1,14/Math.max(ms,1)),sg=rev?-1:1;
- S.h+=st*rate*dt*sg;if(Math.abs(st)<.02&&S.v>.5){const q=Math.round(S.h/(Math.PI/2))*(Math.PI/2),e=S.h-q;if(Math.abs(e)<.35)S.h-=e*Math.min(1,2.5*dt)}
+ S.h+=st*rate*dt*sg;if(!L.nosnap&&Math.abs(st)<.02&&S.v>.5){const q=Math.round(S.h/(Math.PI/2))*(Math.PI/2),e=S.h-q;if(Math.abs(e)<.35)S.h-=e*Math.min(1,2.5*dt)}
  if(S.h>Math.PI)S.h-=TAU;else if(S.h<-Math.PI)S.h+=TAU;
  S.x-=Math.sin(S.h)*ms*dt*sg;S.z-=Math.cos(S.h)*ms*dt*sg}
 function tick(dt){if(!(dt>0))return;if(!isFinite(tilt))tilt=0;if(!isFinite(wheelA))wheelA=0;if(H.on)H.t+=dt;physics(dt);
@@ -1429,21 +1794,21 @@ function tick(dt){if(!(dt>0))return;if(!isFinite(tilt))tilt=0;if(!isFinite(wheel
  if(r===undefined&&!L.nb){const max=L.xmax||4,min=-3.7;if(S.x>max)r='You left the road.';else if(S.x<min)r='You crossed into the oncoming side.';else if(S.x<.4&&!L.free)r='Keep to the right side of the road. You drifted into oncoming lanes.'}
  if(r===true)quiz(0,0);else if(r)fail(r)}
 /* ---------- dashboard ---------- */
-const SPD=$('spdc');let gKey='';function gaugeDirty(){gKey=''}
-function drawGauge(v,lm){const cw=SPD.clientWidth||100,D=Math.round(cw*Math.min(window.devicePixelRatio||1,3));if(SPD.width!==D){SPD.width=D;SPD.height=D}
+const SPD=$('spdc');const spdHid=()=>!!(L&&L.hideSpd&&running&&!(S.spdT>S.t));function spdLook(){if(!running||!L.hideSpd)return;S.spdT=S.t+2.5;S.spdN=(S.spdN||0)+1}$('gauge').onpointerdown=e=>{e.preventDefault();spdLook()};let gKey='';function gaugeDirty(){gKey=''}
+function drawGauge(v,lm,hid){const cw=SPD.clientWidth||100,D=Math.round(cw*Math.min(window.devicePixelRatio||1,3));if(SPD.width!==D){SPD.width=D;SPD.height=D}
  const g=SPD.getContext('2d'),s=D/200;g.setTransform(s,0,0,s,0,0);g.clearRect(0,0,200,200);
  let gr=g.createRadialGradient(100,80,8,100,100,98);gr.addColorStop(0,'#2d343e');gr.addColorStop(1,'#0b0d11');g.fillStyle=gr;g.beginPath();g.arc(100,100,97,0,7);g.fill();
  g.lineWidth=4;gr=g.createLinearGradient(0,0,0,200);gr.addColorStop(0,'#aab3be');gr.addColorStop(1,'#3b424b');g.strokeStyle=gr;g.stroke();
- const A=x=>Math.PI*(.75+1.5*Math.min(x,140)/140);
- g.lineCap='butt';g.lineWidth=7;g.strokeStyle='rgba(70,200,120,.55)';g.beginPath();g.arc(100,100,82,A(0),A(lm));g.stroke();g.strokeStyle='rgba(235,60,70,.85)';g.beginPath();g.arc(100,100,82,A(lm),A(140));g.stroke();
+ const GM=lm>120?180:140,A=x=>Math.PI*(.75+1.5*Math.min(x,GM)/GM);
+ g.lineCap='butt';g.lineWidth=7;g.strokeStyle='rgba(70,200,120,.55)';g.beginPath();g.arc(100,100,82,A(0),A(lm));g.stroke();g.strokeStyle='rgba(235,60,70,.85)';g.beginPath();g.arc(100,100,82,A(lm),A(GM));g.stroke();
  g.textAlign='center';g.textBaseline='middle';
- for(let k=0;k<=140;k+=5){const a=A(k),mj=k%20==0,r1=mj?66:71;g.strokeStyle=mj?'#eef2f6':'#7d8895';g.lineWidth=mj?3:1.4;g.beginPath();g.moveTo(100+Math.cos(a)*r1,100+Math.sin(a)*r1);g.lineTo(100+Math.cos(a)*77,100+Math.sin(a)*77);g.stroke();
+ for(let k=0;k<=GM;k+=5){const a=A(k),mj=k%20==0,r1=mj?66:71;g.strokeStyle=mj?'#eef2f6':'#7d8895';g.lineWidth=mj?3:1.4;g.beginPath();g.moveTo(100+Math.cos(a)*r1,100+Math.sin(a)*r1);g.lineTo(100+Math.cos(a)*77,100+Math.sin(a)*77);g.stroke();
   if(mj){g.fillStyle='#d3dae2';g.font='700 13px system-ui,sans-serif';g.fillText(k,100+Math.cos(a)*53,100+Math.sin(a)*53)}}
- const a=A(v);g.save();g.shadowColor='rgba(255,140,30,.7)';g.shadowBlur=8;g.strokeStyle='#ff8c1a';g.lineWidth=4.5;g.lineCap='round';g.beginPath();g.moveTo(100-Math.cos(a)*12,100-Math.sin(a)*12);g.lineTo(100+Math.cos(a)*75,100+Math.sin(a)*75);g.stroke();g.restore();
+if(!hid){const a=A(v);g.save();g.shadowColor='rgba(255,140,30,.7)';g.shadowBlur=8;g.strokeStyle='#ff8c1a';g.lineWidth=4.5;g.lineCap='round';g.beginPath();g.moveTo(100-Math.cos(a)*12,100-Math.sin(a)*12);g.lineTo(100+Math.cos(a)*75,100+Math.sin(a)*75);g.stroke();g.restore()}
  g.fillStyle='#22262c';g.beginPath();g.arc(100,100,9,0,7);g.fill();g.strokeStyle='#ff8c1a';g.lineWidth=2;g.stroke();
- g.fillStyle=v>lm+.5?'#ff5a5f':'#ffffff';g.font='800 31px system-ui,sans-serif';g.fillText(Math.round(v),100,139);g.fillStyle='#93a0ad';g.font='700 10.5px system-ui,sans-serif';g.fillText('km/h',100,160)}
+ g.fillStyle=hid?'#ffd60a':v>lm+.5?'#ff5a5f':'#ffffff';g.font=hid?'800 22px system-ui,sans-serif':'800 31px system-ui,sans-serif';g.fillText(hid?'TAP':Math.round(v),100,139);g.fillStyle='#93a0ad';g.font='700 10.5px system-ui,sans-serif';g.fillText('km/h',100,160)}
 let ivT=0;function drawIn(){const g=car.gc.getContext('2d'),v=Math.round(S.v);g.fillStyle='#06080b';g.fillRect(0,0,512,256);g.strokeStyle='#2c333c';g.lineWidth=6;g.strokeRect(3,3,506,250);
- g.textAlign='center';g.textBaseline='middle';g.fillStyle=S.v>lim+.5?'#ff5a5f':'#e9f1f8';g.font='800 120px system-ui,sans-serif';g.fillText(v,256,118);g.fillStyle='#8fa0b0';g.font='700 30px system-ui,sans-serif';g.fillText('km/h',256,200);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle=S.v>lim+.5?'#ff5a5f':'#e9f1f8';g.font='800 120px system-ui,sans-serif';g.fillText(spdHid()?'--':v,256,118);g.fillStyle='#8fa0b0';g.font='700 30px system-ui,sans-serif';g.fillText('km/h',256,200);
  g.fillStyle='#fff';g.beginPath();g.arc(430,70,44,0,7);g.fill();g.lineWidth=11;g.strokeStyle='#d62828';g.stroke();g.fillStyle='#111';g.font='900 36px system-ui,sans-serif';g.fillText(lim,430,72);
  const bl=(S.t*2.5|0)%2==0;g.fillStyle=(S.sig=='l'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(40,70);g.lineTo(88,36);g.lineTo(88,104);g.fill();g.fillStyle=(S.sig=='r'||S.hz)&&bl?'#33ec80':'#1c2a22';g.beginPath();g.moveTo(300,70);g.lineTo(340,46);g.lineTo(340,94);g.fill();
  if(!S.belt){g.fillStyle='#ff4d4d';g.font='800 30px system-ui,sans-serif';g.fillText('BELT',80,200)}if(S.low){g.fillStyle='#4cc3ff';g.font='800 30px system-ui,sans-serif';g.fillText('BEAM',430,200)}car.gt.needsUpdate=true}
@@ -1454,8 +1819,8 @@ function hud(blink){const sl=S.sig=='l',sr=S.sig=='r';
  cl('i_l','on',(sl||S.hz)&&blink&&running);cl('i_l','sel',sl);cl('i_r','on',(sr||S.hz)&&blink&&running);cl('i_r','sel',sr);
  cl('i_belt','on',S.belt);cl('i_belt','warn',!S.belt);cl('i_beam','on',S.low);cl('i_hz','on',S.hz&&(blink||!running));cl('hornb','on',H.on);cl('brk','on',keys.down);cl('gas','on',keys.up);
  if(running&&S.t>6)cl('mission','min',1);const mx=!EL.mission.classList.contains('min');if(APP.classList.contains('mx')!==mx)APP.classList.toggle('mx',mx);cl('gD','on',S.gear=='D');cl('gR','on',S.gear=='R');cl('mirror','on',MIRON||running&&(S.gear=='R'||mirT>0));{const mc=mirT>1.1;cl('mirror','mirc',mc);cl('mirL','mirc',mc);cl('mirR','mirc',mc)}
- const ao=!!(L.acts&&running&&(!L.actsWhen||L.actsWhen()));if(APP.classList.contains('acts')!==ao)APP.classList.toggle('acts',ao);if(ao)for(const b of $('acts').children){const k=b.dataset.k,on=k=='pb'?S.pb:k=='key'?!S.eng:k=='lock'?S.lock:false;if(b.classList.contains('on')!==on)b.classList.toggle('on',on)}
- const key=Math.round(S.v*2)+'|'+lim;if(key!==gKey){gKey=key;drawGauge(S.v,lim)}
+ const ao=!!(L.acts&&running&&(!L.actsWhen||L.actsWhen()));if(APP.classList.contains('acts')!==ao)APP.classList.toggle('acts',ao);if(ao)for(const b of $('acts').children){const k=b.dataset.k,on=k=='pb'?S.pb:k=='key'?!S.eng:k=='lock'?S.lock:!!S.tog[k];if(b.classList.contains('on')!==on)b.classList.toggle('on',on)}
+ const hid=spdHid(),key=Math.round(S.v*2)+'|'+lim+'|'+hid;if(key!==gKey){gKey=key;drawGauge(S.v,lim,hid)}
  const wr=Math.round(-lastSt*1100)/10;if(wr!==lastWR){lastWR=wr;WSVG.style.transform='rotate('+wr+'deg)'}}
 /* ---------- draw ---------- */
 let lastDraw=performance.now(),lastBlink=false;
@@ -1525,7 +1890,7 @@ function beep(){if(!ac||ac.state!='running')return;try{const o=ac.createOscillat
 function check(){if(!running)return;S.chk=S.t;mirT=1.7;if(!S.chkN){S.chkN=1;note('Mirrors and blind spot checked')}}
 function setGear(gr){if(!running)return;if(!L.rev){note('This drive has no reverse gear');return}if(S.v>1){note('Stop before you change gear');return}S.gear=gr||(S.gear=='D'?'R':'D');note(S.gear=='R'?'Reverse: the rear camera is on':'Drive')}
 function buildActs(){const el=$('acts');el.innerHTML='';APP.classList.remove('acts');if(!L.acts)return;for(const[k,t]of L.acts){const b=document.createElement('button');b.className='act';b.dataset.k=k;b.textContent=t;b.onclick=()=>{doAct(k);b.blur()};el.appendChild(b)}}
-function doAct(k){if(!running||!L.acts)return;if(k=='key'&&S.v>.5){note('Stop the car first');return}if(k=='pb')S.pb=!S.pb;else if(k=='key')S.eng=!S.eng;else if(k=='lock')S.lock=!S.lock;S.act[k]=S.t;S.alog.push(k+(k=='pb'?(S.pb?'+':'-'):k=='key'?(S.eng?'+':'-'):(S.lock?'+':'-')))}
+function doAct(k){if(!running||!L.acts)return;if(k=='key'&&S.v>.5){note('Stop the car first');return}if(k=='pb')S.pb=!S.pb;else if(k=='key')S.eng=!S.eng;else if(k=='lock')S.lock=!S.lock;else S.tog[k]=!S.tog[k];S.act[k]=S.t;S.alog.push(k+(k=='pb'?(S.pb?'+':'-'):k=='key'?(S.eng?'+':'-'):(S.lock?'+':'-')))}
 /* ---------- sound, horn, wheel, tilt ---------- */
 let ac=null,osc=null;const audio=()=>{try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(e){}return ac};
 addEventListener('pointerdown',audio,{capture:true});addEventListener('keydown',audio,{capture:true});
